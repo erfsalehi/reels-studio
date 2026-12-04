@@ -1,0 +1,12 @@
+{
+  "shots": [
+    { "type": "frames", "src": "renders/shot_01", "frames": 75, "punch": true },
+    { "type": "image", "src": "frames/still.png", "frames": 75, "zoom": 1.1 },
+    { "type": "color", "color": "#111111", "text": "Follow for part 2", "frames": 60 }
+  ],
+  "vo": "audio/vo.wav",
+  "music": "audio/music.wav",
+  "musicVolume": 0.2,
+  "captions": "audio/captions.json",
+  "emphasis": ["studio", "pipeline"]
+}

@@ -1,0 +1,192 @@
+{
+  "shots": [
+    {
+      "type": "layers",
+      "frames": 81,
+      "bg": "frames/bg_street.png",
+      "camera": {
+        "from": {
+          "x": 540,
+          "y": 960,
+          "scale": 1.0
+        },
+        "to": {
+          "x": 540,
+          "y": 1000,
+          "scale": 1.05
+        }
+      },
+      "layers": [
+        {
+          "src": "assets/cutouts/maya_front.png",
+          "x": 525,
+          "y": 1500,
+          "height": 860,
+          "to": {
+            "x": 540,
+            "y": 1580,
+            "height": 1120
+          },
+          "motion": "walk",
+          "stepFrames": 15,
+          "shadow": 330
+        }
+      ]
+    },
+    {
+      "type": "layers",
+      "frames": 51,
+      "bg": "frames/bg_lawn.png",
+      "camera": {
+        "from": {
+          "x": 540,
+          "y": 960,
+          "scale": 1.0
+        },
+        "to": {
+          "x": 620,
+          "y": 900,
+          "scale": 1.12
+        }
+      },
+      "layers": [
+        {
+          "src": "assets/cutouts/collector.png",
+          "x": 830,
+          "y": 1260,
+          "height": 760,
+          "motion": "idle",
+          "shadow": 250,
+          "pops": [
+            5
+          ],
+          "lean": {
+            "at": 4,
+            "deg": -1.5
+          }
+        },
+        {
+          "src": "assets/cutouts/maya_back.png",
+          "x": 120,
+          "y": 2170,
+          "height": 1250,
+          "to": {
+            "x": 220
+          },
+          "motion": "sway",
+          "pops": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "layers",
+      "frames": 48,
+      "bg": "frames/bg_lawn.png",
+      "punch": false,
+      "camera": {
+        "from": {
+          "x": 730,
+          "y": 780,
+          "scale": 1.6
+        },
+        "to": {
+          "x": 725,
+          "y": 770,
+          "scale": 1.85
+        }
+      },
+      "layers": [
+        {
+          "src": "assets/cutouts/collector.png",
+          "x": 830,
+          "y": 1260,
+          "height": 760,
+          "motion": "idle",
+          "shadow": 250,
+          "pops": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "type": "layers",
+      "frames": 75,
+      "bg": "frames/bg_lawn.png",
+      "punch": true,
+      "camera": {
+        "from": {
+          "x": 665,
+          "y": 1080,
+          "scale": 2.45
+        },
+        "to": {
+          "x": 655,
+          "y": 1085,
+          "scale": 2.75
+        }
+      },
+      "layers": [
+        {
+          "src": "assets/cutouts/collector.png",
+          "x": 850,
+          "y": 1410,
+          "height": 760,
+          "motion": "idle",
+          "shadow": 250,
+          "lean": {
+            "at": 12,
+            "deg": -3
+          },
+          "brightness": 0.85,
+          "pops": [
+            45
+          ]
+        },
+        {
+          "kind": "label",
+          "text": "Your mailbox",
+          "x": 650,
+          "y": 1068,
+          "at": 5,
+          "fontSize": 16
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "type": "bid",
+      "from": 132,
+      "frames": 54,
+      "value": 1000000,
+      "countFrames": 16,
+      "x": 130,
+      "y": 320,
+      "exitFrames": 6
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1320,
+    "fontSize": 84
+  },
+  "emphasis": [
+    "home",
+    "road",
+    "trip,",
+    "stranger",
+    "million",
+    "mailbox."
+  ]
+}

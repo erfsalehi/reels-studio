@@ -1,0 +1,9 @@
+[
+ {
+  "prompt": "Real-time Blender EEVEE render screenshot of a stylised 3D toon animation, smooth clay-like rounded shapes, soft cel-shaded lighting, warm golden-hour key light, soft blue sky with a gentle out-of-focus meadow background, shallow depth of field, clean simple materials, cute and darkly funny tone, no blood, no gore. Vertical 9:16 portrait composition: the main subject sits in the upper-middle of the frame (between 15% and 70% of the height), the bottom quarter is calm out-of-focus grass. Absolutely no text, letters, captions, logos or watermark. The bird: a round chubby toon loggerhead shrike the size of a robin, grey back and crown, clean white throat and belly, a bold black bandit mask across the eyes, glossy black wings with a small white wing patch, black tail, short black hooked beak, big shiny dark eye, thin dark legs. Scene: Close-up on the shrike perched on a thorny twig with long sharp thorns, beak open singing, three small white music notes floating up from its beak. Right next to it on the same twig a cartoon green beetle is skewered on a long thorn, with little X eyes.",
+  "out": "reels/butcherbird/frames/target_01.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": []
+ }
+]

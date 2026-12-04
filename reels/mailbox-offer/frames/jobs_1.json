@@ -1,0 +1,14 @@
+[
+ {
+  "prompt": "Screenshot from a modern 2D animated web series: flat cel-shaded vector cartoon style, clean dark brown outlines, simple soft shading, slightly exaggerated adult proportions, expressive faces. Dusk lighting: gradient sky from lavender-purple at top to warm peach at the horizon, lush lime-green lawns, round bushy cartoon trees, pastel suburban houses with white trim, soft long shadows. Crisp, clean, high detail. Absolutely no text, letters, numbers, logo, signature or watermark. Vertical 9:16 frame. An empty quiet suburban street at dusk seen from eye level standing on the sidewalk: a light grey concrete sidewalk runs from the bottom-centre of the frame straight into the distance toward a central vanishing point, grass verge on both sides, a grey asphalt road on the right with a parked white car far away, picket fences, mailboxes on posts, street lamps, power lines, houses and big trees lining both sides. The lower half of the frame is open sidewalk. No people.",
+  "out": "reels/mailbox-offer/frames/bg_street.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K"
+ },
+ {
+  "prompt": "Screenshot from a modern 2D animated web series: flat cel-shaded vector cartoon style, clean dark brown outlines, simple soft shading, slightly exaggerated adult proportions, expressive faces. Dusk lighting: gradient sky from lavender-purple at top to warm peach at the horizon, lush lime-green lawns, round bushy cartoon trees, pastel suburban houses with white trim, soft long shadows. Crisp, clean, high detail. Absolutely no text, letters, numbers, logo, signature or watermark. MAYA: a young woman with big voluminous dark curly hair, round black glasses, mustard-yellow raincoat worn open over a navy-and-white striped shirt, dark blue jeans, white sneakers, pulling a teal rolling suitcase covered in colourful travel stickers. Full-body character sheet pose: Maya walking straight toward the viewer mid-stride, front view, confident little smile, one hand pulling the suitcase handle behind her at her side, the suitcase visible beside her legs. Isolated on a perfectly flat, uniform pure chroma-key green background (#00FF00), no ground, no floor, no cast shadow, no other objects; the whole figure fully in frame with empty margin around it.",
+  "out": "reels/mailbox-offer/frames/maya_front.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K"
+ }
+]

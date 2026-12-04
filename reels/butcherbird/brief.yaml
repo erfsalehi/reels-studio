@@ -1,0 +1,36 @@
+# Reel brief: one idea per reel.
+title: "The Butcherbird"
+slug: "butcherbird"
+platform: [instagram, tiktok, youtube_shorts]
+length_s: 44                 # VO-driven, 116 words; final length set by the TTS read
+hook: "A cute round grey songbird sings on a thorny twig, music notes floating up, and right next to it a beetle is skewered on a thorn. Text slams: SERIAL KILLER."
+payoff: "Shrikes have no talons, so they impale prey on thorns to hold it, to store it, and even to detox it."
+cta: ""
+look: stylised_toon          # chunky clay/toon shapes, EEVEE, soft warm light, no blood or gore
+palette: ["#8E9AA6", "#F4F1EA", "#1E1E1E", "#6B8F3A", "#E8B04B", "#C8402E"]  # shrike grey, belly white, mask black, thorn-bush green, sun gold, accent red
+characters:
+  - name: Shrike (male)
+    description: "Loggerhead-style shrike, robin-sized, round toon body. Grey back and crown, white throat and belly, black bandit mask through the eye, black wings with a white wing patch, black tail, short hooked black beak, thin dark legs."
+    humanoid: false
+  - name: Shrike (female)
+    description: "Same model, slightly paler, appears for the courtship beat only."
+    humanoid: false
+props:
+  - thorny hawthorn/acacia branch (hero perch)
+  - barbed-wire fence with wooden posts
+  - toon prey, stylised and bloodless: beetle, green lizard, grey mouse, small sparrow, lubber grasshopper (yellow/black/red)
+  - big hawk talon (comparison beat)
+  - sun + sky for the day-cycle timelapse
+voice:
+  source: tts
+  tone: "storyteller, wry, slightly ominous true-crime narrator, brisk"
+music:
+  mood: "playful-sinister pizzicato strings and light percussion, 110 bpm, no vocals"
+  file: ""
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+notes: >
+  Tone is darkly funny, not gory: prey are cartoon shapes with X eyes, no blood.
+  VO condensed from the user's text to fit 45 s (116 words). The lubber grasshopper line keeps the
+  "wait days for the toxins to break down in the sun" fact.

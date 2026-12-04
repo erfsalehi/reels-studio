@@ -1,0 +1,27 @@
+title: "Rise Early: Bozorgmehr and Anushirvan"
+slug: "rise-early"
+platform: [instagram, tiktok, youtube_shorts]
+length_s: 42
+hook: "Gold-lit miniature court at dawn; the proverb 'سحرخیز باش تا کامروا باشی' appears in calligraphy"
+payoff: "The thieves prospered because they woke earlier - the vizier turns the king's joke into proof of his own advice"
+cta: "Follow for more Persian tales"
+look: persian_miniature        # 2.5D: generated miniature panels animated in Remotion (no Blender)
+palette: ["#1F3A93", "#2BA39A", "#C8372D", "#D4A537", "#F3E3C3"]   # lapis, turquoise, vermilion, gold, paper
+characters:
+  - name: Bozorgmehr
+    description: "elderly wise vizier, long white beard, white turban, deep lapis-blue robe with gold trim"
+    humanoid: true
+  - name: Anushirvan
+    description: "king, dark curled beard, tall jeweled gold crown with crescent, crimson and gold robe, golden throne"
+    humanoid: true
+  - name: Commanders / soldiers
+    description: "steel helmets, spears, orange and green tunics"
+props: [throne, cypress trees, oil lamps, blue robe, white turban]
+voice:
+  source: tts
+  tone: "warm storyteller, unhurried, a little wry at the punchline"
+music:
+  mood: "Persian classical, solo setar and soft daf, contemplative, no vocals"
+captions:
+  style: story                 # serif, sentence case: fits the manuscript look better than chunky kinetic caps
+  emphasis_color: "#E8C15A"

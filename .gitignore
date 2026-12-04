@@ -1,0 +1,39 @@
+.env
+node_modules/
+vendor/
+reels/*/renders/
+reels/*/out/
+reels/*/blender/*.blend1
+.dream-loop/
+compositor/public/reel/
+__pycache__/
+*.mp4
+!templates/**
+.venv/
+logs/
+
+# Third-party skill packs: installed from upstream by scripts/setup.ps1 (not redistributed here)
+.claude/skills/blender-*/
+.claude/skills/remotion-*/
+.claude/skills/dream-loop/
+.claude/settings.local.json
+
+# Reel media stays local: only briefs, beats, VO scripts, edit.json and per-reel scripts are versioned
+reels/**/*.png
+reels/**/*.jpg
+reels/**/*.jpeg
+reels/**/*.webp
+reels/**/*.exr
+reels/**/*.wav
+reels/**/*.mp3
+reels/**/*.m4a
+reels/**/*.blend
+reels/**/*.blend1
+reels/**/*.glb
+reels/**/*.gltf
+reels/**/*.fbx
+reels/**/*.obj
+reels/**/*.bin
+
+# Render/build logs (local paths, noise)
+reels/**/*.log

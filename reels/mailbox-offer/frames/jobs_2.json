@@ -1,0 +1,29 @@
+[
+ {
+  "prompt": "Screenshot from a modern 2D animated web series: flat cel-shaded vector cartoon style, clean dark brown outlines, simple soft shading, slightly exaggerated adult proportions, expressive faces. Dusk lighting: gradient sky from lavender-purple at top to warm peach at the horizon, lush lime-green lawns, round bushy cartoon trees, pastel suburban houses with white trim, soft long shadows. Crisp, clean, high detail. Absolutely no text, letters, numbers, logo, signature or watermark. Vertical 9:16 frame. A cosy pastel-blue one-storey suburban house with white columns porch and a red front door, seen from the front lawn at dusk, warm lit windows. A straight concrete walkway runs from the bottom of the frame up to the porch. A classic red metal mailbox on a wooden post stands on the lawn just right of the walkway in the middle distance. Big round trees, flower bushes, neighbouring houses at the sides. The lower half of the frame is open lawn and walkway. No people. Match the reference images exactly: the same flat cartoon art style, outline weight, colour palette and dusk lighting, and the same character design for Maya.",
+  "out": "reels/mailbox-offer/frames/bg_lawn.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/mailbox-offer/frames/bg_street.png"
+  ]
+ },
+ {
+  "prompt": "Screenshot from a modern 2D animated web series: flat cel-shaded vector cartoon style, clean dark brown outlines, simple soft shading, slightly exaggerated adult proportions, expressive faces. Dusk lighting: gradient sky from lavender-purple at top to warm peach at the horizon, lush lime-green lawns, round bushy cartoon trees, pastel suburban houses with white trim, soft long shadows. Crisp, clean, high detail. Absolutely no text, letters, numbers, logo, signature or watermark. THE COLLECTOR: a tall thin older man with silver slicked-back hair, a thin curled moustache and a sly smile, wearing a burgundy three-piece suit, gold bow tie, polished brown shoes, holding open with both hands a silver metal briefcase stuffed with neat stacks of cash. Full-body, standing, three-quarter front view facing the viewer, presenting the open briefcase of cash forward like an offer. Isolated on a perfectly flat, uniform pure chroma-key green background (#00FF00), no ground, no floor, no cast shadow, no other objects; the whole figure fully in frame with empty margin around it. Match the reference images exactly: the same flat cartoon art style, outline weight, colour palette and dusk lighting, and the same character design for Maya.",
+  "out": "reels/mailbox-offer/frames/collector.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/mailbox-offer/frames/maya_front.png"
+  ]
+ },
+ {
+  "prompt": "Screenshot from a modern 2D animated web series: flat cel-shaded vector cartoon style, clean dark brown outlines, simple soft shading, slightly exaggerated adult proportions, expressive faces. Dusk lighting: gradient sky from lavender-purple at top to warm peach at the horizon, lush lime-green lawns, round bushy cartoon trees, pastel suburban houses with white trim, soft long shadows. Crisp, clean, high detail. Absolutely no text, letters, numbers, logo, signature or watermark. MAYA: a young woman with big voluminous dark curly hair, round black glasses, mustard-yellow raincoat worn open over a navy-and-white striped shirt, dark blue jeans, white sneakers, pulling a teal rolling suitcase covered in colourful travel stickers. Maya seen from directly behind, from the hips up: the back of her big curly hair, the back of her mustard-yellow raincoat, a little of the teal suitcase handle in her right hand; she is looking ahead, away from the viewer, shoulders slightly raised in surprise. Isolated on a perfectly flat, uniform pure chroma-key green background (#00FF00), no ground, no floor, no cast shadow, no other objects; the whole figure fully in frame with empty margin around it. Match the reference images exactly: the same flat cartoon art style, outline weight, colour palette and dusk lighting, and the same character design for Maya.",
+  "out": "reels/mailbox-offer/frames/maya_back.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/mailbox-offer/frames/maya_front.png"
+  ]
+ }
+]

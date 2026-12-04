@@ -1,0 +1,19 @@
+{
+  "shots": [
+    { "type": "frames", "src": "renders/shot_01", "frames": 240 }
+  ],
+  "captions": [
+    { "text": "MADE", "start": 0.15, "end": 0.45 },
+    { "text": "IN", "start": 0.45, "end": 0.6 },
+    { "text": "BLENDER", "start": 0.6, "end": 1.5 },
+    { "text": "BY", "start": 1.9, "end": 2.15 },
+    { "text": "CLAUDE.", "start": 2.15, "end": 3.0 },
+    { "text": "ZERO", "start": 3.5, "end": 3.8 },
+    { "text": "API", "start": 3.8, "end": 4.1 },
+    { "text": "KEYS.", "start": 4.1, "end": 5.0 },
+    { "text": "JUST", "start": 5.6, "end": 6.0 },
+    { "text": "VIBES.", "start": 6.0, "end": 7.6 }
+  ],
+  "caption": { "style": "kinetic", "y": 1360 },
+  "emphasis": ["blender", "claude", "zero", "vibes"]
+}

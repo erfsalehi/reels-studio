@@ -1,0 +1,27 @@
+# Reel brief: one idea per reel.
+title: "Canada is south of Detroit"
+slug: "canada-south"
+platform: [instagram, tiktok, youtube_shorts]
+length_s: 45                 # VO-driven; story is ~110 words
+hook: "Detroit pin on a 3D map, a SOUTH arrow shoots down across the river and lands in a red CANADA"
+payoff: "Windsor, Ontario is directly south of downtown Detroit"
+cta: ""
+look: stylised_toon          # clean 3D relief map, toon-ish flat colours, EEVEE
+palette: ["#1F6FB2", "#F2E9D8", "#D7263D", "#2E86AB", "#FFD23F"]  # water, US land, Canada, river glow, accent
+characters: []
+props: [relief map of Detroit River region (procedural from lon/lat), schematic US/Canada slabs, Windsor skyline blocks, flag, pins, arrows, latitude ruler]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-lite-tts
+  voice: Kore
+  tone: "curious, upbeat explainer, brisk"
+music:
+  mood: none                 # user: no music
+  file: ""
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+notes: >
+  Last line changed with the user's OK: California is entirely south of 42.0N, Windsor is ~42.3N,
+  so the line now says "almost all of Oregon, and every inch of Washington".
+  Blender MCP was not connected; scene built headless.

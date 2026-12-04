@@ -1,0 +1,28 @@
+# Reel brief: one idea per reel.
+title: "The Mailbox Offer"
+slug: "mailbox-offer"
+platform: [instagram, tiktok, youtube_shorts]
+length_s: 9                  # user asked for "only a few seconds" (overrides the 15-45 s default)
+hook: "Cartoon traveller striding straight at camera down a dusk suburban sidewalk, caption 'IMAGINE YOU COME HOME' on frame 1"
+payoff: "A stranger bids ONE MILLION dollars for your plain mailbox; HIGHEST BID counter slams up"
+cta: "none (short test clip)"
+look: flat_2d_cartoon        # 2.5D: generated flat cel-shaded cutout layers animated in Remotion (no Blender)
+reference: "C:/Users/erfsa/Downloads/Telegram Desktop/media (6).mp4 (format only: 2D 'imagine you...' story, bid HUD, yellow-word captions)"
+palette: ["#8E86D8", "#F6B48C", "#7CC04B", "#D8402F", "#FFD23F"]   # dusk lavender, peach, lawn green, mailbox red, caption yellow
+characters:
+  - name: Maya (you)
+    description: "young woman, big dark curly hair, round glasses, mustard-yellow raincoat over a striped navy/white shirt, dark jeans, white sneakers, pulling a teal rolling suitcase covered in travel stickers"
+    humanoid: true
+  - name: The Collector
+    description: "tall thin older man, silver slicked-back hair, thin moustache, emerald-green three-piece suit, purple bow tie, holding an open silver briefcase full of green cash"
+    humanoid: true
+props: [red mailbox on a post, teal suitcase, silver briefcase of cash]
+voice:
+  source: tts
+  tone: "intrigued storyteller, quick, slightly conspiratorial"
+music:
+  mood: "light quirky suspense, pizzicato strings and soft marimba, 100 bpm, no vocals"
+  file: ""
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"

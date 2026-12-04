@@ -1,0 +1,21 @@
+# Reel brief: one idea per reel.
+title: "Pipeline test"
+slug: "pipeline-test"
+platform: [instagram, tiktok, youtube_shorts]
+length_s: 25                 # 15–45
+hook: ""                     # what the viewer SEES in the first second (not just hears)
+payoff: ""                   # the one thing they remember
+cta: ""                      # e.g. "Follow for part 2"
+look: stylised_toon          # stylised_toon | product_studio | cinematic_env | motion_graphics
+palette: []                  # 3–5 hex colours, optional
+characters: []               # name, description, humanoid: true/false
+props: []
+voice:
+  source: tts                # tts | recorded | none
+  tone: "energetic, conversational"
+music:
+  mood: "upbeat electronic"
+  file: ""                   # licensed track path in audio/, or blank
+captions:
+  style: kinetic             # kinetic | subtitle | none
+  emphasis_color: "#FFD23F"

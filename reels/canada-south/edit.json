@@ -1,0 +1,57 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "frames": 189,
+      "startNumber": 1
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "frames": 270,
+      "startNumber": 1
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "frames": 328,
+      "startNumber": 1
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "frames": 159,
+      "startNumber": 1
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "frames": 329,
+      "startNumber": 1
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 2,
+    "y": 1350,
+    "fontSize": 84
+  },
+  "emphasis": [
+    "south",
+    "canada",
+    "canada.",
+    "north",
+    "twist",
+    "southwest",
+    "windsor",
+    "detroit",
+    "southernmost",
+    "oregon",
+    "washington"
+  ]
+}

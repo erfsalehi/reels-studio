@@ -1,0 +1,22 @@
+{
+  "shots": [
+    { "type": "frames", "src": "renders/full", "frames": 1335, "startNumber": 1 }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music_cut.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1300,
+    "fontSize": 88
+  },
+  "emphasis": [
+    "serial", "killer.", "shrike.", "thorns", "skewered", "butcherbird.",
+    "talons.", "anchor", "pantry,", "mate.", "toxic", "days", "sun"
+  ]
+}

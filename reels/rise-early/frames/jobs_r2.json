@@ -1,0 +1,29 @@
+[
+ {
+  "prompt": "Authentic Persian miniature painting in the Safavid court manuscript style: flat perspective with stacked planes, jewel-tone mineral pigments (lapis lazuli blue, turquoise, vermilion, malachite green), burnished gold-leaf sky and details, fine black ink outlines, delicately patterned textiles and carpets, tiled arches and arabesque ornament, figures with serene almond-eyed faces and slender proportions, an illuminated gold and lapis border around the painting. Painted on aged paper. Vertical 9:16 composition: main figures in the upper two-thirds, the lower third calm (patterned floor, garden or carpet). Absolutely no text, letters, calligraphy, inscriptions, signature or watermark. Use the reference image only for the painting style, illuminated border, palette and the look of the characters. ONLY FOUR PEOPLE in this painting: King Anushirvan and three armoured military commanders. The vizier Bozorgmehr is NOT present. Scene: night, inside a lamplit palace chamber; through the arch a deep lapis-blue sky with gold stars and a crescent moon. King Anushirvan, standing, secretly gives orders to the three commanders in steel helmets, pointing toward the window with a sly smile. Oil lamps glow.",
+  "out": "reels/rise-early/frames/p2.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/rise-early/frames/p1_seedream.png"
+  ]
+ },
+ {
+  "prompt": "Authentic Persian miniature painting in the Safavid court manuscript style: flat perspective with stacked planes, jewel-tone mineral pigments (lapis lazuli blue, turquoise, vermilion, malachite green), burnished gold-leaf sky and details, fine black ink outlines, delicately patterned textiles and carpets, tiled arches and arabesque ornament, figures with serene almond-eyed faces and slender proportions, an illuminated gold and lapis border around the painting. Painted on aged paper. Vertical 9:16 composition: main figures in the upper two-thirds, the lower third calm (patterned floor, garden or carpet). Absolutely no text, letters, calligraphy, inscriptions, signature or watermark. Use the reference image only for the painting style, illuminated border, palette and the look of the characters. NO KING and NO vizier in this painting: ONLY four soldiers. Scene: the dark hour before dawn on a winding garden road outside the palace walls. Four soldiers with spears and steel helmets crouch hidden behind tall cypress trees and rocks on both sides of the path, waiting in ambush. Deep lapis night sky, gold stars, crescent moon, faint pale glow on the horizon.",
+  "out": "reels/rise-early/frames/p3.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/rise-early/frames/p1_seedream.png"
+  ]
+ },
+ {
+  "prompt": "Authentic Persian miniature painting in the Safavid court manuscript style: flat perspective with stacked planes, jewel-tone mineral pigments (lapis lazuli blue, turquoise, vermilion, malachite green), burnished gold-leaf sky and details, fine black ink outlines, delicately patterned textiles and carpets, tiled arches and arabesque ornament, figures with serene almond-eyed faces and slender proportions, an illuminated gold and lapis border around the painting. Painted on aged paper. Vertical 9:16 composition: main figures in the upper two-thirds, the lower third calm (patterned floor, garden or carpet). Absolutely no text, letters, calligraphy, inscriptions, signature or watermark. Use the reference image only for the painting style, illuminated border, palette and the look of the characters. ONLY TWO PEOPLE in this painting: the elderly vizier Bozorgmehr and a young servant. King Anushirvan is NOT present; there is no throne and no crown. Scene: sunrise inside Bozorgmehr's modest home with a carpet, cushions, and a wall niche holding books and a jug. The servant helps Bozorgmehr put on a fresh lapis-blue robe while he winds his white turban, calm and dignified. Warm morning light through a window.",
+  "out": "reels/rise-early/frames/p5.png",
+  "model": "bytedance-seed/seedream-5-5",
+  "resolution": "2K",
+  "refs": [
+   "reels/rise-early/frames/p1_seedream.png"
+  ]
+ }
+]
