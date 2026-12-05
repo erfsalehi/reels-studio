@@ -4,8 +4,11 @@ Internal tooling for making short vertical videos (Instagram Reels first; the sa
 TikTok and Shorts). Claude Code acts as the director and runs the pipeline. The output is a
 1080×1920, 30 fps MP4 that has passed a delivery check.
 
-3D shots are rendered locally in Blender (EEVEE). Paid cloud calls are used only for the voice,
-the music and occasional images.
+This repo is a toolkit for Claude Code, not a standalone app. Claude does the modelling, rigging,
+animation and shot review itself, driving Blender through the Blender MCP; the `reel` CLI only
+runs the mechanical steps (gates, timing, compositing, QA). Outside services are used only for
+what Claude can't make: the voice, the music, occasional images, and optional image → 3D
+(Hunyuan3D, free). 3D shots are rendered locally in Blender (EEVEE).
 
 - `CLAUDE.md`: the rules Claude works by (delivery specs, commands, routes)
 - `docs/PIPELINE.md`: the stages and the gate that closes each one
@@ -56,7 +59,7 @@ The Windows script does not install ffmpeg. Install it yourself first
 Both scripts can be re-run safely. They:
 
 1. install uv, Blender and the Blender MCP add-on (enabled in your Blender preferences)
-2. clone the third-party skill packs (blender-skills, dream-loop, Remotion skills) into `vendor/`
+2. clone the third-party skill packs (blender-skills, Remotion skills) into `vendor/`
    and copy them into `.claude/skills/` (both git-ignored)
 3. create `.venv/` (Python 3.12) for the Hunyuan3D wrapper
 4. run `npm ci`
@@ -72,7 +75,6 @@ After setup:
 | Key | Used for |
 |---|---|
 | `OPENROUTER_API_KEY` | voice-over with word timings, images, music |
-| `REPLICATE_API_TOKEN` | UniRig auto-rigging |
 | `HF_TOKEN` | a larger free Hunyuan3D quota |
 | `BLENDER_EXE` | only if Blender isn't on `PATH` or in its default location |
 
@@ -160,7 +162,6 @@ tests/                        Node tests for the CLI, schemas, compositor maths 
 scripts/setup.sh, setup.ps1   one-time setup (macOS / Windows)
 .claude/skills/reel-studio    the orchestrating skill; entry point for any reel request
 .claude/skills/hunyuan3d      Hunyuan3D 2.1 wrapper (image → textured 3D asset)
-.claude/skills/unirig         UniRig wrapper (auto-rigging)
 .claude/agents/reel-critic    independent reviewer for the shot loop
 .mcp.json                     Blender MCP server (pinned version)
 ```
@@ -205,7 +206,6 @@ Rough list prices, checked 2026-12-04.
 | Music (Lyria 3 clip via OpenRouter) | $0.04 per 30 s |
 | Images (Seedream 5.5) | $0.02 each |
 | Hunyuan3D 2.1 (Hugging Face Space) | free within the ZeroGPU quota |
-| UniRig (Replicate) | about $0.10 per rig |
 | Blender, Remotion, ffmpeg | local |
 
 Every OpenRouter call is logged with its cost to `logs/openrouter_costs.csv`. Claude asks before

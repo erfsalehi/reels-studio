@@ -67,7 +67,6 @@ sync_repo() {
 
 step "Skill packs -> .claude/skills"
 sync_repo "https://github.com/EL4CTEO/blender-skills" "$VENDOR/blender-skills"
-sync_repo "https://github.com/achimala/dream-loop"   "$VENDOR/dream-loop"
 sync_repo "https://github.com/remotion-dev/skills"   "$VENDOR/remotion-skills"
 
 for pack in blender-skills remotion-skills; do
@@ -76,8 +75,6 @@ for pack in blender-skills remotion-skills; do
     rsync -a "${dir%/}" "$SKILLS/"   # no trailing slash: copy the folder itself, not its contents
   done
 done
-mkdir -p "$SKILLS/dream-loop"
-rsync -a --exclude ".git" --exclude "assets" "$VENDOR/dream-loop/" "$SKILLS/dream-loop/"
 echo "$(find "$SKILLS" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ') skills installed"
 
 step "Studio Python venv (.venv) for the Hunyuan3D wrapper - kept separate so it can't break global packages"

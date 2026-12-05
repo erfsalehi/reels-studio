@@ -71,8 +71,8 @@ one-off look. When a custom look works, promote it into its own pack. See `style
 | Blender | `C:/Program Files/Blender Foundation/Blender 5.3/` | `/Applications/Blender.app` (`blender` on PATH) |
 
 The CLI needs only Node 22+, Blender 5.2+ and ffmpeg; it finds Blender itself (`BLENDER_EXE`
-overrides). Python is used only inside Blender, plus two optional cloud wrappers (Hunyuan3D,
-UniRig) that run from `.venv`. Both machines render with EEVEE; neither can run the heavy 3D
+overrides). Python is used only inside Blender, plus one optional cloud wrapper (Hunyuan3D) that
+runs from `.venv`. Both machines render with EEVEE; neither can run the heavy 3D
 models locally, so those stay in the cloud. Older reels (`butcherbird`, `canada-south`,
 `first-look`, `mailbox-offer`, `rise-early`, `pipeline-test`) predate `reel.yaml` and `reelkit`:
 treat them as frozen references, not as templates.
@@ -84,8 +84,13 @@ treat them as frozen references, not as templates.
 2. Procedural modeling with `reelkit` and the blender-skills
 3. A generated asset (Hunyuan3D wrapper, or MCP `generate_3d` when the user has those keys)
 
-Rigging: humanoid → Rigify (`blender-character-rigging`); anything else → UniRig; then
-`blender-asset-qa` on the weights before animating.
+Rigging happens in Blender through the MCP (`execute_blender_code`), no outside service:
+humanoid → Rigify (`blender-character-rigging`); animal → Rigify's animal metarigs (cat, wolf,
+horse, bird, shark); anything else → an armature built in code. Skin with automatic weights; if
+they fail on a generated mesh ("Bone Heat Weighting: failed to find solution"), weight a
+voxel-remeshed copy and move the weights over with a Data Transfer modifier. Before animating,
+rotate each major bone ~45° and `look` for twists or stray vertices, then run `blender-asset-qa`
+on the weights.
 
 ## Working rules
 

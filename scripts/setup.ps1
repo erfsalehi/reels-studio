@@ -53,7 +53,6 @@ function Sync-Repo($url, $dir) {
 
 Step "Skill packs -> .claude/skills"
 Sync-Repo "https://github.com/EL4CTEO/blender-skills" (Join-Path $Vendor "blender-skills")
-Sync-Repo "https://github.com/achimala/dream-loop"   (Join-Path $Vendor "dream-loop")
 Sync-Repo "https://github.com/remotion-dev/skills"   (Join-Path $Vendor "remotion-skills")
 
 Get-ChildItem (Join-Path $Vendor "blender-skills\skills") -Directory | ForEach-Object {
@@ -62,9 +61,6 @@ Get-ChildItem (Join-Path $Vendor "blender-skills\skills") -Directory | ForEach-O
 Get-ChildItem (Join-Path $Vendor "remotion-skills\skills") -Directory | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $Skills $_.Name) -Recurse -Force
 }
-$dl = Join-Path $Skills "dream-loop"
-New-Item -ItemType Directory -Force $dl | Out-Null
-Get-ChildItem (Join-Path $Vendor "dream-loop") -Exclude ".git", "assets" | Copy-Item -Destination $dl -Recurse -Force
 Write-Host ("{0} skills installed" -f (Get-ChildItem $Skills -Directory).Count)
 
 Step "Studio Python venv (.venv) for the Hunyuan3D wrapper - kept separate so it can't break global packages"

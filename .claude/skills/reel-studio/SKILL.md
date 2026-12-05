@@ -74,4 +74,4 @@ before changing compositor code), then `reel render <slug>` until it exits 0.
 
 End with: the output path, length, what the gates and QA checked, any shot that hit the 4-round
 cap and what is still off, money spent on cloud calls (`logs/openrouter_costs.csv`, plus
-Replicate/HF calls as count × price), and the cover frame path.
+any other paid calls as count × price), and the cover frame path.

@@ -15,7 +15,7 @@ that date; model rankings come from public leaderboards and were not tested on t
 | Images | Seedream 5.5 via OpenRouter | Default changed; used for backgrounds, not look approval |
 | Music | Lyria 3 via OpenRouter | Keep for now; Google labels it legacy |
 | Image → 3D | Hunyuan3D 2.1 (free HF Space) | Keep as the free option; behind current paid models |
-| Auto-rigging | UniRig (community Replicate model) | Keep for now; has an official successor |
+| Rigging | Rigify + automatic weights in Blender, through the MCP | Replaced UniRig on Replicate (2026‑12‑05) |
 | Edit | Remotion 4.0.548 | Keep |
 | Glue | TypeScript CLI (`node reel.mjs`) | Replaced the Python scripts |
 
@@ -94,14 +94,17 @@ textured asset, and both rig in the same service). Worth it for a hero character
 reused across reels; the free Space is fine for props. The 2.1 licence excludes the EU, UK and
 South Korea.
 
-## UniRig (auto-rigging)
+## Rigging (in Blender)
 
-Skeleton + skin weights for any mesh; needs a CUDA GPU, so it runs on Replicate
-(`aaronjmars/unirig-ai`, a community deployment, about $0.10 per run). Its authors' successor is
-SkinTokens. For humanoids, Rigify (local, free, proper IK controls) is usually better. Always
-inspect the skeleton before animating.
+Claude rigs inside Blender through the MCP: Rigify for humanoids and animals (its metarigs include
+cat, wolf, horse, bird and shark), an armature built in code for anything else, then automatic
+weights. Generated meshes often break automatic weights; weighting a voxel-remeshed copy and
+moving the weights over with a Data Transfer modifier gets round that. Free, local, and gives
+proper IK/FK controls. UniRig on Replicate was dropped on 2026‑12‑05. If Blender's weighting keeps
+failing on a real reel, its authors' successor SkinTokens runs free on a Hugging Face Space
+(`VAST-AI/SkinTokens`, ZeroGPU).
 
-## The critic loop (dream-loop pattern)
+## The critic loop (dream-loop pattern, built in as `reel-critic`)
 
 A separate agent compares the render with what the shot must show and returns PASS or FAIL with
 fixes; the builder never grades its own work. `reel-critic` judges one contact sheet (first,
