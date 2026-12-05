@@ -1,0 +1,26 @@
+# Custom: the free-form pack. A one-off look starts here: set the reel's `style: custom`, describe the
+# look in prompts and critic, and tune the blender block. Once the look works and you want it again,
+# copy this folder to styles/<new-name>/, rename it, and fill every field: that is a new pack.
+name: custom
+description: Neutral starting point for a one-off look. No opinions beyond the delivery format.
+routes: [blender, layers, code, image, video]
+
+palette: []
+
+blender:
+  look: studio            # toon | studio | cinematic (presets in blender/reelkit/render.py)
+  view_transform: AgX
+  view_look: AgX - Medium High Contrast
+  exposure: 0
+  motion_blur: true
+  shutter: 0.5
+
+caption: {}
+
+prompts:
+  style: ""                # describe the look; prepended to every image prompt
+  suffix: "No text, letters, numbers, logos or watermarks."
+
+critic: []                 # what PASS means for this look, one line per check
+assets: []                 # where assets come from, cheapest first
+motion: []                 # preferred camera moves and easing

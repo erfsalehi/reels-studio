@@ -1,0 +1,47 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "drop",
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "hop",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "pop",
+      "transition": {
+        "type": "slide-left",
+        "frames": 6
+      }
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "captions": "audio/captions.json",
+  "sfx": [
+    {
+      "src": "builtin:whoosh",
+      "at": 74,
+      "volume": 0.6
+    },
+    {
+      "src": "builtin:vine-boom",
+      "at": 180,
+      "volume": 0.5
+    },
+    {
+      "src": "builtin:ding",
+      "at": 205,
+      "volume": 0.6
+    }
+  ]
+}

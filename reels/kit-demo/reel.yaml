@@ -1,0 +1,40 @@
+version: 2
+title: "Kit demo: Bounce finds a star"
+slug: kit-demo
+platform: [instagram]
+style: cartoon
+length: { target_s: 9, min_s: 6, max_s: 15 }
+hook: "A coral ball slams into frame from above and squashes flat on landing."
+payoff: "The box he bumps pops into a golden star."
+cta: ""
+voice: { source: tts, instructions: "Playful, quick, cartoon narrator." }
+music: { mode: none }
+captions: { style: kinetic }
+cast:
+  - id: bounce
+    name: Bounce
+    description: "A glossy coral-red ball with two tall oval eyes, thick dark outline."
+props: [teal box, golden star]
+beats:
+  - id: drop
+    vo: "Meet Bounce. He never just arrives."
+    on_screen: "Bounce drops from the sky, squashes on the ground, rebounds and settles."
+    emphasis: [Bounce]
+    camera: "slow push-in, small shake on impact"
+    cast: [bounce]
+  - id: hop
+    vo: "Hop, hop, hop, off to explore."
+    on_screen: "Bounce hops right in three hops toward a teal box."
+    emphasis: [hop]
+    camera: "pan right with him"
+    cast: [bounce]
+  - id: pop
+    vo: "Bonk! The box was hiding a star."
+    on_screen: "Bounce bumps the box; it wobbles, then pops into a spinning golden star."
+    emphasis: [star]
+    camera: "orbit left around the box, shake on the bonk"
+    cast: [bounce]
+    hold_s: 0.6
+on_screen_text:
+  - { text: "BONK!", beat: pop, at_s: 0.25, for_s: 0.9, animate: slam }
+notes: "Demo for blender/reelkit. To produce it: reel vo kit-demo, reel blender kit-demo blender/build_scene.py, reel shots kit-demo --blend blender/scene.blend, reel render kit-demo. timing.json here is a hand-written placeholder that reel vo replaces."

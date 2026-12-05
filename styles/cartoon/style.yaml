@@ -1,0 +1,68 @@
+# Cartoon: chunky toy-like shapes, flat saturated colour in 2-3 tones, dark outlines, snappy squash-and-stretch.
+# Read by: the CLI (caption, prompts), blender/reelkit (blender, palette), the reel-critic agent (critic),
+# the director (assets, motion). Schema: src/schema/style.ts.
+name: cartoon
+description: >-
+  Saturday-morning toon. Simple rounded shapes, flat saturated colours stepped into a few cel-shaded
+  tones, an even dark outline around every character and prop, bold exaggerated motion.
+routes: [blender, layers, code]
+
+# Default palette when the reel does not set its own: coral, sunflower, teal, blue, ink.
+palette: ["#FF6B6B", "#FFD23F", "#2EC4B6", "#3A86FF", "#1B1B2F"]
+
+blender:
+  look: toon
+  # Standard keeps a flat colour exactly the hex you picked; AgX would desaturate it.
+  view_transform: Standard
+  view_look: None
+  exposure: 0
+  samples_final: 64
+  samples_review: 16
+  motion_blur: true
+  shutter: 0.5
+  toon:
+    bands: 3        # lit, mid, shadow
+    outline: 0.025  # metres of inverted hull; ~4-6 px on a character filling a third of the frame
+    rim: 0.35       # strength of the hard white rim on silhouettes
+
+caption:
+  style: kinetic
+  font: Bangers
+  emphasisColor: "#FFD23F"
+  wordsPerGroup: 2
+  fontSize: 110
+  maxLines: 2
+
+prompts:
+  style: >-
+    flat 2D cartoon background in the style of a modern animated TV series, bold simple shapes,
+    flat saturated colours with one soft shadow tone, clean graphic composition, soft gradient sky,
+    gentle depth through overlapping simple layers, vertical 9:16 framing, plenty of open space in the
+    middle third for characters
+  suffix: >-
+    No text, letters, numbers, logos, signatures or watermarks. No characters or people.
+
+critic:
+  - "Silhouettes read instantly as black shapes: no two key subjects overlap in a way that merges their outlines."
+  - "Colours are flat and saturated, matching the palette; nothing looks washed out, grey or photographic."
+  - "Every character and prop has the same outline weight; no missing, broken or doubled outlines."
+  - "Shading is 2-3 clean cel bands with hard edges; no smooth gradients or noisy shadows on characters."
+  - "Motion is exaggerated and readable at phone size: anticipation before jumps, squash on landings, overshoot on pops."
+  - "Characters stay on-model between frames: same proportions, eye placement and colours."
+  - "Key subjects sit inside the safe zone (x 90-990, y 250-1420) and fill at least a third of the frame height."
+  - "Backgrounds stay simpler and lower-contrast than the characters so the subject always reads first."
+
+assets:
+  - "Procedural primitives in Blender (spheres, rounded boxes, cylinders): the cheapest and the most on-model for this look."
+  - "Poly Pizza low-poly CC0 models (search_assets), re-shaded with reelkit toon materials and outlines."
+  - "Poly Haven / Sketchfab CC0 models when a specific prop is needed; simplify and re-colour from the palette."
+  - "Hunyuan3D 2.1 from a style frame for a hero character that primitives cannot make; decimate and re-shade."
+  - "Backgrounds: flat-colour world or gradient (reelkit.world) first, a generated 2D plate on a card second."
+
+motion:
+  - "Snappy ease-out on everything that arrives (fast start, soft settle); never linear on characters."
+  - "Anticipation before every jump, squash on every landing, overshoot (back ease) on every pop."
+  - "Hold key poses 4-8 frames so they read on a phone."
+  - "Camera: slow linear push-in or a gentle orbit spanning the whole shot, so cuts do not stop dead."
+  - "A short seeded shake on impacts; no constant handheld wobble in this look."
+  - "Something moves every 1.5 s; an idle bob or wobble keeps held characters alive."

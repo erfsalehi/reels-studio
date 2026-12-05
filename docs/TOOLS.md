@@ -1,104 +1,125 @@
-# The five tools from the video: what they are and how this studio uses them
+# The tools behind each stage, and why
 
-Source video: a 32 s reel, "5 AI tools that make 3D stupid simple". Research done 2026‑11‑21.
+The studio started from a 32 s reel, "5 AI tools that make 3D stupid simple" (Blender MCP,
+blender-skills, Hunyuan3D 2.1, UniRig, dream-loop), researched 2026‑11‑21. This page records what
+each tool is for and the result of the stack review on **2026‑12‑04**. Prices are list prices on
+that date; model rankings come from public leaderboards and were not tested on this studio's looks.
 
-| # | Tool | Repo | ★ | Licence | Runs where for you |
-|---|---|---|---|---|---|
-| 1 | Blender MCP | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) (renamed from `blender-mcp`) | 35k | MIT | Local |
-| 2 | Blender Skills | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 2.5k | MIT | Local |
-| 3 | Hunyuan3D 2.1 | [Tencent-Hunyuan/Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) | 4.5k | Tencent community licence | **Cloud** |
-| 4 | UniRig | [VAST-AI-Research/UniRig](https://github.com/VAST-AI-Research/UniRig) | 2.2k | MIT | **Cloud** |
-| 5 | dream-loop | [achimala/dream-loop](https://github.com/achimala/dream-loop) | 2.5k | MIT | Local (+ image API) |
-
-The video shows "blender-skills" as a `.claude/skills` folder. Several repos use that name;
-EL4CTEO's is the maintained one (pushed 2026‑11‑17, verified on Blender 5.3). Others:
-arjun988/blender-skills (94 skills) and ra100/blender-claude-plugin.
+| Stage | Tool | Status after the review |
+|---|---|---|
+| Drive a live Blender | Blender MCP `mcp-for-blender` | Keep, pinned to 2.5.0 in `.mcp.json` |
+| Blender know-how | `EL4CTEO/blender-skills` (28 skills) | Keep |
+| Shared scene code | `blender/reelkit` | New: replaces per-reel helper code |
+| Look matching | `reel-critic` agent (dream-loop pattern) | Keep the pattern; judged on one contact sheet |
+| Voice + caption timing | ElevenLabs v4 via OpenRouter, word timings from the same call | Replaced Flash v2.5 + Whisper |
+| Images | Seedream 5.5 via OpenRouter | Default changed; used for backgrounds, not look approval |
+| Music | Lyria 3 via OpenRouter | Keep for now; Google labels it legacy |
+| Image → 3D | Hunyuan3D 2.1 (free HF Space) | Keep as the free option; behind current paid models |
+| Auto-rigging | UniRig (community Replicate model) | Keep for now; has an official successor |
+| Edit | Remotion 4.0.548 | Keep |
+| Glue | TypeScript CLI (`node reel.mjs`) | Replaced the Python scripts |
 
 ---
 
-## 1 · Blender MCP (`mcp-for-blender`)
+## Blender MCP (`mcp-for-blender`, github ahujasid/mcp-for-blender)
 
-A Blender add-on opens a socket inside Blender. The MCP server bridges Claude to it.
-Nine tools: `execute_blender_code`, `look` (viewport/camera/multi-angle/frame strip, in
+A Blender add-on opens a socket inside Blender; the MCP server bridges Claude to it. Twelve tools
+as of 2.5.0: `execute_blender_code`, `look` (viewport/camera/multi-angle sheet/frame strip, in
 solid/material/rendered/wireframe), `get_scene_info`, `generate_3d` (Tripo, Hunyuan3D, Rodin,
-Meshy), `generate_gaussian_world` (World Labs, Blender 5.3+), `search_assets`/`import_asset`
-(Poly Haven, Sketchfab, Poly Pizza), `get_addon_status`, telemetry controls.
+Meshy), `generate_gaussian_world`, `generate_image`, `generate_video`, `search_assets` /
+`import_asset` (Poly Haven, Sketchfab, Poly Pizza), `get_addon_status`, `disable_telemetry`,
+`record_trajectory_feedback`.
 
-- Setup: `uvx mcp-for-blender setup` installs and enables the add-on and registers clients.
-  This project registers it in `.mcp.json`.
-- On Windows, if Claude can't find `uvx`, use the full path to `uvx.exe` or `cmd /c uvx …`.
-- It collects telemetry by default. Call `disable_telemetry` once if you don't want that.
-- `look` with `frames` mode is how the studio checks animation without a full render.
+- It releases about twice a week and changed licence from MIT to GPL‑3.0 at 2.4.0 (2026‑11‑29), so
+  the version is pinned. Update the pin deliberately, in `.mcp.json` and both setup scripts.
+- `execute_blender_code` runs arbitrary Python on the machine. `BLENDER_MCP_SAFE_MODE=1` blocks
+  file I/O, subprocess and network in scripts while still allowing render, save and import.
+- Token controls: `look(max_size=…)` caps the image's long side (default 768; use ≤ 512 for routine
+  checks), `mode="frames"` returns one strip for an animation, `mode="angles"` one multi-view sheet.
+- Telemetry: anonymous usage events are sent by default; prompts, code and screenshots only with
+  consent (off by default). `"DISABLE_TELEMETRY": "true"` in the server's `env` turns it all off.
+- The MCP is for live look-dev. Scripted builds, review frames and final renders run headless
+  through `node reel.mjs blender|review|shots`, which needs no MCP and no open Blender.
+- Blender Lab also publishes an official server (`lab/blender_mcp`): fewer tools, no sized
+  camera capture. Not used here.
 
-## 2 · Blender Skills (EL4CTEO)
+## Blender
 
-28 skills, each a `SKILL.md` plus tested scripts. Needs Blender 5.2 LTS or newer (5.3 recommended).
-Works with the MCP (live Blender) or headless (`blender -b`). The ones this studio leans on:
+5.3 (2026‑11‑10) is current; 5.2 is the LTS (to July 2028) and the minimum for blender-skills and
+`reelkit`. Relevant in 5.x: the engine id is `BLENDER_EEVEE`; the compositor node tree moved to
+`scene.compositing_node_group`; keyframe access goes through action slots/channelbags; 5.3 adds
+material lighting nodes for NPR and a per-scene effects stack (bloom, grain, vignette). `reelkit`
+is the one place that deals with these.
+
+## Blender Skills (EL4CTEO)
+
+28 skills, each a `SKILL.md` plus tested scripts; verified on 5.3. The ones this studio leans on:
 `blender-core` (always first), `blender-scene-setup`, `blender-pbr-materials`,
 `blender-character-rigging`, `blender-animation`, `blender-lighting-lookdev`,
-`blender-stylized-npr` (toon looks suit reels), `blender-rendering`, `blender-asset-qa`,
-`blender-weather-fx`, `blender-simulation`.
+`blender-stylized-npr`, `blender-rendering`, `blender-asset-qa`. Every installed skill adds its
+description to every request, so switch off the ones a session doesn't need (`/skill-doctor` shows
+the cost per skill).
 
-## 3 · Hunyuan3D 2.1
+## Voice and captions
 
-Image → mesh (Hunyuan3D-DiT) → PBR textures (Hunyuan3D-Paint: albedo, metallic, roughness).
-**VRAM: 10 GB shape, 21 GB texture, 29 GB both** (official README). That rules out local runs on a 4 GB card.
+`reel vo` calls OpenRouter's `/audio/speech` with `timestamp_granularities: ["word"]`. Every
+ElevenLabs model there returns the audio and the word timings together, so captions come from the
+synthesiser, not from transcribing its output. Default `elevenlabs/eleven-v4` (about $0.08 per 1k
+characters; rank 4 of 108 on the Artificial Analysis TTS arena on 2026‑12‑04, where the previous
+default, Flash v2.5, a low-latency model, ranked 62). Gemini TTS models return no timings.
+Whisper (`scripts/transcribe.py`) remains only for timing a recorded human voice.
 
-Ways to run it, in the order the wrapper tries them:
-1. **Official Hugging Face Space** `tencent/Hunyuan3D-2.1` (ZeroGPU A10G, free with a daily quota;
-   an `HF_TOKEN` raises it). API verified: `/generation_all` with `image`, `steps`=30,
-   `guidance_scale`=5, `seed`, `octree_resolution`=256, `check_box_rembg`, `num_chunks`,
-   `randomize_seed`. It returns the white mesh and the textured mesh.
-2. **Blender MCP `generate_3d`** with Tencent Cloud credentials (official API, PBR) or MCP Premium.
-3. Rent a GPU (≥24 GB, e.g. RunPod/Modal) and run the repo's `gradio_app.py`, then point the wrapper at it
-   with `--space http://host:port`.
+## Images
 
-Tips: one object per image, plain background, 3/4 view, no heavy occlusion. Then decimate in Blender
-(the raw mesh is dense) before rigging.
+`reel image` / `reel frames` use OpenRouter's `/images` endpoint. Listed and working model ids on
+2026‑12‑04: `bytedance-seed/seedream-5-5` (default; $0.02, up to 10 reference images),
+`openai/gpt-image-2.6-sunburst` (top of both public leaderboards; roughly $0.05–0.21),
+`google/gemini-nano-banana-2.1` (strong with several characters), `black-forest-labs/flux-3-image-klein`
+(cheap drafts), `recraft/recraft-v4.1-flash-v2` (paid; its `:free` variant is no longer listed).
 
-## 4 · UniRig
+## Music and sound effects
 
-Autoregressive skeleton prediction (Skeleton Tree Tokenization) + bone-point cross-attention
-skin weights. Works on humans, animals and odd topologies. SIGGRAPH '25, from Tsinghua + Tripo.
-**Needs a CUDA GPU with ≥8 GB VRAM**, Python 3.11, and bash launch scripts (Linux-first).
-Successor: [SkinTokens](https://github.com/VAST-AI-Research/SkinTokens), which combines skeleton and skin in one pass.
+Music: `google/lyria-3-clip-preview` (30 s, $0.04) and `google/lyria-3-pro-preview` through
+OpenRouter chat completions with audio output. Lyria 3.5 is current but is not on OpenRouter;
+ElevenLabs Music has the clearest written clearance for social video. Sound effects: the
+compositor plays built-in effects from `@remotion/sfx` (`"src": "builtin:<name>"`) or any file.
 
-Ways to run it:
-1. **Replicate** `aaronjmars/unirig-ai` (community model, ~$0.07/run): input `input_mesh`
-   (.glb/.obj/.fbx/.vrm), output a rigged file URL. Used by `.claude/skills/unirig`.
-2. Self-host via Docker on a rented GPU (repo's `generate_skeleton.sh` → `generate_skin.sh` →
-   `merge.sh`).
-3. Public HF Spaces for UniRig were in `RUNTIME_ERROR` when checked, so don't rely on them.
+## Hunyuan3D 2.1 (image → textured 3D asset)
 
-Its README warns that a bad skeleton ruins the skinning. Always inspect the skeleton before animating.
-For humanoids, Rigify (local, free, gives proper IK controls) is usually better than UniRig.
+Image → mesh → PBR textures; needs an NVIDIA GPU with 10–29 GB, so the wrapper
+(`.claude/skills/hunyuan3d`) calls the official Hugging Face Space (free ZeroGPU quota; an
+`HF_TOKEN` raises it). Open weights stop at 2.1 (June 2025); newer versions are hosted only. Paid
+alternatives with current-generation quality: Tripo H3.1/H3.5 and Meshy 7.1 (about $0.30–0.50 per
+textured asset, and both rig in the same service). Worth it for a hero character that will be
+reused across reels; the free Space is fine for props. The 2.1 licence excludes the EU, UK and
+South Korea.
 
-## 5 · dream-loop
+## UniRig (auto-rigging)
 
-A skill, not a model: (1) generate a target screenshot, (2) build towards it, (3) a separate critic
-subagent compares render and target, (4) loop until the critic is satisfied, (5) optionally dream a
-better target. It needs image generation, vision, and subagents. It expects the agent to bring its
-own image tool; here that's `scripts/openrouter.py` (`OPENROUTER_API_KEY`). Its bundled fal helper
-(`references/fal.md`, `scripts/fal-batch.mjs`) is for **image-to-3D** (Tripo/Trellis), not images; this
-studio uses Hunyuan3D for that, so `FAL_KEY` is optional. The README says it was tested mainly with
-GPT in Codex. Claude has vision and subagents, so it works here.
+Skeleton + skin weights for any mesh; needs a CUDA GPU, so it runs on Replicate
+(`aaronjmars/unirig-ai`, a community deployment, about $0.10 per run). Its authors' successor is
+SkinTokens. For humanoids, Rigify (local, free, proper IK controls) is usually better. Always
+inspect the skeleton before animating.
 
-This studio adds `reel-critic` (`.claude/agents/reel-critic.md`), which runs the same loop but
-judges against short-form criteria and checks motion across a keyframe strip, not one still.
+## The critic loop (dream-loop pattern)
 
----
+A separate agent compares the render with what the shot must show and returns PASS or FAIL with
+fixes; the builder never grades its own work. `reel-critic` judges one contact sheet (first,
+middle, last frame with safe-zone guides) against the beat and the style pack's rubric. Image cost
+is by area (a 1080×1920 image is about 2,700 tokens), so smaller frames save tokens and tiling
+does not.
 
-## What the video doesn't cover (and this studio adds)
+## Remotion (the edit)
 
-The five tools make 3D assets and scenes. A reel also needs timing, voice, captions, music, and a
-vertical export. Those come from:
+Captions, on-screen text, transitions, VO/music/sfx mixing and the final encode. 4.0.548 is the
+latest release (Remotion 5 is not out). The one independent head-to-head found against HyperFrames,
+its only serious agent-oriented rival, favoured Remotion. Free for individuals and companies of up
+to 3 people.
 
-- **Remotion** (`compositor/`) with its official agent skills (`remotion-dev/skills`). It handles
-  kinetic captions, VO/music mixing and the final 9:16 encode. Free for individuals and
-  companies of up to 3 people; larger teams need a company licence.
-- **OpenRouter** (`scripts/openrouter.py`, one key) for style frames (FLUX 3 Klein $0.009/image,
-  Recraft free tier for drafts, Nano Banana ~$0.04 for character-consistent edits), voice-over
-  (ElevenLabs Flash ~$0.04/min) and music (Lyria 3, $0.04 per 30 s clip). OpenRouter has no 3D-generation or
-  rigging models, so Hunyuan3D and UniRig stay on Hugging Face and Replicate.
-- **Whisper** (already installed, `medium` model cached) for word-level caption timing.
-- **ffmpeg** (installed) for QA, loudness checks and cover frames.
+## Delivery
+
+1080×1920, H.264, SDR BT.709 limited range, AAC 48 kHz is accepted by Instagram, TikTok and
+YouTube. −14 LUFS is YouTube's documented behaviour; Instagram and TikTok publish no target, so it
+is a reasonable single value, not a rule. Third-party restatements of the platforms' ad templates
+put the bottom of the safe area higher than this studio's 1420 px (around 1250 px for Reels); if
+captions get covered in the app, change `SAFE` in `src/schema/constants.ts`.

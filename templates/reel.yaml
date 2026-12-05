@@ -1,0 +1,73 @@
+# reel.yaml: the one hand-written description of a reel. One idea per reel.
+# Everything else is derived from it:
+#   reel vo <slug>      -> vo.txt, audio/vo.wav, audio/captions.json, timing.json (beat lengths come from the voice)
+#   reel frames <slug>  -> style frames from frames/jobs.json (prompts built from the style pack + cast below)
+#   reel render <slug>  -> out/<slug>.mp4
+# Run `reel check <slug>` after every edit: it says which gates pass.
+version: 2
+title: ""
+slug: new-reel                 # filled in by `reel new`
+platform: [instagram]          # instagram | tiktok | youtube_shorts
+style: cartoon                 # a style pack folder under styles/ (custom = free-form)
+
+length:
+  target_s: 25                 # planned length; the real length follows the voice-over
+  min_s: 15
+  max_s: 45
+
+hook: ""                       # what the viewer SEES in the first second (not just hears)
+payoff: ""                     # the one thing they remember
+cta: ""                        # e.g. "Follow for part 2"
+palette: []                    # 3-5 hex colours; overrides the style pack's palette
+
+voice:
+  source: tts                  # tts | recorded (audio/vo.wav + audio/vo_words.json) | none
+  # model: elevenlabs/eleven-v4  # must return word timings
+  # voice: brian               # `reel voices` lists the ids
+  # instructions: "warm, quick, conversational"
+  # speed: 1.0
+
+music:
+  mode: generated              # none | generated | file
+  prompt: "light upbeat electronic, 100 bpm, no vocals"   # mood, genre, tempo; never name artists or songs
+  # file: audio/track.wav      # a licensed track, when mode is file
+
+captions:
+  style: kinetic               # kinetic | subtitle | none
+  # emphasis_color: "#FFD23F"
+  # y: 1240                    # vertical centre in px (kept inside the safe zone)
+  # font_size: 92
+
+# Characters. Image prompts describe ONLY the cast a beat or job lists, so nobody is pasted into the wrong shot.
+cast: []
+#  - id: hero
+#    name: Maya
+#    description: "young woman, big dark curly hair, round glasses, mustard-yellow raincoat"
+#    humanoid: true
+#    ref: frames/hero_ref.png   # reference image, relative to the reel folder
+
+props: []
+
+# Beats in order. `vo` is the narration for the beat; timing comes from the synthesised voice.
+# A silent beat (empty vo) may only open or close the reel and must set hold_s.
+# Keep every stretch without a cut under 4 s: long beats need `cuts`.
+beats:
+  - id: hook
+    vo: "Imagine you could fold a city in half."
+    on_screen: "A street curls up into the sky like a page being turned"
+    emphasis: [fold]           # words from vo shown in the emphasis colour
+    route: blender             # blender | layers | code | image | video
+    camera: "push-in"
+    cast: []                   # ids from cast that appear in this beat
+    cuts: 0                    # camera cuts inside the beat
+  #   hold_s: 0.8              # last voiced beat: silence kept after its final word
+
+# Text placed on screen by the compositor (never ask an image or render to draw text).
+on_screen_text: []
+#  - text: "FOLD IT"
+#    beat: hook
+#    at_s: 0.2                 # seconds after the beat starts
+#    for_s: 1.5                # default: to the end of the beat
+#    animate: slam             # slam | pop | fade | none
+
+notes: ""

@@ -40,7 +40,7 @@ if (-not $SkipApps) {
     $addons = Join-Path $env:APPDATA ("Blender Foundation\Blender\{0}\scripts\addons" -f $ver.Replace("Blender ", ""))
     New-Item -ItemType Directory -Force $addons | Out-Null
     $env:BLENDERMCP_ADDONS_DIR = $addons
-    uvx mcp-for-blender install-addon
+    uvx mcp-for-blender@2.5.0 install-addon
     if ($LASTEXITCODE -ne 0) { throw "add-on install failed (exit $LASTEXITCODE)" }
     & $blender.FullName -b --factory-startup --python-expr "import bpy; bpy.ops.preferences.addon_enable(module='blender_mcp'); bpy.ops.wm.save_userpref()" | Out-Null
     Write-Host "add-on enabled in $ver"
@@ -74,8 +74,9 @@ if (-not (Test-Path $venvPy)) { uv venv (Join-Path $Root ".venv") --python 3.12 
 uv pip install --python $venvPy -q gradio_client
 if ($LASTEXITCODE -ne 0) { throw "venv package install failed" }
 
-Step "Compositor (Remotion)"
-Push-Location (Join-Path $Root "compositor"); npm install --no-fund --no-audit; Pop-Location
+Step "Node project (reel CLI + Remotion compositor)"
+Push-Location $Root; npm ci --no-fund --no-audit; Pop-Location
+if ($LASTEXITCODE -ne 0) { throw "npm ci failed (Node.js 22+ is required)" }
 
 Step ".env"
 $envFile = Join-Path $Root ".env"

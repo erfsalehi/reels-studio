@@ -1,0 +1,125 @@
+import { z } from "zod";
+
+/**
+ * reels/<slug>/reel.yaml: the one hand-written description of a reel. The script (vo.txt), the
+ * timing (timing.json), image prompts and shot lengths are all derived from it by `reel` commands.
+ *
+ * Parsing is lenient so a fresh template loads; the gate checker (`reel check`) is what insists
+ * on a hook, a budget that fits, and so on.
+ */
+
+export const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;
+
+export const Beat = z.object({
+  /** Short id used by shots, timing and Blender scripts, e.g. "b1" or "hook". */
+  id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/),
+  /** Narration spoken during this beat. Empty for a silent beat (allowed only first or last; set hold_s). */
+  vo: z.string().default(""),
+  /** Silent beat: its length in seconds. Voiced last beat: silence kept after the final word. */
+  hold_s: z.number().min(0).optional(),
+  /** What the viewer sees. */
+  on_screen: z.string().default(""),
+  /** Words from `vo` to show in the emphasis colour. */
+  emphasis: z.array(z.string()).default([]),
+  /**
+   * How the shot is made: blender = 3D render; layers = 2.5D cut-outs in the compositor;
+   * code = compositor graphics only; image = a still with a push-in; video = a supplied clip.
+   */
+  route: z.enum(["blender", "layers", "code", "image", "video"]).default("blender"),
+  /** Camera move in words, e.g. "push-in" or "orbit left". */
+  camera: z.string().default(""),
+  /** Ids from `cast` that appear in this beat. Image prompts only describe these characters. */
+  cast: z.array(z.string()).default([]),
+  /** Camera cuts inside the beat. A beat may run longer than 4 s only if cuts keep each stretch under 4 s. */
+  cuts: z.number().int().min(0).default(0),
+});
+export type Beat = z.infer<typeof Beat>;
+
+export const CastMember = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/),
+  name: z.string().default(""),
+  /** Appearance, written once and reused in every image prompt for beats that list this id. */
+  description: z.string().default(""),
+  humanoid: z.boolean().default(false),
+  /** Reference image for this character, relative to the reel folder. */
+  ref: z.string().optional(),
+});
+export type CastMember = z.infer<typeof CastMember>;
+
+export const ReelSpec = z.object({
+  version: z.literal(2),
+  title: z.string().default(""),
+  slug: z.string().regex(SLUG),
+  platform: z.array(z.enum(["instagram", "tiktok", "youtube_shorts"])).default(["instagram"]),
+  /** Style pack name: a folder under styles/. "custom" is the free-form pack. */
+  style: z.string().default("cartoon"),
+  length: z
+    .object({
+      /** Planned length in seconds. The real length follows the voice-over once it exists. */
+      target_s: z.number().positive().default(25),
+      min_s: z.number().positive().default(15),
+      max_s: z.number().positive().default(45),
+    })
+    .default({ target_s: 25, min_s: 15, max_s: 45 }),
+  /** What the viewer SEES in the first second (not just hears). */
+  hook: z.string().default(""),
+  /** The one thing they remember. */
+  payoff: z.string().default(""),
+  cta: z.string().default(""),
+  /** 3-5 hex colours; overrides the style pack's palette. */
+  palette: z.array(z.string()).default([]),
+  voice: z
+    .object({
+      source: z.enum(["tts", "recorded", "none"]).default("tts"),
+      model: z.string().optional(),
+      voice: z.string().optional(),
+      /** Tone and pacing direction, for models that take it. */
+      instructions: z.string().optional(),
+      speed: z.number().positive().optional(),
+    })
+    .default({ source: "tts" }),
+  music: z
+    .object({
+      mode: z.enum(["none", "generated", "file"]).default("generated"),
+      /** Mood, genre and tempo for a generated bed. Never name artists or songs. */
+      prompt: z.string().optional(),
+      /** A licensed track in audio/, when mode is "file". */
+      file: z.string().optional(),
+      bpm: z.number().positive().optional(),
+    })
+    .default({ mode: "generated" }),
+  captions: z
+    .object({
+      style: z.enum(["kinetic", "subtitle", "none"]).default("kinetic"),
+      emphasis_color: z.string().optional(),
+      y: z.number().optional(),
+      font_size: z.number().positive().optional(),
+    })
+    .default({ style: "kinetic" }),
+  cast: z.array(CastMember).default([]),
+  props: z.array(z.string()).default([]),
+  beats: z.array(Beat).default([]),
+  /** Text placed on screen by the compositor. Never ask an image or 3D render to draw text. */
+  on_screen_text: z
+    .array(
+      z.object({
+        text: z.string().min(1),
+        /** Beat during which the text shows. */
+        beat: z.string(),
+        /** Seconds after the beat starts (default 0) and how long it stays (default: to the end of the beat). */
+        at_s: z.number().min(0).optional(),
+        for_s: z.number().positive().optional(),
+        animate: z.enum(["slam", "pop", "fade", "none"]).optional(),
+      }),
+    )
+    .default([]),
+  notes: z.string().optional(),
+});
+export type ReelSpec = z.infer<typeof ReelSpec>;
+
+/** The narration as one string, in beat order: what gets sent to TTS and what captions must match. */
+export const scriptOf = (spec: Pick<ReelSpec, "beats">): string =>
+  spec.beats
+    .map((b) => b.vo.trim())
+    .filter(Boolean)
+    .join(" ");

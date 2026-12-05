@@ -5,8 +5,8 @@ description: Turn a photo, product shot or style-frame crop into a textured (PBR
 
 # Hunyuan3D 2.1: image → textured 3D asset
 
-The model needs 10–29 GB of VRAM, so it never runs on this laptop. The wrapper calls a Gradio deployment
-(by default the official Hugging Face Space).
+The model needs an NVIDIA GPU with 10–29 GB of VRAM, so it never runs on the studio machines (4 GB
+laptop, Apple Silicon Mac). The wrapper calls a Gradio deployment (by default the official Hugging Face Space).
 
 ## Prepare the input (most of the quality comes from this)
 
@@ -18,7 +18,8 @@ The model needs 10–29 GB of VRAM, so it never runs on this laptop. The wrapper
 ## Run
 
 ```
-.venv/Scripts/python .claude/skills/hunyuan3d/scripts/hunyuan3d.py <image> reels/<slug>/assets/<name>.glb
+.venv/Scripts/python .claude/skills/hunyuan3d/scripts/hunyuan3d.py <image> reels/<slug>/assets/<name>.glb   # Windows
+.venv/bin/python     .claude/skills/hunyuan3d/scripts/hunyuan3d.py <image> reels/<slug>/assets/<name>.glb   # macOS
 ```
 
 Options: `--seed N` (reproducible), `--octree 384` (finer, slower), `--white-only` (skip texture),

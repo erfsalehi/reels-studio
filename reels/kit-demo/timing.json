@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "total_frames": 261,
+  "total_s": 8.7,
+  "vo_start_frame": 0,
+  "vo_end_s": 8.1,
+  "beats": [
+    { "id": "drop", "start_s": 0.0, "end_s": 2.5, "start_frame": 0, "frames": 75, "words": null },
+    { "id": "hop", "start_s": 2.5, "end_s": 5.5, "start_frame": 75, "frames": 90, "words": null },
+    { "id": "pop", "start_s": 5.5, "end_s": 8.7, "start_frame": 165, "frames": 96, "words": null }
+  ]
+}

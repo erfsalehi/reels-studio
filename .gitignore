@@ -1,39 +1,112 @@
+# ---------------------------------------------------------------------------
+# Secrets: only .env.example is versioned
+# ---------------------------------------------------------------------------
 .env
-node_modules/
-vendor/
-reels/*/renders/
-reels/*/out/
-reels/*/blender/*.blend1
-.dream-loop/
-compositor/public/reel/
-__pycache__/
-*.mp4
-!templates/**
-.venv/
-logs/
+.env.*
+!.env.example
 
-# Third-party skill packs: installed from upstream by scripts/setup.ps1 (not redistributed here)
+# ---------------------------------------------------------------------------
+# Installed by scripts/setup.sh / setup.ps1 (never redistributed here)
+# ---------------------------------------------------------------------------
+node_modules/
+.venv/
+vendor/
+# Third-party skill packs copied in from vendor/
 .claude/skills/blender-*/
 .claude/skills/remotion-*/
 .claude/skills/dream-loop/
-.claude/settings.local.json
 
-# Reel media stays local: only briefs, beats, VO scripts, edit.json and per-reel scripts are versioned
+# ---------------------------------------------------------------------------
+# Claude Code: per-machine settings and worktrees
+# ---------------------------------------------------------------------------
+.claude/settings.local.json
+.claude/worktrees/
+.dream-loop/
+
+# ---------------------------------------------------------------------------
+# Reels: versioned = reel.yaml, edit.json, vo.txt, timing.json, captions,
+# per-reel scripts and notes. Media and build output stay local.
+# ---------------------------------------------------------------------------
+reels/*/renders/
+reels/*/out/
+# Derived for Blender by `reel blender` from the reel's style pack
+reels/*/style.json
+reels/**/*.log
+
+# images
 reels/**/*.png
 reels/**/*.jpg
 reels/**/*.jpeg
 reels/**/*.webp
+reels/**/*.gif
+reels/**/*.tif
+reels/**/*.tiff
 reels/**/*.exr
+reels/**/*.hdr
+# audio
 reels/**/*.wav
 reels/**/*.mp3
 reels/**/*.m4a
+reels/**/*.aac
+reels/**/*.flac
+reels/**/*.ogg
+# video
+reels/**/*.mov
+reels/**/*.webm
+reels/**/*.mkv
+# 3D
 reels/**/*.blend
-reels/**/*.blend1
 reels/**/*.glb
 reels/**/*.gltf
+reels/**/*.bin
 reels/**/*.fbx
 reels/**/*.obj
-reels/**/*.bin
+reels/**/*.mtl
+reels/**/*.stl
+reels/**/*.ply
+reels/**/*.abc
+reels/**/*.usd
+reels/**/*.usda
+reels/**/*.usdc
+reels/**/*.usdz
 
-# Render/build logs (local paths, noise)
-reels/**/*.log
+# Finished videos anywhere (Remotion Studio renders, test output)
+*.mp4
+/out/
+
+# Remotion: the CLI links the reel being rendered here
+public/reel/
+
+# Cost log (logs/openrouter_costs.csv) and other run logs
+logs/
+
+# ---------------------------------------------------------------------------
+# Blender: numbered backups (.blend1, .blend2, …) and in-progress saves
+# ---------------------------------------------------------------------------
+*.blend[0-9]*
+*.blend@
+
+# ---------------------------------------------------------------------------
+# Python / Node build and tool caches
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+npm-debug.log*
+.npm/
+coverage/
+
+# ---------------------------------------------------------------------------
+# OS and editor files
+# ---------------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/

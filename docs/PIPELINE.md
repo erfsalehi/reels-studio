@@ -1,137 +1,152 @@
 # The reel pipeline
 
-Eight stages. Each one produces a file in `reels/<slug>/` and ends with a **gate**: a check that must
-pass before the next stage starts. Each gate is cheap compared with the stage after it, so
-catching a problem there saves the expensive work that follows.
+Nine stages. Each one ends with a **gate**, and every gate except the look approval is a command
+that exits non-zero when it fails. A gate is cheap compared with the stage after it, so a problem
+caught there saves the expensive work that follows.
 
 ```
  idea
   │
   ▼
- 1 BRIEF ──────► brief.yaml            gate: hook ≤1s, length 15–45s, one clear payoff
+ 1 BRIEF ───────► reel.yaml (top half)      gate: reel check --stage brief
   │
   ▼
- 2 BEATS ──────► beats.md + vo.txt     gate: every beat ≤ 4s, VO read-time fits length
+ 2 BEATS ───────► reel.yaml (beats)         gate: reel check --stage beats
   │
   ▼
- 3 STYLE FRAMES► frames/target_*.png   gate: user approves (the only mandatory human gate)
-  │               (dream-loop "dream")
+ 3 VOICE ───────► audio/vo.wav              gate: reel check --stage vo
+  │               audio/captions.json         (the voice sets the timing for everything below)
+  │               timing.json
   ▼
- 4 ASSETS ─────► assets/*.glb          gate: blender-asset-qa clean, scale in metres, licences logged
-  │   Poly Haven/Sketchfab → procedural → Hunyuan3D 2.1
+ 4 LOOK ────────► renders/*/review/r1_sheet gate: the user approves (the only human gate)
+  │               (blockout stills, from Blender)
   ▼
- 5 RIG + ANIMATE► scene.blend          gate: `look frames` strip shows readable motion, no pops
-  │   Rigify / UniRig → blender-animation
-  ▼
- 6 SHOT LOOP ──► renders/shot_XX/      gate: reel-critic PASS (≤4 rounds per shot)
-  │   render keyframes → critic vs target → fix → repeat
-  ▼
- 7 FULL RENDER ► renders/shot_XX/*.png gate: frame count = duration × 30, no black frames
+ 5 ASSETS ──────► assets/, assets.md        gate: blender-asset-qa clean, licences logged
   │
   ▼
- 8 EDIT ───────► out/<slug>.mp4        gate: scripts/qa_check.py passes
-     Remotion: shots + VO + music + kinetic captions
+ 6 ANIMATE ─────► blender/scene.blend       gate: reel review sheet shows readable motion
+  │               (one scene per shot)
+  ▼
+ 7 SHOT LOOP ───► renders/<shot>/review/    gate: reel-critic PASS (≤ 4 rounds per shot)
+  │
+  ▼
+ 8 RENDER ──────► renders/<shot>/0001.png…  gate: reel shots (frame count and black-frame check)
+  │
+  ▼
+ 9 EDIT ────────► out/<slug>.mp4            gate: reel render (edit gates, then delivery QA)
 ```
+
+All commands are `node reel.mjs <command>`.
 
 ---
 
 ## 1 · Brief
 
-`reels/<slug>/brief.yaml`, built from the user's idea (template in `templates/brief.yaml`).
-It holds the hook line, target platform, length, style, characters/props, voice, music mood, and CTA.
+`reel new <slug> --style <pack>` creates the folder and a commented `reel.yaml`. Fill in the top
+half from the user's idea: title, hook, payoff, CTA, target length, style pack, voice, music, cast.
 
-**Gate:** the hook can be shown, not only said, in the first second. One idea per reel.
+**Gate:** `reel check <slug> --stage brief`. The hook must be something the viewer *sees* in the
+first second, and there is one idea per reel.
 
 ## 2 · Beats
 
-`beats.md` is a table of beats with timecodes, what's on screen, VO line, caption emphasis
-word, and camera move. `vo.txt` is the VO script alone.
+Write `beats:` in `reel.yaml`. Each beat has an id, its narration (`vo`), what is on screen, the
+emphasis words, the camera move, the cast in the shot, and its `route` (how the shot is made).
 
-Short-form rules baked in:
-- Beat 1 (0–1 s) is the strongest visual: a mid-action start, an impossible object, or a bold text slam.
-- Cut or change the camera every 1.5–4 s. Static shots longer than 4 s lose viewers.
-- VO pace about 2.7 words/s. Use `words / 2.7 ≤ length − 1.5` as the budget.
+Short-form rules:
+- Beat 1 is the strongest visual: a mid-action start, an impossible object, or a bold text slam.
+- Cut or change the camera every 1.5–4 s. A longer beat must declare `cuts:` inside it.
+- Pace is about 2.7 words per second; the script must fit the target length with 1.5 s to spare.
 - End on a loopable frame where possible, since loops lift watch time.
+- A silent beat (no narration) is allowed only first or last, with `hold_s`.
 
-**Gate:** sum of beats = target length; the VO budget holds.
+**Gate:** `reel check <slug> --stage beats` (ids, cast references, emphasis words, script budget).
+Show the user the hook and a short beat table in chat, and continue unless they object.
 
-## 3 · Style frames (dream-loop's "dream")
+## 3 · Voice and timing
 
-For each distinct shot, generate one **target frame** at 1080×1920 with an image model. Prompt it
-as an *in-engine render screenshot* (dream-loop's rule: never "concept art"). Save it as
-`frames/target_<shot>.png`. Images come from OpenRouter (`OPENROUTER_API_KEY`), all shots in one
-parallel batch: `python scripts/openrouter.py batch reels/<slug>/frames/jobs.json`. Generate the hero
-shot first and pass it as a reference for the rest so the character stays consistent. Cost is about
-$0.009 per frame (FLUX 3 Klein), or free with the rate-limited Recraft model for drafts.
+`reel vo <slug> --dry-run` prints the script and its budget. `reel vo <slug>` synthesises it and
+takes **word timings from the same call**, then writes `audio/vo.wav`, `audio/captions.json` and
+`timing.json` (each beat's start and length in frames). A recorded voice works too: set
+`voice.source: recorded`, supply `audio/vo.wav` and word timings in `audio/vo_words.json`
+(`scripts/transcribe.py` can produce them with Whisper), and run `reel timing <slug>`.
 
-**Gate:** show the frames to the user. This is the one place a human signs off on the look;
-everything after it is matched against these images automatically.
+Nothing downstream types a timecode: Blender scenes and edit shots read `timing.json`.
 
-## 4 · Assets
+**Gate:** `reel check <slug> --stage vo` (captions match the script word for word, plausible word
+lengths, final length in range, no stretch longer than 4 s without a cut). If the reel runs long,
+shorten the script and re-run; never speed the voice up.
 
-Work down the sourcing order in `CLAUDE.md`. For Hunyuan3D, crop the subject out of its target
-frame (or use the user's product photo) and run:
+## 4 · Look approval (the human gate)
 
-```
-.venv/Scripts/python .claude/skills/hunyuan3d/scripts/hunyuan3d.py <image.png> reels/<slug>/assets/<name>.glb
-```
+Build a **blockout** of each shot in Blender with the style pack's materials, lights and camera
+(`reel blender <slug> blender/build_scene.py`), then `reel review` each shot to get one contact
+sheet with safe-zone guides. Show the sheets to the user.
 
-Import, then apply `blender-scene-setup` conventions (metres, names, collections) and run
-`blender-asset-qa`. Log source and licence for every asset in `assets.md`.
+The approval image comes from Blender on purpose: what the user approves is what the pipeline can
+deliver. Generated images (`reel frames`) are for backgrounds, textures and cut-out art, and for
+mood references when the user asks, not for promising a look.
 
-## 5 · Rig and animate
+**Gate:** the user approves the sheets. This is the one place a human signs off on the look.
 
-- Humanoid: Rigify via `blender-character-rigging`, then `blender-animation` (keyframes or
-  Mixamo/mocap retargeting).
-- Non-humanoid: `python .claude/skills/unirig/scripts/unirig.py <mesh.glb> <rigged.glb>`, import,
-  check weights with `blender-asset-qa`, then animate.
-- Motion for reels: favour snappy ease-out (fast in, soft settle), overshoot on landings,
-  and anticipation before big moves. Use these deliberately, because at phone size small motion disappears.
+## 5 · Assets
 
-**Gate:** `look` with `frames` mode: every beat's key pose is readable as a silhouette.
+Work down the sourcing order in `CLAUDE.md`. Import, apply `blender-scene-setup` conventions
+(metres, names, collections), run `blender-asset-qa`, and log source and licence for every asset in
+`assets.md` (`reel frames`, `reel vo` and `reel music` add their own rows).
 
-## 6 · Shot loop (dream-loop critic, adapted for motion)
+## 6 · Animate
 
-For each shot:
-1. Set up camera (portrait 1080×1920 sensor, `blender-lighting-lookdev` for light).
-2. Render 3 keyframes (start, middle, end of the shot) in EEVEE at 50% resolution.
-3. Spawn the `reel-critic` agent with: the target frame, the 3 renders, the beat description.
-4. Apply the critic's top 3 fixes. Re-render. Repeat until PASS or 4 rounds.
+One scene per shot, local frames from `timing.json`, everything built on `blender/reelkit`
+(`blender/README.md`). Favour snappy ease-out, overshoot on landings and anticipation before big
+moves: at phone size small motion disappears. Every shot has a moving camera.
 
-The critic scores on the reel checklist (match to target, phone readability, safe zones,
-motion clarity, lighting/contrast, artefacts) as well as raw likeness, because a frame can match
-the target and still fail on a phone.
+**Gate:** a `reel review` sheet (first, middle, last frame) where each key pose reads as a
+silhouette and something clearly changes across the three frames.
 
-## 7 · Full render
+## 7 · Shot loop
 
-EEVEE by default (fits 4 GB VRAM), PNG sequence into `renders/shot_XX/####.png`, 1080×1920,
-30 fps. Use `blender-rendering` for batch/background rendering:
-`blender -b reels/<slug>/blender/scene.blend -a` (one scene per shot, or frame ranges).
+Per shot, up to 4 rounds:
+1. Run the cheap numeric checks first (`reelkit` safe-zone check; frame range matches timing).
+2. `reel review <slug> --blend … --scene shot_XX --round N` → one sheet.
+3. Spawn the `reel-critic` agent with the sheet path, the beat text, and the style pack's
+   `critic` lines. Give it nothing else, especially not your opinion.
+4. PASS → next shot. FAIL → apply its top 3 fixes only, then repeat.
 
-**Gate:** frame count per shot matches its beat length; no fully black/white frames
-(`scripts/qa_check.py --frames renders/shot_XX`).
+Shots are independent, so run the critics for different shots in parallel.
 
-## 8 · Edit (Remotion)
+## 8 · Render
 
-1. VO → `audio/vo.wav`: the user's recording, or
-   `python scripts/openrouter.py tts -f reels/<slug>/vo.txt -o reels/<slug>/audio/vo.wav` (~$0.04/min).
-2. Music → `audio/music.wav`: a licensed track, or
-   `python scripts/openrouter.py music "<mood, genre, bpm, no vocals>" -o reels/<slug>/audio/music.wav` ($0.04 per 30 s).
-3. `python scripts/transcribe.py reels/<slug>/audio/vo.wav --script reels/<slug>/vo.txt` → `audio/captions.json`.
-4. Write `reels/<slug>/edit.json` (shots, music, caption style). See `compositor/README.md`.
-5. `python scripts/render_reel.py <slug>`: renders, normalises loudness, writes the cover frame and runs QA.
+`reel shots <slug> --blend blender/scene.blend` renders every shot scene to
+`renders/<shot>/0001.png…` with the style pack's final preset, then checks each folder (frame
+count equals the beat length, no black frames, 1080×1920). Long renders: run in the background and
+keep working on the edit.
 
-**Gate:** QA passes. Then extract a cover frame (`out/cover.jpg`) from the hook.
+## 9 · Edit
+
+1. Music: `reel music <slug>` (or a licensed file in `audio/`). Ask for "no vocals".
+2. Write `edit.json` (`docs/COMPOSITOR.md`): one shot per beat or cut, linked with `"beat"`;
+   transitions where a cut needs softening; `sfx` on impacts and whooshes; `overlays` for every
+   piece of on-screen text.
+3. `reel render <slug>` runs the edit gates, renders once at delivery quality, normalises loudness,
+   writes `out/cover.jpg` and runs delivery QA. `--draft` gives a fast half-size preview.
+
+**Gate:** `reel render` exits 0. Report the output path, length, what QA checked, any shot that hit
+the 4-round cap, the money spent (`logs/openrouter_costs.csv`), and the cover frame path.
 
 ---
 
 ## Why this shape
 
-- **The human gate is at style frames.** Approving pictures is quick and approving renders is slow,
-  so locking the look before any 3D work is the cheapest place to say no.
-- **The critic is a separate agent.** A builder grading its own work is lenient. dream-loop's core
-  insight is a second set of eyes with only the target and the render.
-- **3D and 2D are split.** Blender does what only 3D can do. Remotion does type, captions,
-  audio and timing, which are faster to iterate in code than in Blender's VSE and are where reels win
-  or lose attention.
-- **The heavy models live in the cloud.** Your 4 GB GPU handles EEVEE and nothing more.
+- **The voice comes before the pictures.** Its real timing drives every later stage, so nothing
+  has to be retimed, and a script that runs long is fixed while it is still only text.
+- **The human gate is on Blender stills.** Approving a few sheets is quick, and what gets approved
+  is achievable by construction.
+- **Gates are commands.** A rule that is only written down gets broken; a command that exits 1
+  does not.
+- **The critic is a separate agent.** A builder grading its own work is lenient. The critic sees
+  only the sheet, the beat and the look's rubric.
+- **3D and 2D are split.** Blender does what only 3D can do. The compositor does type, captions,
+  audio and timing, which are faster to iterate in code and are where reels win or lose attention.
+- **Looks are packs.** A style is built and approved once, then reused, so each reel's script
+  contains only what is new.

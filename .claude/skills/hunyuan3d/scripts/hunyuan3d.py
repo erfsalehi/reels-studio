@@ -6,7 +6,8 @@ the public queue.
 
     python hunyuan3d.py photo.png out/asset.glb [--white-only] [--seed 1234] [--steps 30]
 
-Needs: gradio_client (installed in the studio .venv by scripts/setup.ps1)   (HF_TOKEN in .env raises the free GPU quota)
+Needs: gradio_client (installed in the studio .venv by scripts/setup.ps1 or scripts/setup.sh)
+(HF_TOKEN in .env raises the free GPU quota; HUNYUAN3D_SPACE in .env changes the default backend)
 """
 from __future__ import annotations
 
@@ -27,14 +28,16 @@ def load_env() -> None:
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
-            os.environ.setdefault(k.strip(), v.strip().strip('"'))
+            if v.strip():  # an empty "KEY=" line (as in .env.example) must not shadow the default
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
 def main() -> int:
+    load_env()  # before the parser is built, so HUNYUAN3D_SPACE from .env reaches the --space default
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("image", type=Path)
     p.add_argument("output", type=Path, help="destination file; the extension is replaced by the model's own")
-    p.add_argument("--space", default=os.environ.get("HUNYUAN3D_SPACE", "tencent/Hunyuan3D-2.1"))
+    p.add_argument("--space", default=os.environ.get("HUNYUAN3D_SPACE") or "tencent/Hunyuan3D-2.1")
     p.add_argument("--steps", type=int, default=30)
     p.add_argument("--guidance", type=float, default=5.0)
     p.add_argument("--seed", type=int, default=None, help="fixed seed; omit for random")
@@ -43,14 +46,14 @@ def main() -> int:
     p.add_argument("--white-only", action="store_true", help="save the untextured mesh instead of the PBR one")
     a = p.parse_args()
 
-    load_env()
     if not a.image.exists():
         print(f"error: {a.image} not found", file=sys.stderr)
         return 2
     try:
         from gradio_client import Client, handle_file
     except ImportError:
-        print("error: run scripts/setup.ps1 and use .venv/Scripts/python", file=sys.stderr)
+        print("error: gradio_client is missing. Run scripts/setup.ps1 (Windows) or scripts/setup.sh (macOS) "
+              "and use the studio venv: .venv/Scripts/python or .venv/bin/python", file=sys.stderr)
         return 2
 
     print(f"[hunyuan3d] connecting to {a.space} …", flush=True)
