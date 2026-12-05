@@ -335,6 +335,7 @@ export function editGates(d: ReelData): GateResult[] {
   const small: string[] = [];
   for (const o of edit.overlays ?? []) {
     if (o.type === "text" && o.fontSize !== undefined && o.fontSize < MIN_FONT_PX) small.push(`text "${o.text}" ${fmt(o.fontSize)}px`);
+    if (o.type === "tag" && o.fontSize !== undefined && o.fontSize < MIN_FONT_PX) small.push(`tag "${o.text}" ${fmt(o.fontSize)}px`);
   }
   edit.shots.forEach((shot, i) => {
     if (shot.type !== "layers") return;

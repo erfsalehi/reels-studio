@@ -1,0 +1,26 @@
+{
+  "shots": [
+    { "type": "frames", "src": "renders/shot_01", "beat": "b1" },
+    { "type": "frames", "src": "renders/shot_02", "beat": "b2", "transition": { "type": "whip", "frames": 6 } },
+    { "type": "frames", "src": "renders/shot_03", "beat": "b3", "punch": true },
+    { "type": "frames", "src": "renders/shot_04", "beat": "b4", "transition": { "type": "whip", "frames": 6 } }
+  ],
+  "overlays": [
+    { "type": "bid", "from": 127, "frames": 58, "value": 1000000, "countFrames": 16, "exitFrames": 6, "x": 130, "y": 320 },
+    { "type": "tag", "text": "Your mailbox", "from": 188, "frames": 66, "x": 400, "y": 740, "fontSize": 64 }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1320,
+    "fontSize": 84
+  },
+  "emphasis": ["home", "road", "trip", "stranger", "million", "mailbox"]
+}

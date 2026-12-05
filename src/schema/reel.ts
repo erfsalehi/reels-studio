@@ -22,10 +22,10 @@ export const Beat = z.object({
   /** Words from `vo` to show in the emphasis colour. */
   emphasis: z.array(z.string()).default([]),
   /**
-   * How the shot is made: blender = 3D render; layers = 2.5D cut-outs in the compositor;
+   * How the shot is made: blender = 3D render; three = 3D in three.js (src/three kit, `reel three`); layers = 2.5D cut-outs in the compositor;
    * code = compositor graphics only; image = a still with a push-in; video = a supplied clip.
    */
-  route: z.enum(["blender", "layers", "code", "image", "video"]).default("blender"),
+  route: z.enum(["blender", "three", "layers", "code", "image", "video"]).default("blender"),
   /** Camera move in words, e.g. "push-in" or "orbit left". */
   camera: z.string().default(""),
   /** Ids from `cast` that appear in this beat. Image prompts only describe these characters. */

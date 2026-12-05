@@ -23,6 +23,7 @@ const COMMANDS: Record<string, () => Promise<Command>> = {
   blender: () => import("./commands/blender"),
   review: () => import("./commands/review"),
   shots: () => import("./commands/shots"),
+  three: () => import("./commands/three"),
 };
 
 async function help(): Promise<string> {

@@ -1,0 +1,79 @@
+# The Mailbox Offer, rebuilt in 3D with three.js (route: three). Same story, narration and music as the
+# 2D version in reels/mailbox-offer (frozen reference); the voice and music files are copied from it.
+version: 2
+title: "The Mailbox Offer (3D)"
+slug: mailbox-offer-3d
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 8.6
+  min_s: 5          # the user asked for "only a few seconds"
+  max_s: 12
+
+hook: "A toon-shaded 3D traveller striding straight at the camera down a dusk suburban sidewalk, caption 'IMAGINE YOU COME HOME' from frame 1"
+payoff: "A stranger bids ONE MILLION dollars for a plain red mailbox; the HIGHEST BID counter slams up"
+cta: ""
+palette: ["#8E86D8", "#F6B48C", "#7CC04B", "#D8402F", "#FFD23F"]   # dusk lavender, peach, lawn green, mailbox red, caption yellow
+
+voice:
+  source: recorded   # audio/vo.wav + audio/vo_words.json, copied from reels/mailbox-offer (ElevenLabs "brian")
+
+music:
+  mode: file
+  file: audio/music.wav   # the Lyria bed generated for reels/mailbox-offer
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1320
+  font_size: 84
+
+cast:
+  - id: maya
+    name: Maya (you)
+    description: "young woman, big dark curly hair, round glasses, mustard-yellow raincoat over a navy/white striped shirt, dark jeans, white sneakers, pulling a teal rolling suitcase"
+    humanoid: true
+  - id: collector
+    name: The Collector
+    description: "tall thin older man, silver slicked-back hair, thin moustache, burgundy three-piece suit, gold bow tie, holding an open silver briefcase full of cash"
+    humanoid: true
+
+props: [red mailbox on a post, teal suitcase, silver briefcase of cash, pastel suburban houses, round trees, sidewalk, picket fences]
+
+beats:
+  - id: b1
+    vo: "Imagine you come home from a road trip,"
+    on_screen: "Maya walks toward the camera down a dusk suburban sidewalk pulling her suitcase; the camera backs away ahead of her"
+    emphasis: [home, road, trip]
+    route: three
+    camera: "slow dolly back, slight low angle"
+    cast: [maya]
+  - id: b2
+    vo: "and a stranger is waiting."
+    on_screen: "Over Maya's shoulder: the Collector waits on her front lawn beside the red mailbox, holding an open briefcase of cash; he lifts it toward her"
+    emphasis: [stranger]
+    route: three
+    camera: "over-the-shoulder push-in"
+    cast: [maya, collector]
+  - id: b3
+    vo: "One million dollars..."
+    on_screen: "Medium shot of the Collector presenting the cash; the HIGHEST BID counter slams in and rolls up to $1,000,000"
+    emphasis: [million]
+    route: three
+    camera: "punch-in then slow push"
+    cast: [collector]
+  - id: b4
+    vo: "for your mailbox."
+    on_screen: "Low close-up on the red mailbox, the Collector's case of cash at frame edge as he leans toward it; a YOUR MAILBOX tag pops over it"
+    emphasis: [mailbox]
+    route: three
+    camera: "low push-in on the mailbox"
+    cast: [collector]
+    hold_s: 1.7
+
+on_screen_text: []
+
+notes: >-
+  The HIGHEST BID counter (b3, exits early in b4) and the YOUR MAILBOX tag are compositor overlays
+  (edit.json), never drawn in three.js.

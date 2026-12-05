@@ -9,7 +9,7 @@ export const StylePack = z.object({
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   description: z.string().default(""),
   /** Which production routes suit this look, best first. */
-  routes: z.array(z.enum(["blender", "layers", "code", "image", "video"])).default(["blender"]),
+  routes: z.array(z.enum(["blender", "three", "layers", "code", "image", "video"])).default(["blender"]),
   palette: z.array(z.string()).default([]),
   /** Render look for blender/reelkit/render.py. Keys are documented in blender/reelkit/render.py. */
   blender: z

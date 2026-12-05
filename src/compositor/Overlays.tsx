@@ -1,7 +1,8 @@
 import React from "react";
 import { Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { SAFE, type BidOverlay, type Overlay } from "../schema";
+import { SAFE, type BidOverlay, type Overlay, type TagOverlay } from "../schema";
 import { getFont } from "./fonts";
+import { Tag } from "./Layers";
 import { TextOverlay } from "./TextOverlay";
 
 /** Game-show style counter ("HIGHEST BID $1,000,000") that slams in and rolls up to its value. */
@@ -80,11 +81,23 @@ const BidCounter: React.FC<{ o: BidOverlay }> = ({ o }) => {
   );
 };
 
+/** Pointer tag that springs up from its tip and, with exitFrames, shrinks back into it. */
+const TagPop: React.FC<{ o: TagOverlay }> = ({ o }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const exitN = o.exitFrames ?? 0;
+  const exit = exitN
+    ? interpolate(frame, [o.frames - exitN, o.frames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.back(1.6)) })
+    : 1;
+  const enter = spring({ frame, fps, config: { damping: 9, stiffness: 260 } });
+  return <Tag text={o.text} x={o.x} y={o.y} scale={enter * exit} color={o.color} fontSize={o.fontSize ?? 64} />;
+};
+
 export const Overlays: React.FC<{ overlays: Overlay[] }> = ({ overlays }) => (
   <>
     {overlays.map((o, i) => (
       <Sequence key={i} from={o.from} durationInFrames={o.frames} name={`overlay ${i + 1} (${o.type})`} layout="none">
-        {o.type === "bid" ? <BidCounter o={o} /> : <TextOverlay o={o} />}
+        {o.type === "bid" ? <BidCounter o={o} /> : o.type === "tag" ? <TagPop o={o} /> : <TextOverlay o={o} />}
       </Sequence>
     ))}
   </>

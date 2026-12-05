@@ -84,6 +84,9 @@ horizontal motion blur). A transition on the first shot is ignored.
   `animate`: `slam` (default; drops in from 2.4× and overshoots), `pop` (spring), `fade` (in and out), `none`.
   A `\n` in `text` forces a line break.
 - `bid`: game-show counter; `label`, `value`, `fromValue`, `countFrames`, `exitFrames`, `x`, `y`.
+- `tag`: pill-with-pointer callout ("YOUR MAILBOX") that springs up from its tip; `text`, `x`, `y`
+  (where the tip lands, e.g. the top of a prop in a rendered shot), `color` (default `#D8402F`),
+  `fontSize` (default 64), `exitFrames`. Use it to point at something in a `frames` shot.
 
 ### Captions
 

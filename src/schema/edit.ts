@@ -157,10 +157,29 @@ const TextOverlay = z.object({
   animate: z.enum(["slam", "pop", "fade", "none"]).optional(),
 });
 
-export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay]);
+/**
+ * A pointer tag ("YOUR MAILBOX") that pops in over a point of interest, e.g. a prop in a rendered
+ * 3D shot. (x, y) is where the pointer's tip lands, in px. Timing is in global frames.
+ */
+const TagOverlay = z.object({
+  type: z.literal("tag"),
+  text: z.string().min(1),
+  from: z.number().int().min(0),
+  frames,
+  x: z.number(),
+  y: z.number(),
+  /** Pill colour (default the cartoon red #D8402F); text is white with an ink border. */
+  color: z.string().optional(),
+  fontSize: z.number().positive().optional(),
+  /** Frames at the end of `frames` used to pop the tag out (default 0 = cut). */
+  exitFrames: z.number().int().min(0).optional(),
+});
+
+export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay, TagOverlay]);
 export type Overlay = z.infer<typeof Overlay>;
 export type BidOverlay = z.infer<typeof BidOverlay>;
 export type TextOverlay = z.infer<typeof TextOverlay>;
+export type TagOverlay = z.infer<typeof TagOverlay>;
 
 /** A sound effect. `src` is a file in the reel folder, or `builtin:<name>` for one from @remotion/sfx. */
 export const Sfx = z.object({

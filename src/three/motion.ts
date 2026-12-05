@@ -1,0 +1,165 @@
+/**
+ * Frame-driven motion maths for three.js shots. Pure functions of the shot-local frame, so every frame
+ * renders the same way in any order (Remotion renders frames in parallel and out of order).
+ * Angles are in degrees in this module's API; the Humanoid converts.
+ */
+
+export type Ease = (t: number) => number;
+
+export const ease = {
+  linear: (t: number) => t,
+  in: (t: number) => t * t * t,
+  out: (t: number) => 1 - (1 - t) ** 3,
+  inout: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2),
+  /** Smooth, symmetric: camera moves that span a whole shot. */
+  smooth: (t: number) => t * t * (3 - 2 * t),
+  /** Overshoot then settle: pops and arrivals. */
+  back: (t: number, s = 1.7) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2,
+} satisfies Record<string, Ease | ((t: number, s?: number) => number)>;
+
+export const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export type Vec3 = [number, number, number];
+export const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+/** 0..1 progress of `frame` through [f0, f1], eased. */
+export const progress = (frame: number, f0: number, f1: number, e: Ease = ease.smooth) =>
+  f1 <= f0 ? (frame >= f1 ? 1 : 0) : e(clamp01((frame - f0) / (f1 - f0)));
+
+/**
+ * Keyframe track: [[frame, value], ...] sorted by frame. Holds the first/last value outside the range.
+ * The ease of a segment is the one given on the key that starts it (default smooth), like reelkit.
+ */
+export type Key<V> = [number, V] | [number, V, Ease];
+export function track(frame: number, keys: Key<number>[]): number {
+  if (!keys.length) return 0;
+  if (frame <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [f0, v0, e] = keys[i];
+    const [f1, v1] = keys[i + 1];
+    if (frame <= f1) return lerp(v0, v1, progress(frame, f0, f1, e ?? ease.smooth));
+  }
+  return keys[keys.length - 1][1];
+}
+export function track3(frame: number, keys: Key<Vec3>[]): Vec3 {
+  return [0, 1, 2].map((i) => track(frame, keys.map((k) => [k[0], k[1][i], k[2]] as Key<number>))) as Vec3;
+}
+
+/** Decaying wobble that starts at `at`: 0 before, `amount` peak, settles over ~`decay` frames. */
+export const wobble = (frame: number, at: number, amount: number, decay = 6, speed = 0.45) =>
+  frame < at ? 0 : amount * Math.exp(-(frame - at) / decay) * Math.sin((frame - at) * speed * Math.PI);
+
+/** Deterministic PRNG (mulberry32) for scattering props: same seed, same layout, every frame. */
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Joint rotations of the Humanoid in degrees: [x, y, z]. x = pitch (forward/back swing). */
+export type Rot = Vec3;
+export type LimbPose = { root: Rot; mid: number };
+export type Pose = {
+  /** Hips height offset (m) on top of the rest height: bob, crouch. */
+  hipsY: number;
+  hips: Rot;
+  spine: Rot;
+  head: Rot;
+  armL: LimbPose;
+  armR: LimbPose;
+  legL: LimbPose;
+  legR: LimbPose;
+};
+
+export const REST: Pose = {
+  hipsY: 0,
+  hips: [0, 0, 0],
+  spine: [0, 0, 0],
+  head: [0, 0, 0],
+  // arms hang slightly away from the body; mid = elbow bend (positive bends the forearm forward)
+  armL: { root: [0, 0, 6], mid: 8 },
+  armR: { root: [0, 0, -6], mid: 8 },
+  // mid = knee bend (positive bends the shin back)
+  legL: { root: [0, 0, 0], mid: 0 },
+  legR: { root: [0, 0, 0], mid: 0 },
+};
+
+const addRot = (a: Rot, b: Rot): Rot => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+
+/** Blend two poses (t = 0 → a, 1 → b). */
+export function mixPose(a: Pose, b: Pose, t: number): Pose {
+  const limb = (x: LimbPose, y: LimbPose): LimbPose => ({ root: lerp3(x.root, y.root, t), mid: lerp(x.mid, y.mid, t) });
+  return {
+    hipsY: lerp(a.hipsY, b.hipsY, t),
+    hips: lerp3(a.hips, b.hips, t),
+    spine: lerp3(a.spine, b.spine, t),
+    head: lerp3(a.head, b.head, t),
+    armL: limb(a.armL, b.armL),
+    armR: limb(a.armR, b.armR),
+    legL: limb(a.legL, b.legL),
+    legR: limb(a.legR, b.legR),
+  };
+}
+
+/** Add `delta`'s rotations to `base` (layering: walk + a head turn, idle + a gesture). */
+export function layerPose(base: Pose, delta: Partial<Pose>): Pose {
+  const limb = (b: LimbPose, d?: LimbPose): LimbPose => (d ? { root: addRot(b.root, d.root), mid: b.mid + d.mid } : b);
+  return {
+    hipsY: base.hipsY + (delta.hipsY ?? 0),
+    hips: delta.hips ? addRot(base.hips, delta.hips) : base.hips,
+    spine: delta.spine ? addRot(base.spine, delta.spine) : base.spine,
+    head: delta.head ? addRot(base.head, delta.head) : base.head,
+    armL: limb(base.armL, delta.armL),
+    armR: limb(base.armR, delta.armR),
+    legL: limb(base.legL, delta.legL),
+    legR: limb(base.legR, delta.legR),
+  };
+}
+
+/**
+ * Cartoon walk cycle. `stepFrames` = frames per step (a full cycle is two steps). `stride` scales
+ * the swing (1 = normal). Conventions (character faces +Z): a negative x pitch swings a limb
+ * forward; knees bend the shin back, elbows bend the forearm forward.
+ * Contact (legs at full extension) is at |sin| = 1, where the body is lowest; passing (legs
+ * together) is at sin = 0, where it is highest. That rise and fall is what reads as weight.
+ */
+export function walkPose(frame: number, stepFrames = 15, stride = 1): Pose {
+  const ph = (frame / stepFrames) * Math.PI; // one step = PI
+  const s = Math.sin(ph);
+  const c = Math.cos(ph);
+  const swing = 26 * stride;
+  // a knee bends while its leg swings forward and most at passing; the left leg swings forward when c > 0
+  const kneeL = Math.max(0, c) * 50 * stride + 5;
+  const kneeR = Math.max(0, -c) * 50 * stride + 5;
+  return {
+    hipsY: -0.045 * stride * Math.abs(s) + 0.012,
+    hips: [0, 6 * s * stride, 2.5 * c],
+    spine: [5 * stride, -9 * s * stride, -2 * c],
+    head: [-3, 4 * s * stride, 1.5 * c],
+    armL: { root: [swing * 1.05 * s, 0, 8], mid: 14 + 10 * Math.max(0, s) },
+    armR: { root: [-swing * 1.05 * s, 0, -8], mid: 14 + 10 * Math.max(0, -s) },
+    legL: { root: [-swing * s, 0, 0], mid: kneeL },
+    legR: { root: [swing * s, 0, 0], mid: kneeR },
+  };
+}
+
+/** Standing idle: breathing, a slow weight shift and a little head drift. Never fully still. */
+export function idlePose(frame: number, period = 60): Pose {
+  const b = Math.sin((2 * Math.PI * frame) / period);
+  const w = Math.sin((2 * Math.PI * frame) / (period * 1.9));
+  return layerPose(REST, {
+    hipsY: 0.006 * b,
+    hips: [0, 0, 1.5 * w],
+    spine: [1.5 * b, 0, -1.2 * w],
+    head: [1 * b, 2 * w, 0.8 * w],
+    armL: { root: [1.5 * b, 0, 1 * b], mid: 2 * b },
+    armR: { root: [1.5 * b, 0, -1 * b], mid: 2 * b },
+    legL: { root: [0, 0, -1.5 * w], mid: 0 },
+    legR: { root: [0, 0, -1.5 * w], mid: 0 },
+  });
+}

@@ -90,22 +90,18 @@ const ImageLayer: React.FC<{ layer: ImageStageLayer; frames: number }> = ({ laye
   );
 };
 
-const LabelLayer: React.FC<{ layer: LabelStageLayer }> = ({ layer }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const enter = spring({ frame: frame - layer.at, fps, config: { damping: 11, stiffness: 240 } });
-  if (frame < layer.at) return null;
-  const bg = layer.color ?? "#D8402F";
+/** The pill-with-pointer tag. Positioned by its pointer tip at (x, y); `scale` animates from the tip. */
+export const Tag: React.FC<{ text: string; x: number; y: number; scale: number; color?: string; fontSize?: number }> = ({ text, x, y, scale, color, fontSize }) => {
   const font = getFont(undefined);
   return (
     <div
       style={{
         position: "absolute",
-        left: layer.x,
-        top: layer.y,
+        left: x,
+        top: y,
         translate: "-50% -100%",
         transformOrigin: "50% 100%",
-        scale: `${enter}`,
+        scale: `${scale}`,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -113,33 +109,41 @@ const LabelLayer: React.FC<{ layer: LabelStageLayer }> = ({ layer }) => {
     >
       <div
         style={{
-          background: bg,
+          background: color ?? "#D8402F",
           color: "white",
           fontFamily: font.family,
           fontWeight: font.weight,
-          fontSize: layer.fontSize ?? 40,
-          padding: "10px 22px",
-          borderRadius: 14,
-          border: "5px solid #1b1320",
+          fontSize: fontSize ?? 40,
+          padding: "0.25em 0.55em",
+          borderRadius: "0.35em",
+          border: `${Math.max(5, (fontSize ?? 40) * 0.12)}px solid #1b1320`,
           whiteSpace: "nowrap",
           textTransform: "uppercase",
           boxShadow: "0 8px 0 rgba(0,0,0,0.25)",
         }}
       >
-        {layer.text}
+        {text}
       </div>
       <div
         style={{
           width: 0,
           height: 0,
-          borderLeft: "18px solid transparent",
-          borderRight: "18px solid transparent",
-          borderTop: `26px solid #1b1320`,
+          borderLeft: `${(fontSize ?? 40) * 0.45}px solid transparent`,
+          borderRight: `${(fontSize ?? 40) * 0.45}px solid transparent`,
+          borderTop: `${(fontSize ?? 40) * 0.65}px solid #1b1320`,
           marginTop: -2,
         }}
       />
     </div>
   );
+};
+
+const LabelLayer: React.FC<{ layer: LabelStageLayer }> = ({ layer }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const enter = spring({ frame: frame - layer.at, fps, config: { damping: 11, stiffness: 240 } });
+  if (frame < layer.at) return null;
+  return <Tag text={layer.text} x={layer.x} y={layer.y} scale={enter} color={layer.color} fontSize={layer.fontSize} />;
 };
 
 const cam = (k: CameraKey | undefined): CameraKey => k ?? { x: W / 2, y: H / 2, scale: 1 };
