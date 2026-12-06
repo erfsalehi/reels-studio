@@ -11,7 +11,7 @@ that date; model rankings come from public leaderboards and were not tested on t
 | Blender know-how | `EL4CTEO/blender-skills` (28 skills) | Keep |
 | Shared scene code | `blender/reelkit` | New: replaces per-reel helper code |
 | Look matching | `reel-critic` agent (dream-loop pattern) | Keep the pattern; judged on one contact sheet |
-| Voice + caption timing | ElevenLabs v4 via OpenRouter, word timings from the same call | Replaced Flash v2.5 + Whisper |
+| Voice + caption timing | Gemini TTS via OpenRouter, word timings from a Scribe v2 transcript aligned to the script | Replaced ElevenLabs v4 as the default (still available) |
 | Images | Seedream 5.5 via OpenRouter | Default changed; used for backgrounds, not look approval |
 | Music | Lyria 3 via OpenRouter | Keep for now; Google labels it legacy |
 | Image → 3D | Hunyuan3D 2.1 (free HF Space) | Keep as the free option; behind current paid models |
@@ -62,12 +62,16 @@ the cost per skill).
 
 ## Voice and captions
 
-`reel vo` calls OpenRouter's `/audio/speech` with `timestamp_granularities: ["word"]`. Every
-ElevenLabs model there returns the audio and the word timings together, so captions come from the
-synthesiser, not from transcribing its output. Default `elevenlabs/eleven-v4` (about $0.08 per 1k
-characters; rank 4 of 108 on the Artificial Analysis TTS arena on 2026‑12‑04, where the previous
-default, Flash v2.5, a low-latency model, ranked 62). Gemini TTS models return no timings.
-Whisper (`scripts/transcribe.py`) remains only for timing a recorded human voice.
+`reel vo` calls OpenRouter's `/audio/speech`. The default voice model is Gemini TTS
+(`google/gemini-3.8-flash-tts`, voice `Charon`; `reel voices` lists the 30 Gemini voices, and
+`voice.instructions` in reel.yaml steers tone and pace). Gemini returns audio only, so `reel vo` then
+transcribes that audio with word timestamps (`elevenlabs/scribe-v2` on the same OpenRouter key,
+`OPENROUTER_STT_MODEL` to change it) and aligns the transcript letter by letter onto the exact text it
+sent (`src/lib/align.ts`). Each script word takes the times of the letters it lines up with, so a
+transcriber's misspelling or a split word never reaches the captions. ElevenLabs models (`--model elevenlabs/eleven-v4`, or `voice.model`
+in reel.yaml) return the audio and the word timings in one call and need no alignment; voice names
+differ between the two families. Whisper (`scripts/transcribe.py`) remains only for timing a recorded
+human voice.
 
 ## Images
 

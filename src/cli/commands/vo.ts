@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RULES, scriptOf, ttsScriptOf, type ReelSpec, type Word } from "../../schema";
@@ -6,7 +6,8 @@ import { modelDefaults } from "../../lib/env";
 import { ReelError } from "../../lib/errors";
 import { duration, ffmpeg, toWav48 } from "../../lib/ffmpeg";
 import { beatsGates, formatGate, gatesFailed, loadReelData, voGates } from "../../lib/gates";
-import { OpenRouter } from "../../lib/openrouter";
+import { alignTextToTranscript } from "../../lib/align";
+import { OpenRouter, returnsWordTimings, type SpeechRequest } from "../../lib/openrouter";
 import { loadCaptions, loadReelSpec } from "../../lib/spec";
 import { scriptWords } from "../../lib/timing";
 import { beatTable, existingReel, logAsset, needPositional, parse, show, today } from "../util";
@@ -20,15 +21,16 @@ export const SPEAKER_GAP_S = 0.15;
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 type Beats = ReelSpec["beats"];
-/** Consecutive voiced beats that share a voice: one TTS call each. Silent beats are left out. */
-export function voiceRuns(spec: Pick<ReelSpec, "beats">, fallback: string): { voice: string; beats: Beats }[] {
-  const runs: { voice: string; beats: Beats }[] = [];
+/** Consecutive voiced beats that share a voice and direction: one TTS call each. Silent beats are left out. */
+export function voiceRuns(spec: Pick<ReelSpec, "beats">, fallback: string, direction?: string): { voice: string; instructions?: string; beats: Beats }[] {
+  const runs: { voice: string; instructions?: string; beats: Beats }[] = [];
   for (const b of spec.beats) {
     if (!b.vo.trim()) continue;
     const v = b.voice ?? fallback;
+    const ins = b.instructions ?? direction;
     const last = runs[runs.length - 1];
-    if (last && last.voice === v) last.beats.push(b);
-    else runs.push({ voice: v, beats: [b] });
+    if (last && last.voice === v && last.instructions === ins) last.beats.push(b);
+    else runs.push({ voice: v, instructions: ins, beats: [b] });
   }
   return runs;
 }
@@ -51,6 +53,26 @@ async function concatWithGaps(parts: string[], gap: number, out: string): Promis
   const chain = labels.map((l) => (l === "[gap]" ? `[g${g++}]` : l)).join("");
   const graph = `${fmt};${silence};${chain}concat=n=${labels.length}:v=0:a=1[out]`;
   await ffmpeg([...inputs, "-filter_complex", graph, "-map", "[out]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", out]);
+}
+
+/**
+ * One TTS call to a 48 kHz WAV at `out`, with its word timings. Models that return timings (ElevenLabs) give
+ * them in the same call; the rest (Gemini) are transcribed with word timestamps by `sttModel`, and those
+ * times are aligned letter by letter onto the exact text sent, so the words kept are the script's own.
+ */
+export async function synthesise(api: OpenRouter, req: SpeechRequest, out: string, sttModel: string): Promise<Word[]> {
+  if (returnsWordTimings(req.model)) {
+    const res = await api.speechWithTimestamps(req);
+    await toWav48(res.audioBytes, out, res.pcm);
+    api.logCost("tts", req.model, show(out), null);
+    return res.words;
+  }
+  const res = await api.speech(req);
+  await toWav48(res.audioBytes, out, res.pcm);
+  api.logCost("tts", req.model, show(out), null);
+  const heard = await api.transcribeWords(new Uint8Array(readFileSync(out)), "wav", sttModel);
+  api.logCost("stt", sttModel, show(out), heard.cost);
+  return alignTextToTranscript(req.input, heard.words);
 }
 
 export async function run(argv: string[], client?: OpenRouter): Promise<number> {
@@ -98,14 +120,14 @@ ${voiced}`);
     const model = values.model ?? spec.voice.model ?? d.ttsModel;
     const voice = values.voice ?? spec.voice.voice ?? d.ttsVoice;
     const api = client ?? new OpenRouter();
-    const runs = voiceRuns(spec, voice);
+    const stt = d.sttModel;
+    const runs = voiceRuns(spec, voice, spec.voice.instructions);
+    const how = returnsWordTimings(model) ? "" : ` (timed by ${stt})`;
     mkdirSync(audioDir, { recursive: true });
     if (runs.length === 1) {
-      console.log(`[vo] ${model}, voice ${voice}, ${words} words`);
-      const res = await api.speechWithTimestamps({ input: voiced, model, voice, instructions: spec.voice.instructions, speed: spec.voice.speed });
-      await toWav48(res.audioBytes, wav, res.pcm);
-      writeFileSync(voWords, `${JSON.stringify(res.words, null, 1)}\n`, "utf-8");
-      api.logCost("tts", model, show(wav), null);
+      console.log(`[vo] ${model}, voice ${runs[0].voice}, ${words} words${how}`);
+      const timed = await synthesise(api, { input: voiced, model, voice: runs[0].voice, instructions: runs[0].instructions, speed: spec.voice.speed }, wav, stt);
+      writeFileSync(voWords, `${JSON.stringify(timed, null, 1)}\n`, "utf-8");
     } else {
       // One call per run of same-voice beats, joined with a short breath between speakers.
       const tmp = mkdtempSync(join(tmpdir(), "reel-vo-"));
@@ -115,13 +137,11 @@ ${voiced}`);
         let offset = 0;
         for (const [k, r] of runs.entries()) {
           const input = ttsScriptOf({ beats: r.beats });
-          console.log(`[vo] ${model}, voice ${r.voice}: ${r.beats.map((b) => b.id).join(", ")}`);
-          const res = await api.speechWithTimestamps({ input, model, voice: r.voice, instructions: spec.voice.instructions, speed: spec.voice.speed });
+          console.log(`[vo] ${model}, voice ${r.voice}: ${r.beats.map((b) => b.id).join(", ")}${how}`);
           const part = join(tmp, `part_${k}.wav`);
-          await toWav48(res.audioBytes, part, res.pcm);
-          api.logCost("tts", model, `${show(wav)} (${r.voice})`, null);
+          const timed = await synthesise(api, { input, model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt);
           const len = await duration(part);
-          for (const w of res.words) all.push({ ...w, start: round3(w.start + offset), end: round3(w.end + offset) });
+          for (const w of timed) all.push({ ...w, start: round3(w.start + offset), end: round3(w.end + offset) });
           parts.push(part);
           offset += len;
           if (k < runs.length - 1) offset += SPEAKER_GAP_S;
@@ -133,7 +153,7 @@ ${voiced}`);
       }
     }
     const voices = [...new Set(runs.map((r) => r.voice))].map((v) => `"${v}"`).join(", ");
-    logAsset(dir, ["audio/vo.wav", `OpenRouter TTS ${model}, voice ${voices}`, "generated", `narration, ${today()}`]);
+    logAsset(dir, ["audio/vo.wav", `OpenRouter TTS ${model}, voice ${voices}${returnsWordTimings(model) ? "" : `, timed by ${stt}`}`, "generated", `narration, ${today()}`]);
     console.log(`[vo] ${show(wav)} (${(await duration(wav)).toFixed(1)}s)`);
   }
 

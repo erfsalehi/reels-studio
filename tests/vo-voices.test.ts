@@ -32,6 +32,25 @@ describe("per-beat voices", () => {
     );
   });
 
+  test("a change of direction starts a new run; a beat's instructions override voice.instructions", () => {
+    const s = ReelSpec.parse({
+      version: 2,
+      slug: "directed",
+      beats: [
+        { id: "a", vo: "One.", voice: "Fenrir", instructions: "excited" },
+        { id: "b", vo: "Two.", voice: "Fenrir", instructions: "excited" },
+        { id: "c", vo: "Three.", voice: "Fenrir" },
+      ],
+    });
+    assert.deepEqual(
+      voiceRuns(s, "Charon", "calm").map((r) => [r.voice, r.instructions, r.beats.map((b) => b.id)]),
+      [
+        ["Fenrir", "excited", ["a", "b"]],
+        ["Fenrir", "calm", ["c"]],
+      ],
+    );
+  });
+
   test("a reel without beat voices is one run", () => {
     const plain = ReelSpec.parse({ version: 2, slug: "plain", beats: [{ id: "a", vo: "One." }, { id: "b", vo: "Two." }] });
     assert.equal(voiceRuns(plain, "brian").length, 1);

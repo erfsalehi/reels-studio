@@ -92,6 +92,9 @@ export function retryAfterMs(header: string | null, now = Date.now()): number | 
   return Number.isFinite(at) ? Math.max(0, at - now) : null;
 }
 
+/** Speech models that return word timings with the audio (timestamp_granularities); others are timed by transcription. */
+export const returnsWordTimings = (model: string) => model.startsWith("elevenlabs/");
+
 /** Models that only return raw PCM from the speech endpoint. */
 const pcmOnly = (model: string) => model.startsWith("google/") || model.startsWith("heygen/");
 
@@ -270,6 +273,30 @@ export class OpenRouter {
     else throw new ApiError("speech response has neither `audio` nor `url`");
     const mediaType = json.media_type ?? "";
     return { audioBytes, mediaType, words, pcm: isPcm(mediaType, audioBytes) ? { rate: pcmRate, channels: 1 } : undefined };
+  }
+
+  /**
+   * Speech-to-text with word timestamps (POST /audio/transcriptions, verbose_json). Used to time voice
+   * models that return audio only; the caller aligns the words to the text it sent.
+   */
+  async transcribeWords(audio: Uint8Array, format: string, model: string): Promise<{ words: Word[]; cost: number | null }> {
+    const res = await this.post("/audio/transcriptions", {
+      model,
+      input_audio: { data: Buffer.from(audio).toString("base64"), format },
+      response_format: "verbose_json",
+      timestamp_granularities: ["word"],
+    });
+    const json = (await res.json()) as { words?: { word?: string; text?: string; start?: number; end?: number }[]; usage?: { cost?: number } };
+    if (!Array.isArray(json.words) || !json.words.length) throw new ApiError(`${model} returned no word timestamps`);
+    const words: Word[] = [];
+    for (const [i, w] of json.words.entries()) {
+      const text = (w.word ?? w.text ?? "").trim();
+      if (!text) continue;
+      const parsed = Word.safeParse({ text, start: w.start, end: w.end });
+      if (!parsed.success) throw new ApiError(`word ${i} in the transcription is malformed: ${JSON.stringify(w)}`);
+      words.push(parsed.data);
+    }
+    return { words, cost: json.usage?.cost ?? null };
   }
 
   async voices(model: string): Promise<string[]> {

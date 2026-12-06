@@ -4,8 +4,10 @@ import { ROOT } from "./paths";
 
 export const MODEL_DEFAULTS = {
   OPENROUTER_IMAGE_MODEL: "bytedance-seed/seedream-5-5",
-  OPENROUTER_TTS_MODEL: "elevenlabs/eleven-v4",
-  OPENROUTER_TTS_VOICE: "brian",
+  OPENROUTER_TTS_MODEL: "google/gemini-3.8-flash-tts",
+  OPENROUTER_TTS_VOICE: "Charon",
+  /** Times voice models that return audio only (Gemini): word timestamps, aligned to the script. */
+  OPENROUTER_STT_MODEL: "elevenlabs/scribe-v2",
   OPENROUTER_MUSIC_MODEL: "google/lyria-3-clip-preview",
 } as const;
 
@@ -44,6 +46,7 @@ export function modelDefaults(env: NodeJS.ProcessEnv = process.env) {
     imageAspect: IMAGE_ASPECT,
     ttsModel: pick("OPENROUTER_TTS_MODEL"),
     ttsVoice: pick("OPENROUTER_TTS_VOICE"),
+    sttModel: pick("OPENROUTER_STT_MODEL"),
     musicModel: pick("OPENROUTER_MUSIC_MODEL"),
     musicFullModel: MUSIC_FULL_MODEL,
   };

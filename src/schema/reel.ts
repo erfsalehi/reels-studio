@@ -40,9 +40,11 @@ export const Beat = z.object({
   cuts: z.number().int().min(0).default(0),
   /**
    * TTS voice for this beat's line (a second speaker: a commentator, a captain). Default: voice.voice.
-   * Consecutive beats with the same voice are synthesised in one call.
+   * Consecutive beats with the same voice (and the same `instructions`) are synthesised in one call.
    */
   voice: z.string().optional(),
+  /** Tone and pacing direction for this beat's line, for models that take it (Gemini). Default: voice.instructions. */
+  instructions: z.string().optional(),
 });
 export type Beat = z.infer<typeof Beat>;
 
