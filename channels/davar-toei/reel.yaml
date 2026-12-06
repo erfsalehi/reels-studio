@@ -1,0 +1,113 @@
+# داور تویی: the channel's reel template. Start an episode with
+#   node reel.mjs new davar-toei-NN --template channels/davar-toei/reel.yaml --title "داور تویی · قسمت N · …"
+# then fill in the hook, the episode cast and the beats from channels/davar-toei/episodes/NN-*.md.
+# Reference episode: reels/davar-toei-01 (route three, comic toon look).
+#
+# Voice cast (Gemini TTS; set on 2026-12-06 from episode 1). Every beat that a cast member speaks
+# names the voice and pastes the direction below. Consecutive beats with the same voice and
+# direction are one TTS call. Persian lines go in `vo`, vowel-marked in `tts`.
+#   host / "you"     Charon   (the default below: titles, replay narration, the vote close)
+#   commentator      Fenrir   "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
+#   blue captain     Orus     "An angry Persian football captain shouting in the referee's face, insistent and loud, fast."
+#   red captain      Algenib  "A gruff Persian football captain arguing with the referee, dismissive and loud, waving it away, fast."
+#   VAR              Schedar  "A calm Persian VAR official speaking over the referee's earpiece radio: flat, measured, matter-of-fact."
+# Coaches and other players have no fixed voice yet: pick one with `node reel.mjs voices`, then add it here.
+version: 2
+title: ""
+slug: davar-toei-00            # filled in by `reel new`
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 42
+  min_s: 30
+  max_s: 50                    # the channel runs 35-50 s
+
+hook: ""                       # referee POV, the incident already moving in frame 1, score bug on screen
+payoff: ""                     # the question and the three options
+cta: "کامنت کن A، B یا C"
+palette: ["#2F8F3A", "#D62828", "#1E5BD8", "#FFD23F", "#14141F"]   # pitch green, red club, blue club, card/caption yellow, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon                # the host ("you"); speaking beats override it
+  instructions: "Read in Persian (Farsi) as the host of a punchy football-quiz show, talking straight to the viewer: confident, warm, brisk pace, no long pauses."
+
+music:
+  mode: generated
+  prompt: "tense stadium drama underscore, driving low percussion and pulsing synth, building suspense, 120 bpm, no vocals, no crowd chants"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1300
+  font_size: 92
+
+# The persistent cast. Add the episode's own players (striker, keeper, substitute…) below them.
+# Fictional players only: no real names, crests or sponsors. Team colours are the only club identity.
+cast:
+  - id: cap_red
+    name: "کاپیتان قرمز"
+    description: "red-kit captain: red shirt, white shorts, red socks, yellow armband, beard"
+    humanoid: true
+  - id: cap_blue
+    name: "کاپیتان آبی"
+    description: "blue-kit captain: royal-blue shirt, white shorts, blue socks, yellow armband, slick hair"
+    humanoid: true
+  - id: ref
+    name: "the referee (you)"
+    description: "referee in an all-black kit with yellow sleeve trim, black shorts and socks, short dark hair, silver whistle on a lanyard"
+    humanoid: true
+
+props: [football pitch with stripes and lines, goal with net, packed stands (red half and blue half), floodlights, whistle, ball]
+
+# The channel's beat shape, one example line per voice. Replace every line with the episode's own.
+beats:
+  - id: b1
+    vo: "شوت… گل!"
+    voice: Fenrir
+    instructions: "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
+    on_screen: "Referee POV: the incident happens"
+    route: three
+    cuts: 1
+  - id: b2
+    vo: "هر هفته یه صحنه که حتی گزارشگرها جوابشو نمی‌دونن. داور تویی."
+    on_screen: "The referee blows the whistle; title «داور تویی · قسمت N» slams in"
+    emphasis: ["داور", "تویی."]
+    route: three
+    cast: [ref]
+    cuts: 1
+  - id: b3
+    vo: "داور! گله!"
+    voice: Orus
+    instructions: "An angry Persian football captain shouting in the referee's face, insistent and loud, fast."
+    on_screen: "The blue captain in your face"
+    route: three
+    cast: [cap_blue]
+  - id: b4
+    vo: "کجا گله؟"
+    voice: Algenib
+    instructions: "A gruff Persian football captain arguing with the referee, dismissive and loud, waving it away, fast."
+    on_screen: "The red captain shoulders in, waving it away"
+    route: three
+    cast: [cap_red]
+  - id: b5
+    vo: "تصمیم با خودته."
+    voice: Schedar
+    instructions: "A calm Persian VAR official speaking over the referee's earpiece radio: flat, measured, matter-of-fact."
+    on_screen: "Your earpiece; a waveform pulses with the VAR voice"
+    route: three
+    cast: [ref]
+  - id: b6
+    vo: "تصمیمت چیه؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    on_screen: "Vote card; the three options slide in"
+    emphasis: ["تصمیمت"]
+    route: three
+    cuts: 2
+    hold_s: 2.5
+
+# Score bug, title, replay steps and vote options go in edit.json overlays (RTL, Vazirmatn).
+on_screen_text: []
+
+notes: ""

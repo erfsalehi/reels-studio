@@ -86,8 +86,9 @@ Notes:
 - Farsi captions: the compositor already ships **Vazirmatn** and RTL handling
   (`src/compositor/fonts.ts`, `Captions.tsx`). Use Persian digits (۰–۹) in HUDs.
 - Voice: test Farsi TTS with `node reel.mjs vo <slug> --dry-run` on the first episode of each
-  channel before committing to a voice. If the TTS model's Persian is weak, record the VO
-  (`voice.source: recorded`) — word timings then come from `audio/vo_words.json`.
+  channel before committing to a voice. Once a channel has its voices, keep them in a channel
+  template (`channels/<channel>/reel.yaml`, used with `reel new --template`); داور تویی has one.
+  If the TTS model's Persian is weak, record the VO (`voice.source: recorded`) — word timings then come from `audio/vo_words.json`.
 - **Club names, not club marks.** Say "پرسپولیس" and "استقلال", use red and blue kits, but no
   crests, sponsor logos or real players' names or faces. Fictional players only.
 - Vote plumbing: the card asks for a comment (A/B/C); pin a comment with the options; repost the

@@ -65,6 +65,20 @@ describe("reel new", () => {
     assert.equal(results.find((r) => r.id === "brief.style")?.status, "pass");
   });
 
+  test("--template starts from a channel template: the referee channel's Gemini voice cast", async () => {
+    const { voiceRuns } = await import("../src/cli/commands/vo");
+    const dir = createReel("davar-toei-99", "قسمت ۹۹", undefined, join(ROOT, "channels", "davar-toei", "reel.yaml"));
+    const spec = parseReelSpec(readFileSync(join(dir, "reel.yaml"), "utf-8"));
+    assert.equal(spec.slug, "davar-toei-99");
+    assert.equal(spec.title, "قسمت ۹۹");
+    assert.equal(spec.voice.model, "google/gemini-3.8-flash-tts");
+    assert.deepEqual(
+      voiceRuns(spec, spec.voice.voice ?? "", spec.voice.instructions).map((r) => r.voice),
+      ["Fenrir", "Charon", "Orus", "Algenib", "Schedar", "Charon"],
+    );
+    assert.throws(() => createReel("no-template", "", undefined, "channels/nope/reel.yaml"), UsageError);
+  });
+
   test("refuses an existing folder or a bad slug", () => {
     createReel("exists-already");
     assert.throws(() => createReel("exists-already"), UsageError);
@@ -140,6 +154,42 @@ describe("reel vo / reel timing", () => {
     assert.ok(vo.every((r) => r.status === "pass"), JSON.stringify(vo));
   });
 
+  test("a model without timings (Gemini) is synthesised as plain speech, then timed by a transcription aligned to the text sent", async () => {
+    const dir = createReel("gemini-voiced");
+    writeFileSync(join(dir, "reel.yaml"), stringify({ ...spec, slug: "gemini-voiced", voice: { source: "tts", voice: "Kore", instructions: "calm" } }));
+    const pcm = Buffer.alloc(24000 * 2 * 2); // 2 s of 24 kHz mono silence, headerless like Gemini's
+    const bodies: Record<string, Record<string, unknown>> = {};
+    const client = fakeClient((url, b) => {
+      if (url.endsWith("/audio/speech")) {
+        bodies.speech = b;
+        return new Response(pcm, { headers: { "content-type": "audio/pcm" } });
+      }
+      assert.match(url, /\/audio\/transcriptions$/);
+      bodies.stt = b;
+      // the transcriber spells one word its own way and splits another
+      const heard = [
+        { word: "Hello", start: 0.1, end: 0.4 },
+        { word: "their,", start: 0.45, end: 0.8 },
+        { word: "gen", start: 0.9, end: 1.1 },
+        { word: "eral", start: 1.1, end: 1.3 },
+        { word: "Kenobi.", start: 1.35, end: 1.9 },
+      ];
+      return new Response(JSON.stringify({ text: "x", words: heard, usage: { cost: 0.001 } }), { headers: { "content-type": "application/json" } });
+    });
+    assert.equal(await quiet(() => runVo(["gemini-voiced", "--model", "google/gemini-3.8-flash-tts"], client)), 0);
+    assert.equal(bodies.speech.voice, "Kore");
+    assert.equal(bodies.speech.timestamp_granularities, undefined);
+    assert.equal(bodies.speech.response_format, "pcm");
+    assert.equal(bodies.stt.model, "elevenlabs/scribe-v2");
+    assert.equal(bodies.stt.response_format, "verbose_json");
+    assert.deepEqual(bodies.stt.timestamp_granularities, ["word"]);
+    assert.equal((bodies.stt.input_audio as { format: string }).format, "wav");
+    const words = Captions.parse(JSON.parse(readFileSync(join(dir, "audio", "vo_words.json"), "utf-8")));
+    assert.deepEqual(words.map((w) => w.text), ["Hello", "there,", "general", "Kenobi."]);
+    assert.deepEqual([words[2].start, words[2].end], [0.9, 1.3]);
+    assert.match(readFileSync(join(dir, "assets.md"), "utf-8"), /google\/gemini-3\.8-flash-tts, voice "Kore", timed by elevenlabs\/scribe-v2/);
+  });
+
   test("timing recomputes after reel.yaml changes, and the vo gate notices staleness first", async () => {
     const dir = join(reels, "voiced");
     const edited = { ...spec, beats: [...spec.beats.slice(0, 2), { ...spec.beats[2], hold_s: 2 }] };
@@ -161,7 +211,7 @@ describe("reel vo / reel timing", () => {
         }),
     );
     await assert.rejects(
-      quiet(() => runVo(["mismatch"], client)),
+      quiet(() => runVo(["mismatch", "--model", "elevenlabs/eleven-v4"], client)),
       (e: Error) => e instanceof TimingError && /\[there,\]/.test(e.message) && /\[where,\]/.test(e.message),
     );
     assert.ok(existsSync(join(dir, "audio", "vo.wav")));

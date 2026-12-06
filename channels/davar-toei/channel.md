@@ -45,6 +45,20 @@ Persistent cast: **you** (the ref, never seen), **VAR** (calm voice), **کاپی
 **کاپیتان آبی** (the only players allowed to approach you, per the 2025/26 captain-only rule),
 the two head coaches on the touchline.
 
+Voice cast (Gemini TTS, the default since episode 1). New episodes start from the channel template,
+which carries these voices and their direction, plus the music, captions, palette and the persistent cast:
+`node reel.mjs new davar-toei-NN --template channels/davar-toei/reel.yaml`.
+
+| Role | Gemini voice | Direction, in short |
+|---|---|---|
+| Host / "you" (default) | Charon | punchy quiz-show host, warm, brisk |
+| Commentator | Fenrir | live derby call: rising excitement, then disbelief |
+| کاپیتان آبی | Orus | angry, in the referee's face, loud and fast |
+| کاپیتان قرمز | Algenib | gruff, dismissive, waving it away |
+| VAR | Schedar | calm, flat, over the earpiece radio |
+
+The full direction lines are in [`reel.yaml`](reel.yaml); change a voice there, not per episode.
+
 ---
 
 ## The 36 episodes

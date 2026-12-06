@@ -31,7 +31,7 @@ All run from the repo root as `node reel.mjs <command>` (TypeScript, no build st
 
 | Command | Does |
 |---|---|
-| `new <slug> [--style cartoon]` | Create `reels/<slug>/` with a `reel.yaml` template |
+| `new <slug> [--style cartoon] [--template channels/<ch>/reel.yaml]` | Create `reels/<slug>/` with a `reel.yaml` template (a channel's own when given) |
 | `check <slug> [--stage ...]` | Run the gates: brief, beats, vo, edit, assets |
 | `vo <slug>` | Voice-over + word timings → `audio/`, `timing.json` (`--dry-run` shows the budget first) |
 | `frames <slug>` | Generate images from `frames/jobs.json` (prompts assembled from style + cast) |
