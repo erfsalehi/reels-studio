@@ -1,0 +1,271 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "b1"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "b2"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "b3",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "b4",
+      "transition": {
+        "type": "zoom",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "b5a",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "b5b",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "b6",
+      "transition": {
+        "type": "fade",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_08",
+      "beat": "b7",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۲",
+      "from": 0,
+      "frames": 289,
+      "y": 300,
+      "fontSize": 58,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "داور تویی · قسمت ۱",
+      "from": 427,
+      "frames": 42,
+      "y": 420,
+      "fontSize": 120,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "بازپخش",
+      "from": 469,
+      "frames": 278,
+      "y": 290,
+      "fontSize": 58,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FF4A4A",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۱ · شوت",
+      "from": 504,
+      "frames": 243,
+      "y": 400,
+      "fontSize": 70,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۲ · ورود ذخیره",
+      "from": 555,
+      "frames": 192,
+      "y": 510,
+      "fontSize": 70,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FF4A4A",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۳ · دفع روی خط",
+      "from": 689,
+      "frames": 58,
+      "y": 620,
+      "fontSize": 70,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۳",
+      "from": 747,
+      "frames": 242,
+      "y": 300,
+      "fontSize": 58,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "VAR",
+      "from": 989,
+      "frames": 146,
+      "y": 360,
+      "fontSize": 84,
+      "font": "Montserrat",
+      "color": "#3BE7FF",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "تصمیمت چیه؟",
+      "from": 1135,
+      "frames": 350,
+      "y": 380,
+      "fontSize": 110,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "A · گل برای استقلال (۰–۱)",
+      "from": 1152,
+      "frames": 333,
+      "y": 620,
+      "fontSize": 62,
+      "width": 860,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#7FD8FF",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "B · پنالتی برای استقلال + قرمز برای ذخیره",
+      "from": 1172,
+      "frames": 313,
+      "y": 830,
+      "fontSize": 62,
+      "width": 860,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FF9C9C",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "C · ضربه آزاد غیرمستقیم + کارت زرد",
+      "from": 1192,
+      "frames": 293,
+      "y": 1040,
+      "fontSize": 62,
+      "width": 860,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#B9F29A",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/scratch.wav",
+      "at": 181,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 286,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whistle.wav",
+      "at": 385,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 431,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 466,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 744,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 840,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 1135,
+      "volume": 0.6
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1300,
+    "fontSize": 88
+  }
+}

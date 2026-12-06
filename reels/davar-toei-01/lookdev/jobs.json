@@ -1,0 +1,12 @@
+[
+  {
+    "out": "lookdev/comic_ref.png",
+    "aspect": "9:16",
+    "prompt": "Bold 2D cartoon illustration in a modern Western TV-animation style: thick black ink outlines with varied line weight, cel shading in two or three flat tones with a soft painted highlight, saturated colours, dramatic night-match lighting from stadium floodlights. Vertical 9:16 frame.\nA football referee in an all-black kit (black short-sleeve shirt, black shorts), short dark hair, light-brown skin, stern determined face with angry eyebrows, blowing a silver whistle held in his right hand at his mouth, his left arm raised straight up. Waist-up shot from slightly below, centred, with clear space above his head.\nBehind him a packed night stadium: red-shirted fans in the left stands, blue-shirted fans on the right, floodlight glow with soft bokeh, light rain specks, an out-of-focus goal net.\nFictional people only. No logos, crests, sponsors, and no text, letters or numbers anywhere in the image."
+  },
+  {
+    "out": "lookdev/comic_pov.png",
+    "aspect": "9:16",
+    "prompt": "Bold 2D cartoon illustration in a modern Western TV-animation style: thick black ink outlines with varied line weight, cel shading in two or three flat tones with a soft painted highlight, saturated colours, dramatic night-match lighting from stadium floodlights. Vertical 9:16 frame.\nFirst-person point of view of a football referee: his own two cartoon hands large in the lower third of the frame, palms open toward the viewer in a calm-down gesture, black sleeve cuffs, a plain black sports watch with a blank face on the left wrist.\nIn front of him, in the middle of the frame, an angry football captain in a red shirt with a beard and a yellow armband shouts toward the camera with his arms spread; two red-shirted teammates behind him, one with hands on head. Packed night stadium behind, floodlights, light rain specks. Keep the top fifth of the frame calm and dark (stands and sky).\nFictional people only. No logos, crests, sponsors, and no text, letters or numbers anywhere in the image (no shirt numbers)."
+  }
+]

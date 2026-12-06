@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { duckEnvelope, musicVolumeAt, speakingIntervals } from "../src/compositor/ducking";
+import { duckEnvelope, musicVolumeAt, speakingIntervals, tailFade } from "../src/compositor/ducking";
 
 const w = (start: number, end: number) => ({ text: "x", start, end });
 
@@ -49,4 +49,11 @@ test("duckEnvelope with no speech never ducks", () => {
 test("musicVolumeAt", () => {
   assert.equal(musicVolumeAt(0, 0.2, 0.45), 0.2);
   assert.ok(Math.abs(musicVolumeAt(1, 0.2, 0.45) - 0.09) < 1e-12);
+});
+
+test("tailFade is 1 before the tail and reaches 0 on the last frame", () => {
+  assert.equal(tailFade(0, 100), 1);
+  assert.equal(tailFade(70, 100), 1);
+  assert.ok(tailFade(87, 100) > 0 && tailFade(87, 100) < 1);
+  assert.equal(tailFade(99, 100), 0);
 });

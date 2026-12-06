@@ -32,9 +32,116 @@ export function toonRamp(bands = 3): THREE.DataTexture {
   });
 }
 
-export function toonMat(color: string, opts: { map?: THREE.Texture; side?: THREE.Side; bands?: number } = {}): THREE.MeshToonMaterial {
-  const key = `toon:${color}:${opts.map?.uuid ?? ""}:${opts.side ?? 0}:${opts.bands ?? 3}`;
-  return cached(key, () => new THREE.MeshToonMaterial({ color, gradientMap: toonRamp(opts.bands), map: opts.map ?? null, side: opts.side ?? THREE.FrontSide }));
+/**
+ * How Toon meshes are shaded, for trying other looks on the same scene (look-dev stills).
+ * toon: cel bands (the house look); soft: smooth diffuse, like modern 3D animation; clay: rough with a
+ * fingerprint bump; flat: unlit fills; comic: two hard tones where the lit side is the exact
+ * colour picked and the shadow side a cool painted tint, a floodlight rim, and ink lines that vary in
+ * weight. `outline` scales every hull (0 hides them); `ink` "tint" draws each part's outline in a dark
+ * shade of its own fill (80s cel) instead of one ink.
+ */
+export type ToonLook = { shading: "toon" | "soft" | "clay" | "flat" | "comic"; bands: number; outline: number; ink: string };
+export const DEFAULT_LOOK: ToonLook = { shading: "toon", bands: 3, outline: 1, ink: INK };
+let look: ToonLook = DEFAULT_LOOK;
+/** Set before the scene renders (e.g. at the top of a composition component). */
+export function setToonLook(l: Partial<ToonLook> = {}): void {
+  look = { ...DEFAULT_LOOK, ...l };
+}
+export const toonLook = (): ToonLook => look;
+
+/** Soft value noise for the clay bump (thumbprints and lumps). */
+function clayBump(): THREE.Texture {
+  return cached("claybump", () => {
+    const n = 256;
+    const c = document.createElement("canvas");
+    c.width = c.height = n;
+    const ctx = c.getContext("2d")!;
+    ctx.fillStyle = "#808080";
+    ctx.fillRect(0, 0, n, n);
+    let seed = 7;
+    const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 900; i++) {
+      const x = r() * n, y = r() * n, rad = 3 + r() * 14, v = Math.round(100 + r() * 56);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, `rgba(${v},${v},${v},0.35)`);
+      g.addColorStop(1, "rgba(128,128,128,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(2, 2);
+    return t;
+  });
+}
+
+export function toonMat(color: string, opts: { map?: THREE.Texture; side?: THREE.Side; bands?: number } = {}): THREE.Material {
+  const bands = opts.bands ?? look.bands;
+  const key = `${look.shading}:${color}:${opts.map?.uuid ?? ""}:${opts.side ?? 0}:${bands}`;
+  const base = { color, map: opts.map ?? null, side: opts.side ?? THREE.FrontSide };
+  return cached(key, () => {
+    switch (look.shading) {
+      case "soft":
+        return new THREE.MeshLambertMaterial(base);
+      case "clay":
+        return new THREE.MeshStandardMaterial({ ...base, roughness: 0.78, metalness: 0, bumpMap: clayBump(), bumpScale: 6 });
+      case "flat":
+        return new THREE.MeshBasicMaterial(base);
+      case "comic":
+        return comicMat(base);
+      default:
+        return new THREE.MeshToonMaterial({ ...base, gradientMap: toonRamp(bands) });
+    }
+  });
+}
+
+/** Shadow tint and rim for the comic look (multipliers on the fill / added light). */
+export const COMIC = { shadowTint: new THREE.Color(0.5, 0.47, 0.68), rim: new THREE.Color(1.0, 0.93, 0.8), rimAmount: 0.32, litAt: 0.62 };
+
+/**
+ * MeshToonMaterial (so lights and cast shadows still work) whose result is repainted: where the light
+ * reaching the surface is above litAt the fill shows as picked, below it the fill times a cool tint,
+ * with a soft top-lit gradient and a rim of floodlight on edges facing up and sideways.
+ */
+function comicMat(base: { color: string; map: THREE.Texture | null; side: THREE.Side }): THREE.MeshToonMaterial {
+  const m = new THREE.MeshToonMaterial({ ...base, gradientMap: toonRamp(2) });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.cShadow = { value: COMIC.shadowTint };
+    sh.uniforms.cRim = { value: COMIC.rim };
+    sh.uniforms.cRimAmt = { value: COMIC.rimAmount };
+    sh.uniforms.cLitAt = { value: COMIC.litAt };
+    sh.fragmentShader = sh.fragmentShader
+      .replace("void main() {", "uniform vec3 cShadow; uniform vec3 cRim; uniform float cRimAmt; uniform float cLitAt;\nvoid main() {")
+      .replace(
+        "#include <opaque_fragment>",
+        /* glsl */ `{
+          vec3 fill = diffuseColor.rgb;
+          float lev = dot(outgoingLight, vec3(.299, .587, .114)) / max(dot(fill, vec3(.299, .587, .114)), 1e-4);
+          float w = fwidth(lev) * 1.5 + 1e-4;
+          float lit = smoothstep(cLitAt - w, cLitAt + w, lev);
+          vec3 nv = normalize(normal);
+          vec3 vd = normalize(vViewPosition);
+          float grad = mix(.9, 1.06, clamp(nv.y * .5 + .5, 0., 1.));
+          vec3 col = mix(fill * cShadow, fill * grad, lit);
+          float rim = smoothstep(.62, .82, 1. - abs(dot(nv, vd))) * smoothstep(-.3, .35, nv.y);
+          col += cRim * rim * cRimAmt * (.35 + .65 * lit);
+          outgoingLight = col;
+        }
+        #include <opaque_fragment>`,
+      );
+  };
+  m.customProgramCacheKey = () => 'comic';
+  return m;
+}
+
+/** Outline colour for a fill under the current look. */
+function inkFor(fill: string, ink: string): string {
+  if (ink !== INK) return ink; // a part that asked for its own ink keeps it
+  if (look.ink !== "tint") return look.ink;
+  const c = new THREE.Color(fill);
+  const hsl = { h: 0, s: 0, l: 0 };
+  c.getHSL(hsl);
+  return `#${new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s * 1.1 + 0.1), Math.min(0.22, hsl.l * 0.4)).getHexString()}`;
 }
 
 /** Unlit colour: lit windows, lamp bulbs, glows. */
@@ -43,18 +150,24 @@ export function flatMat(color: string, opacity = 1): THREE.MeshBasicMaterial {
 }
 
 /** Inverted hull: back faces pushed out along the normal, drawn in ink. Width in metres. */
-export function outlineMat(width = OUTLINE, color = INK): THREE.ShaderMaterial {
-  return cached(`outline:${width}:${color}`, () => {
+export function outlineMat(width = OUTLINE, color = INK, varied = false): THREE.ShaderMaterial {
+  return cached(`outline:${width}:${color}:${varied}`, () => {
     const m = new THREE.ShaderMaterial({
-      uniforms: { width: { value: width }, color: { value: new THREE.Color(color) } },
+      uniforms: { width: { value: width }, color: { value: new THREE.Color(color) }, varied: { value: varied ? 1 : 0 } },
       vertexShader: /* glsl */ `
-        uniform float width;
+        uniform float width; uniform float varied;
         void main() {
           // extrude in world units regardless of the object's scale
           vec3 n = normalize(normal);
           vec4 world = modelMatrix * vec4(position, 1.0);
           vec3 wn = normalize(mat3(modelMatrix) * n);
-          world.xyz += wn * width;
+          // comic: a brush line, thicker on the side away from the key light and swelling along its length
+          float vary = 1. + varied * (.55 * max(0., -dot(wn, normalize(vec3(.35, 1., .5)))) + .35 * sin(dot(world.xyz, vec3(9.1, 7.3, 8.7))) - .15);
+          // comic: the width is a brush size on screen (OUTLINE ~ 6.5 px of a 1920 px frame), not metres,
+          // so a hand at 40 cm and a player at 20 m get the same weight of line
+          float metresPerPx = 2. * -(viewMatrix * world).z / (projectionMatrix[1][1] * 1920.);
+          float w = varied > .5 ? (width / ${OUTLINE.toFixed(4)}) * 6.5 * metresPerPx : width;
+          world.xyz += wn * w * vary;
           gl_Position = projectionMatrix * viewMatrix * world;
         }`,
       fragmentShader: /* glsl */ `
@@ -123,7 +236,7 @@ export const Toon: React.FC<
 > = ({ geometry, color, outline = OUTLINE, map, side, ink = INK, castShadow = true, receiveShadow = true, ...rest }) => (
   <group {...(rest as ThreeElements["group"])}>
     <mesh geometry={geometry} material={toonMat(color, { map, side })} castShadow={castShadow} receiveShadow={receiveShadow} />
-    {outline > 0 ? <mesh geometry={geometry} material={outlineMat(outline, ink)} /> : null}
+    {outline > 0 && look.outline > 0 ? <mesh geometry={geometry} material={outlineMat(outline * look.outline, inkFor(color, ink), look.shading === "comic")} /> : null}
   </group>
 );
 

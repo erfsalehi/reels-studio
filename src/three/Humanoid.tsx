@@ -1,6 +1,9 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { geo, INK, stripes, Toon } from "./toon";
+import { Hand, HAND_POSES, type HandPose } from "./Hand";
+import { HeroHead } from "./heroHead";
+import { Cuff, HeroShorts, HeroTorso } from "./heroBody";
 import { REST, rng, type LimbPose, type Pose, type Rot, type Vec3 } from "./motion";
 
 /**
@@ -12,7 +15,7 @@ import { REST, rng, type LimbPose, type Pose, type Rot, type Vec3 } from "./moti
 export type HumanoidSpec = {
   skin: string;
   hair: string;
-  hairStyle: "curly" | "slick";
+  hairStyle: "curly" | "slick" | "short";
   /** Shirt colour; with `stripe`, a striped shirt. */
   shirt: string;
   stripe?: string;
@@ -24,12 +27,29 @@ export type HumanoidSpec = {
   glasses?: string;
   moustache?: string;
   bowtie?: string;
+  /** Football kit: socks colour (shins), captain's armband on the left arm, keeper gloves, a beard. */
+  socks?: string;
+  armband?: string;
+  gloves?: string;
+  beard?: string;
+  /** Short sleeves: forearms show skin (football shirts). */
+  shortSleeves?: boolean;
+  /** Kit trim (hero): collar, sleeve hems, shorts waistband. */
+  trim?: string;
   /** Overall height multiplier (1 = about 1.72 m). */
   scale?: number;
   /** Shoulder/hip width multiplier: < 1 slim, > 1 broad. */
   build?: number;
   seed?: number;
+  /**
+   * toon (default): the house cartoon, about 5.5 heads tall with ball hands. hero: comic-book proportions,
+   * about 7 heads, an egg-shaped head with a jaw, broad chest and shoulders, five-finger hands.
+   */
+  proportions?: "toon" | "hero";
 };
+
+/** Hero hands: a finger pose, and a wrist twist in degrees about the forearm (+ turns the palm forward on the right, back on the left). */
+export type HandSet = { pose?: HandPose; twist?: number; /** Wrist bend in degrees: + curls toward the palm, - bends the hand back. */ bend?: number };
 
 type Slots = Partial<Record<"spine" | "handL" | "handR" | "head", React.ReactNode>>;
 
@@ -57,11 +77,20 @@ const Limb: React.FC<{
   /** Leg: knee bends the shin back (+x). Arm: elbow bends the forearm forward (-x). */
   kind: "arm" | "leg";
   end: React.ReactNode;
-}> = ({ pose, at, upper, lower, r, upperColor, lowerColor, kind, end }) => (
+  /** A band around the upper part (captain's armband). */
+  band?: string;
+  /** Cloth over the top of the upper part (a short sleeve, a shorts leg), in the upper part's frame. */
+  cover?: React.ReactNode;
+  /** Something at the top of the lower part (a sock top), in its frame. */
+  lowerTop?: React.ReactNode;
+}> = ({ pose, at, upper, lower, r, upperColor, lowerColor, kind, end, band, cover, lowerTop }) => (
   <group position={at} rotation={rot(pose.root)}>
     <Toon geometry={geo.capsule(r, upper - r)} color={upperColor} position={[0, -upper / 2, 0]} />
+    {cover}
+    {band ? <Toon geometry={cover ? geo.cyl(r * 1.24, r * 1.28, 0.055, 24) : geo.cyl(r * 1.12, r * 1.12, 0.06, 20)} color={band} position={[0, -upper * (cover ? 0.3 : 0.45), 0]} outline={0.006} /> : null}
     <group position={[0, -upper, 0]} rotation={[(kind === "leg" ? pose.mid : -pose.mid) * D, 0, 0]}>
       <Toon geometry={geo.capsule(r * 0.88, lower - r)} color={lowerColor} position={[0, -lower / 2, 0]} />
+      {lowerTop}
       <group position={[0, -lower, 0]}>{end}</group>
     </group>
   </group>
@@ -105,7 +134,16 @@ const SlickHair: React.FC<{ color: string }> = ({ color }) => (
   </group>
 );
 
-const Face: React.FC<{ spec: HumanoidSpec }> = ({ spec }) => {
+/** Per-frame face: `mouth` 0..1 opens a shout instead of the smile; `brow` degrees tilts the brows in (anger). */
+export type Expression = { mouth?: number; brow?: number };
+
+const ShortHair: React.FC<{ color: string }> = ({ color }) => (
+  <Toon geometry={geo.sphere(HEAD_R * 1.04)} color={color} position={[0, HEAD_R + 0.03, -0.035]} scale={[1, 0.92, 1]} outline={0.012} />
+);
+
+const Face: React.FC<{ spec: HumanoidSpec; expr?: Expression }> = ({ spec, expr = {} }) => {
+  const mouth = expr.mouth ?? 0;
+  const brow = expr.brow ?? 0;
   const eyeY = HEAD_R * 1.05;
   const z = HEAD_R * 0.86;
   return (
@@ -116,15 +154,24 @@ const Face: React.FC<{ spec: HumanoidSpec }> = ({ spec }) => {
           <Toon geometry={geo.sphere(0.017, 12)} color={INK} outline={0} position={[0, -0.002, 0.016]} />
           <Toon geometry={geo.sphere(0.005, 8)} color="#FFFFFF" outline={0} position={[0.006, 0.007, 0.03]} />
           {/* brow */}
-          <Toon geometry={geo.capsule(0.009, 0.04)} color={spec.hairStyle === "slick" ? spec.hair : INK} outline={0} position={[0, 0.05, 0.012]} rotation={[0, 0, Math.PI / 2 + sx * 0.12]} />
+          <Toon geometry={geo.capsule(0.009, 0.04)} color={spec.hairStyle === "slick" ? spec.hair : INK} outline={0} position={[0, 0.05, 0.012]} rotation={[0, 0, Math.PI / 2 + sx * 0.12 + sx * brow * D]} />
           {spec.glasses ? <Toon geometry={geo.torus(0.042, 0.007)} color={spec.glasses} outline={0} position={[0, 0, 0.03]} /> : null}
         </group>
       ))}
       {spec.glasses ? <Toon geometry={geo.capsule(0.006, 0.02)} color={spec.glasses} outline={0} position={[0, eyeY + 0.005, z + 0.03]} rotation={[0, 0, Math.PI / 2]} /> : null}
       {/* nose */}
       <Toon geometry={geo.sphere(0.024, 12)} color={spec.skin} outline={0.006} position={[0, HEAD_R * 0.86, HEAD_R * 0.98]} scale={[0.9, 1, 1]} />
-      {/* smile: a short arc */}
-      <Toon geometry={geo.torus(0.04, 0.007, Math.PI * 0.7)} color="#7A2E2E" outline={0} position={[0, HEAD_R * 0.64, HEAD_R * 0.9]} rotation={[0.25, 0, Math.PI + Math.PI * 0.15]} />
+      {mouth > 0.05 ? (
+        // shout: a dark open oval with a tongue
+        <group position={[0, HEAD_R * 0.6, HEAD_R * (spec.beard ? 1.1 : 0.9)]} rotation={[0.25, 0, 0]}>
+          <Toon geometry={geo.sphere(0.04, 16)} color="#4A1620" outline={0.006} scale={[1.15, 0.35 + 0.9 * mouth, 0.5]} />
+          <Toon geometry={geo.sphere(0.022, 12)} color="#D9606A" outline={0} position={[0, -0.018 * mouth, 0.012]} scale={[1.2, 0.6, 0.6]} />
+        </group>
+      ) : (
+        // smile: a short arc
+        <Toon geometry={geo.torus(0.04, 0.007, Math.PI * 0.7)} color="#7A2E2E" outline={0} position={[0, HEAD_R * 0.64, HEAD_R * (spec.beard ? 1.1 : 0.9)]} rotation={[0.25, 0, Math.PI + Math.PI * 0.15]} />
+      )}
+      {spec.beard ? <Toon geometry={geo.sphere(HEAD_R * 0.9, 20)} color={spec.beard} outline={0.01} position={[0, HEAD_R * 0.6, HEAD_R * 0.18]} scale={[1.02, 0.7, 0.95]} /> : null}
       {spec.moustache
         ? [-1, 1].map((sx) => (
             <Toon key={sx} geometry={geo.capsule(0.012, 0.05)} color={spec.moustache!} outline={0.005} position={[sx * 0.03, HEAD_R * 0.74, HEAD_R * 0.97]} rotation={[0, 0, Math.PI / 2 - sx * 0.35]} />
@@ -145,9 +192,16 @@ export const Humanoid: React.FC<{
   /** Facing, degrees about Y (0 = facing +Z). */
   yaw?: number;
   slots?: Slots;
-}> = ({ spec, pose = REST, position = [0, 0, 0], yaw = 0, slots = {} }) => {
+  expr?: Expression;
+  /** Hero proportions only: per-hand finger pose and wrist twist. */
+  hands?: Partial<Record<"L" | "R", HandSet>>;
+}> = ({ spec, pose = REST, position = [0, 0, 0], yaw = 0, slots = {}, expr, hands = {} }) => {
   const s = spec.scale ?? 1;
   const b = spec.build ?? 1;
+  const hero = spec.proportions === "hero";
+  const shorts = hero && !!spec.socks;
+  const sleeve = (k: string) => (hero && spec.shortSleeves ? <Cuff key={k} r={0.062} length={UPPER * 0.52} color={top} trim={spec.trim} /> : undefined);
+  const headScale = hero ? 0.74 : 1;
   const top = spec.coat?.color ?? spec.shirt;
   const shirtMap = spec.stripe ? stripes(spec.shirt, spec.stripe, 7) : undefined;
   const hipW = 0.085 * b;
@@ -158,9 +212,16 @@ export const Humanoid: React.FC<{
   const foot = (
     <Toon geometry={geo.rbox(0.1, 0.075, 0.23, 0.035)} color={spec.shoes} position={[0, -0.035, 0.045]} />
   );
-  const hand = (slot: React.ReactNode) => (
+  const hand = (slot: React.ReactNode, side: "left" | "right") => (
     <group>
-      <Toon geometry={geo.sphere(0.05, 16)} color={spec.skin} position={[0, -0.03, 0]} scale={[0.85, 1.1, 0.95]} outline={0.01} />
+      {hero && !spec.gloves ? (
+        // fingers down the arm, back of the hand outward, thumb forward
+        <group rotation={[0, ((side === "left" ? 90 : -90) + (hands[side === "left" ? "L" : "R"]?.twist ?? 0)) * D, 0]}>
+          <Hand side={side} pose={hands[side === "left" ? "L" : "R"]?.pose ?? HAND_POSES.relaxed} skin={spec.skin} rotation={[hands[side === "left" ? "L" : "R"]?.bend ?? 0, 0, 180]} scale={0.95} line={0.01} />
+        </group>
+      ) : (
+        <Toon geometry={geo.sphere(spec.gloves ? 0.06 : 0.05, 16)} color={spec.gloves ?? spec.skin} position={[0, -0.03, 0]} scale={[0.85, 1.1, 0.95]} outline={0.01} />
+      )}
       {slot}
     </group>
   );
@@ -169,13 +230,35 @@ export const Humanoid: React.FC<{
     <group position={position} rotation={[0, yaw * D, 0]} scale={s}>
       <group position={[0, LEG + pose.hipsY, 0]} rotation={rot(pose.hips)}>
         {/* pelvis */}
-        <Toon geometry={geo.capsule(0.13 * b, 0.05)} color={spec.pants} position={[0, 0.02, 0]} scale={[1.05, 0.9, 0.8]} />
-        <Limb kind="leg" pose={pose.legL} at={[hipW, 0, 0]} upper={THIGH} lower={SHIN} r={0.068} upperColor={spec.pants} lowerColor={spec.pants} end={foot} />
-        <Limb kind="leg" pose={pose.legR} at={[-hipW, 0, 0]} upper={THIGH} lower={SHIN} r={0.068} upperColor={spec.pants} lowerColor={spec.pants} end={foot} />
+        {shorts ? (
+          <HeroShorts b={b} color={spec.pants} />
+        ) : (
+          <Toon geometry={geo.capsule(0.13 * b, 0.05)} color={spec.pants} position={[0, 0.02, 0]} scale={[1.05, 0.9, 0.8]} />
+        )}
+        {([["L", 1], ["R", -1]] as const).map(([k, sx]) => (
+          <Limb
+            key={k}
+            kind="leg"
+            pose={k === "L" ? pose.legL : pose.legR}
+            at={[sx * hipW, 0, 0]}
+            upper={THIGH}
+            lower={SHIN}
+            r={hero ? 0.074 : 0.068}
+            upperColor={shorts ? spec.skin : spec.pants}
+            lowerColor={spec.socks ?? spec.pants}
+            end={foot}
+            cover={shorts ? <group position={[sx * 0.008, 0.03, 0]}><Cuff r={0.074} length={THIGH * 0.5} color={spec.pants} flare={1.4} /></group> : undefined}
+            lowerTop={shorts ? <Toon geometry={geo.cyl(0.074 * 0.92, 0.07 * 0.92, 0.05, 20)} color={spec.socks!} position={[0, -0.03, 0]} outline={0.006} /> : undefined}
+          />
+        ))}
 
         <group position={[0, 0.06, 0]} rotation={rot(pose.spine)}>
           {/* torso: shirt shows in the coat's open front */}
-          <Toon geometry={geo.capsule(0.135 * b, 0.27)} color={spec.shirt} map={shirtMap} position={[0, 0.24, 0]} scale={[1, 1, 0.82]} />
+          {hero ? (
+            <HeroTorso b={b} shirt={spec.shirt} trim={spec.trim} neckR={0.066} neckY={NECK_Y} />
+          ) : (
+            <Toon geometry={geo.capsule(0.135 * b, 0.27)} color={spec.shirt} map={shirtMap} position={[0, 0.24, 0]} scale={[1, 1, 0.82]} />
+          )}
           {spec.vest ? (
             <Toon geometry={geo.cyl(0.142 * b, 0.15 * b, 0.4, 32, true, 0.35, Math.PI * 2 - 0.7)} color={spec.vest} side={THREE.DoubleSide} position={[0, 0.2, 0]} scale={[1, 1, 0.85]} outline={0.01} />
           ) : null}
@@ -194,23 +277,32 @@ export const Humanoid: React.FC<{
                 <Toon key={sx} geometry={geo.rbox(0.05, 0.2, 0.03, 0.012)} color={spec.coat!.color} position={[sx * 0.075, 0.39, 0.105]} rotation={[0.15, 0, sx * -0.35]} outline={0.008} />
               ))}
             </>
-          ) : (
+          ) : hero ? null : (
             <Toon geometry={geo.capsule(0.1 * b, 0.2 * b)} color={spec.shirt} map={shirtMap} position={[0, SHOULDER_Y, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.8]} />
           )}
+          {hero
+            ? [-1, 1].map((sx) => <Toon key={sx} geometry={geo.sphere(0.07, 20)} color={top} position={[sx * shW * 0.95, SHOULDER_Y - 0.012, 0]} />)
+            : null}
           {spec.bowtie
             ? [-1, 1].map((sx) => (
                 <Toon key={sx} geometry={geo.cone(0.035, 0.06, 12)} color={spec.bowtie!} outline={0.006} position={[sx * 0.028, NECK_Y - 0.02, 0.12]} rotation={[0, 0, (sx * Math.PI) / 2]} />
               ))
             : null}
-          <Limb kind="arm" pose={pose.armL} at={[shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={0.055} upperColor={top} lowerColor={top} end={hand(slots.handL)} />
-          <Limb kind="arm" pose={pose.armR} at={[-shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={0.055} upperColor={top} lowerColor={top} end={hand(slots.handR)} />
+          <Limb kind="arm" pose={pose.armL} at={[shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handL, "left")} band={spec.armband} cover={sleeve("L")} />
+          <Limb kind="arm" pose={pose.armR} at={[-shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handR, "right")} cover={sleeve("R")} />
           {slots.spine}
           {/* neck + head */}
-          <Toon geometry={geo.cyl(0.05, 0.055, 0.1, 16)} color={spec.skin} position={[0, NECK_Y + 0.02, 0]} outline={0.01} />
-          <group position={[0, NECK_Y + 0.05, 0]} rotation={rot(pose.head)}>
-            <Toon geometry={geo.sphere(HEAD_R)} color={spec.skin} position={[0, HEAD_R, 0]} scale={[0.96, 1.08, 1]} />
-            <Face spec={spec} />
-            {spec.hairStyle === "curly" ? <CurlyHair color={spec.hair} seed={spec.seed ?? 7} /> : <SlickHair color={spec.hair} />}
+          <Toon geometry={hero ? geo.capsule(0.066, 0.07) : geo.cyl(0.05, 0.055, 0.1, 16)} color={spec.skin} position={[0, NECK_Y + (hero ? 0.018 : 0.02), 0]} outline={0.01} />
+          <group position={[0, NECK_Y + (hero ? 0.048 : 0.05), 0]} rotation={rot(pose.head)} scale={headScale}>
+            {hero ? (
+              <HeroHead R={HEAD_R} skin={spec.skin} hair={spec.hair} beard={spec.beard} mouth={expr?.mouth} brow={expr?.brow} hairStyle={spec.hairStyle} seed={spec.seed ?? 5} />
+            ) : (
+              <>
+                <Toon geometry={geo.sphere(HEAD_R)} color={spec.skin} position={[0, HEAD_R, 0]} scale={[0.96, 1.08, 1]} />
+                <Face spec={spec} expr={expr} />
+                {spec.hairStyle === "curly" ? <CurlyHair color={spec.hair} seed={spec.seed ?? 7} /> : spec.hairStyle === "short" ? <ShortHair color={spec.hair} /> : <SlickHair color={spec.hair} />}
+              </>
+            )}
             {slots.head}
           </group>
         </group>

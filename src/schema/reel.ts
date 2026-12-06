@@ -15,6 +15,12 @@ export const Beat = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/),
   /** Narration spoken during this beat. Empty for a silent beat (allowed only first or last; set hold_s). */
   vo: z.string().default(""),
+  /**
+   * The line as sent to the voice model, when it needs pronunciation help: `vo` with vowel marks
+   * (Persian/Arabic harakat, ezafe), never other words. Captions still show `vo`. The beats gate
+   * checks both have the same words once marks are ignored.
+   */
+  tts: z.string().optional(),
   /** Silent beat: its length in seconds. Voiced last beat: silence kept after the final word. */
   hold_s: z.number().min(0).optional(),
   /** What the viewer sees. */
@@ -32,6 +38,11 @@ export const Beat = z.object({
   cast: z.array(z.string()).default([]),
   /** Camera cuts inside the beat. A beat may run longer than 4 s only if cuts keep each stretch under 4 s. */
   cuts: z.number().int().min(0).default(0),
+  /**
+   * TTS voice for this beat's line (a second speaker: a commentator, a captain). Default: voice.voice.
+   * Consecutive beats with the same voice are synthesised in one call.
+   */
+  voice: z.string().optional(),
 });
 export type Beat = z.infer<typeof Beat>;
 
@@ -117,7 +128,14 @@ export const ReelSpec = z.object({
 });
 export type ReelSpec = z.infer<typeof ReelSpec>;
 
-/** The narration as one string, in beat order: what gets sent to TTS and what captions must match. */
+/** The voiced text in beat order: each beat's `tts` (vowel-marked) where it has one, else its `vo`. */
+export const ttsScriptOf = (spec: Pick<ReelSpec, "beats">): string =>
+  spec.beats
+    .map((b) => (b.tts ?? b.vo).trim())
+    .filter(Boolean)
+    .join(" ");
+
+/** The narration as one string, in beat order: what captions must match (and what TTS reads when no beat sets `tts`). */
 export const scriptOf = (spec: Pick<ReelSpec, "beats">): string =>
   spec.beats
     .map((b) => b.vo.trim())

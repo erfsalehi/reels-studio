@@ -4,15 +4,19 @@ import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import { HEIGHT, WIDTH } from "../schema/constants";
 import type { Vec3 } from "./motion";
+import { Post, type PostOptions } from "./post";
 
 /**
  * The frame of a three.js shot: a 1080x1920 canvas with tone mapping off (`flat`), so a toon colour
  * renders as the hex that was picked, the same rule as reelkit's Standard view transform.
+ * `post` runs the shot through src/three/post (AO, depth of field, bloom, grade, 2x supersampling);
+ * leave it out for the plain render.
  */
-export const ShotCanvas: React.FC<{ children: React.ReactNode; shadows?: boolean; fog?: { color: string; near: number; far: number } }> = ({
+export const ShotCanvas: React.FC<{ children: React.ReactNode; shadows?: boolean; fog?: { color: string; near: number; far: number }; post?: PostOptions }> = ({
   children,
   shadows = true,
   fog,
+  post,
 }) => (
   <ThreeCanvas
     width={WIDTH}
@@ -25,6 +29,7 @@ export const ShotCanvas: React.FC<{ children: React.ReactNode; shadows?: boolean
   >
     {fog ? <fog attach="fog" args={[fog.color, fog.near, fog.far]} /> : null}
     {children}
+    {post ? <Post {...post} /> : null}
   </ThreeCanvas>
 );
 
@@ -35,6 +40,7 @@ export const CameraRig: React.FC<{ position: Vec3; target: Vec3; fov?: number; r
     camera.position.set(...position);
     camera.up.set(0, 1, 0);
     camera.lookAt(...target);
+    camera.userData.target = target; // Post focuses here by default
     if (roll) camera.rotateZ((roll * Math.PI) / 180);
     camera.fov = fov;
     camera.aspect = WIDTH / HEIGHT;

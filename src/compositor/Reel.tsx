@@ -13,7 +13,7 @@ import {
 } from "remotion";
 import { DEFAULT_CAPTION, HEIGHT, SAFE, WIDTH, type EditProps, type Shot, type Sfx } from "../schema";
 import { Captions } from "./Captions";
-import { duckEnvelope, musicVolumeAt, speakingIntervals } from "./ducking";
+import { duckEnvelope, musicVolumeAt, speakingIntervals, tailFade } from "./ducking";
 import { getFont } from "./fonts";
 import { LayersView } from "./Layers";
 import { Overlays } from "./Overlays";
@@ -138,7 +138,7 @@ const SfxTrack: React.FC<{ sfx: Sfx[] }> = ({ sfx }) => (
 );
 
 export const Reel: React.FC<EditProps> = (props) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const words = useMemo(() => props.captions ?? [], [props.captions]);
   const style = { ...DEFAULT_CAPTION, ...props.caption };
   const duck = useMemo(() => duckEnvelope(speakingIntervals(words), { fps, attackFrames: 4, releaseFrames: 10 }), [words, fps]);
@@ -180,7 +180,7 @@ export const Reel: React.FC<EditProps> = (props) => {
           <Audio src={reelFile(props.vo)} volume={props.voVolume ?? 1} />
         </Sequence>
       ) : null}
-      {props.music ? <Audio src={reelFile(props.music)} volume={(f) => musicVolumeAt(duck(f), musicBase, musicDuck)} /> : null}
+      {props.music ? <Audio src={reelFile(props.music)} volume={(f) => musicVolumeAt(duck(f), musicBase, musicDuck) * tailFade(f, durationInFrames)} /> : null}
       <SfxTrack sfx={props.sfx ?? []} />
     </AbsoluteFill>
   );

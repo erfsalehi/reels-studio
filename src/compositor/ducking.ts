@@ -62,3 +62,13 @@ export function duckEnvelope(intervals: readonly Interval[], opts: DuckOptions):
 export function musicVolumeAt(duck: number, base: number, duckTo: number): number {
   return base * (1 - duck * (1 - duckTo));
 }
+
+/**
+ * Gain 1 -> 0 over the last `frames` frames of a `total`-frame reel, so a music bed longer than the
+ * edit fades out instead of stopping dead on the last frame. Smoothstep, never negative.
+ */
+export function tailFade(frame: number, total: number, frames = 24): number {
+  if (frames <= 0 || total <= 0) return 1;
+  const t = Math.min(1, Math.max(0, (total - 1 - frame) / frames));
+  return t * t * (3 - 2 * t);
+}

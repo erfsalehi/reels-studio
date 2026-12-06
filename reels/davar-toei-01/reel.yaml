@@ -1,0 +1,147 @@
+# داور تویی · قسمت ۱ · نیمکت‌نشین روی خط. Story, facts and vote: channels/davar-toei/episodes/01-nimkat-roo-khat.md
+# Route: three (toon 3D in three.js, src/three + the reusable stadium set). Correct answer: B (Law 3.7, Law 12.4).
+version: 2
+title: "داور تویی · قسمت ۱ · نیمکت‌نشین روی خط"
+slug: davar-toei-01
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 42
+  min_s: 30
+  max_s: 50          # the channel template runs 35-50 s
+
+hook: "Referee POV in a packed derby stadium: a blue striker's shot has beaten the red keeper and is rolling toward an empty net, score bug «پرسپولیس ۰ – ۰ استقلال · ۹۰+۲» on screen from frame 1"
+payoff: "A substitute who runs on and stops a goal: is it a goal, a penalty and a red card, or an indirect free kick? Vote A, B or C."
+cta: "کامنت کن A، B یا C"
+palette: ["#2F8F3A", "#D62828", "#1E5BD8", "#FFD23F", "#14141F"]   # pitch green, red club, blue club, card/caption yellow, ink
+
+# Several speakers: each beat names its voice; consecutive beats with the same voice are one TTS call.
+voice:
+  source: tts
+  model: elevenlabs/eleven-v4
+  voice: brian                 # the channel voice ("you"); beats override it
+
+music:
+  mode: generated
+  prompt: "tense stadium drama underscore, driving low percussion and pulsing synth, building suspense, 120 bpm, no vocals, no crowd chants"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1300
+  font_size: 92
+
+cast:
+  - id: striker
+    name: "مهاجم آبی (No. 9)"
+    description: "blue-kit striker: royal-blue shirt, white shorts, blue socks, short dark hair"
+    humanoid: true
+  - id: keeper
+    name: "دروازه‌بان قرمز"
+    description: "red club goalkeeper in a lime-green keeper top, black shorts, gloves"
+    humanoid: true
+  - id: sub
+    name: "ذخیره‌ی قرمز"
+    description: "red club substitute in a dark training top with a bright red-orange training bib over it, black shorts"
+    humanoid: true
+  - id: cap_red
+    name: "کاپیتان قرمز"
+    description: "red-kit captain: red shirt, white shorts, red socks, yellow armband, beard"
+    humanoid: true
+  - id: cap_blue
+    name: "کاپیتان آبی"
+    description: "blue-kit captain: royal-blue shirt, white shorts, blue socks, yellow armband, slick hair"
+    humanoid: true
+  - id: ref
+    name: "the referee (you)"
+    description: "referee in an all-black kit with yellow armband-free sleeves, black shorts and socks, short dark hair, silver whistle on a lanyard"
+    humanoid: true
+
+props: [football pitch with stripes and lines, goal with net, packed stands (red half and blue half), floodlights, whistle, ball]
+
+beats:
+  - id: b1
+    vo: "شوت آبی‌ها… دروازه‌بان جا موند… گل!"
+    tts: "شوتِ آبی‌ها… دَروازه‌بان جا مونْد… گُل!"
+    voice: liam
+    on_screen: "Referee POV running up behind play: the blue striker's shot loops past the diving red keeper toward the empty net; a figure in a red training bib sprints in from the touchline"
+    emphasis: ["گل!"]
+    route: three
+    camera: "POV run, slight bob, pushing toward the goal; cut to a low reverse from behind the goal as the ball rolls in and the bib sprints across"
+    cast: [striker, keeper, sub]
+    cuts: 1
+  - id: b2
+    vo: "نه! این کی بود؟! یه ذخیره‌ی پرسپولیس از کنار زمین دوید تو!"
+    tts: "نه! این کی بود؟! یه ذَخیره‌یِ پِرسپولیس اَز کِنارِ زَمین دَوید تو!"
+    voice: liam
+    on_screen: "Close on the goal line: the bib player slides and hooks the ball off the line; freeze, red ring on him"
+    emphasis: ["ذخیره‌ی"]
+    route: three
+    camera: "low angle on the goal line, snap push-in, then freeze"
+    cast: [sub, keeper]
+    cuts: 1
+  - id: b3
+    vo: "هر هفته یه صحنه که حتی گزارشگرها جوابشو نمی‌دونن. داور تویی."
+    tts: "هَر هَفته یه صَحنه که حَتّی گُزارِشگَرها جَوابِشو نِمی‌دونَن. داوَر تویی."
+    on_screen: "The referee on the pitch under the floodlights raises the whistle and blows it, other arm up; title «داور تویی · قسمت ۱» slams in"
+    emphasis: ["داور", "تویی."]
+    route: three
+    camera: "low wide on the referee, slow push; cut to a medium close-up as he blows"
+    cast: [ref]
+    cuts: 1
+  - id: b4
+    vo: "بازپخش. توپ داشت می‌رفت تو. یه ذخیره با لباس گرم‌کردن، بدون اجازه وارد زمین شد و توپ رو روی خط زد بیرون."
+    tts: "بازپَخش. توپ داشت می‌رَفت تو. یه ذَخیره با لِباسِ گَرم‌کَردَن، بِدونِ اِجازه وارِدِ زَمین شُد و توپ رو رویِ خَط زَد بیرون."
+    on_screen: "Top-down replay of the box with a dashed ball path; steps pop in: «۱ شوت» → «۲ ورود ذخیره» → «۳ دفع روی خط»"
+    emphasis: ["بدون", "اجازه"]
+    route: three
+    camera: "overhead, slow drift; tilts to a low three-quarter view for the clearance"
+    cast: [striker, keeper, sub]
+    cuts: 2
+  - id: b5a
+    vo: "داور! گله! توپ تو بود!"
+    tts: "داوَر! گُلِه! توپ تو بود!"
+    voice: callum
+    on_screen: "The blue captain in your face, pointing at the goal, crowd roaring behind"
+    emphasis: ["گله!"]
+    route: three
+    camera: "tight POV, he leans in, handheld-free push"
+    cast: [cap_blue]
+  - id: b5b
+    vo: "کجا گله؟ توپ رد نشده! نهایتش یه زرد بده!"
+    tts: "کُجا گُلِه؟ توپ رَد نَشُده! نَهایَتِش یه زَرد بِده!"
+    voice: harry
+    on_screen: "The red captain shoulders in from the other side, waving it away, both benches up behind"
+    emphasis: ["زرد"]
+    route: three
+    camera: "whip to the red captain, push-in; cut to a wider two-shot with both captains"
+    cuts: 1
+    cast: [cap_red]
+  - id: b6
+    vo: "ورود بدون اجازه تأیید شد. تصمیم با خودته."
+    tts: "وُرودِ بِدونِ اِجازه تَأیید شُد. تَصمیم با خودِته."
+    voice: daniel
+    on_screen: "Dark close-up: your earpiece; a glowing waveform pulses with the VAR voice"
+    emphasis: ["تصمیم"]
+    route: three
+    camera: "slow push on the earpiece; cut to the referee, hand to his ear, listening"
+    cast: [ref]
+    cuts: 1
+  - id: b7
+    vo: "دقیقه‌ی نود و دو، دربی. تصمیمت چیه؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "دَقیقه‌یِ نَوَد و دو، دِربی. تَصمیمِت چیه؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "Black vote card; the three options slide in one by one, each with the scoreline it produces"
+    emphasis: ["تصمیمت", "A،", "B", "C."]
+    route: three
+    camera: "static card over slowly drifting club-colour glows, options animate in"
+    cuts: 2
+    hold_s: 2.5
+
+# All on-screen text (score bug, title, replay steps, vote options) is in edit.json overlays (RTL, Vazirmatn).
+on_screen_text: []
+
+notes: >-
+  Vote options (edit.json, b7): «A · گل برای استقلال (۰–۱)» «B · پنالتی برای استقلال + قرمز برای ذخیره»
+  «C · ضربه آزاد غیرمستقیم + کارت زرد». Correct answer B is revealed at the start of ep 02.
+  Fictional players only: no crests, sponsors or real names. Team colours are the only club identity.

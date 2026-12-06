@@ -156,6 +156,14 @@ export function beatsGates(d: ReelData): GateResult[] {
   });
   out.push(badEmphasis.length ? fail("beats", "emphasis", `emphasis words not in their beat's vo: ${badEmphasis.join(", ")}`) : pass("beats", "emphasis"));
 
+  const norm = (t: string) => t.split(/\s+/).map(normalizeWord).filter(Boolean).join(" ");
+  const badTts = s.beats.filter((b) => b.tts !== undefined && norm(b.tts) !== norm(b.vo)).map((b) => b.id);
+  out.push(
+    badTts.length
+      ? fail("beats", "tts", `tts must be vo with marks only (same words): ${badTts.join(", ")}`)
+      : pass("beats", "tts", s.beats.some((b) => b.tts) ? "vowel-marked lines match vo" : "ok"),
+  );
+
   const words = scriptWords(s).length;
   const needed = words / RULES.wordsPerSecond;
   const budget = s.length.target_s - RULES.voBudgetMarginS;

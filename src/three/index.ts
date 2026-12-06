@@ -8,3 +8,6 @@ export * from "./Stage";
 export * from "./Humanoid";
 export * from "./props";
 export * from "./shots";
+export * from "./stadium";
+export * from "./post";
+export * from "./Hand";

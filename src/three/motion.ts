@@ -148,6 +148,23 @@ export function walkPose(frame: number, stepFrames = 15, stride = 1): Pose {
   };
 }
 
+/**
+ * Cartoon run (sprint): a walk with a longer stride, a forward lean, high knees and pumping bent arms.
+ * `stepFrames` ~7-9 at 30 fps reads as a sprint.
+ */
+export function runPose(frame: number, stepFrames = 8, stride = 1.5): Pose {
+  const w = walkPose(frame, stepFrames, stride);
+  const s = Math.sin((frame / stepFrames) * Math.PI);
+  return {
+    ...w,
+    hipsY: w.hipsY - 0.05,
+    spine: [w.spine[0] + 14, w.spine[1], w.spine[2]],
+    head: [w.head[0] - 10, w.head[1] * 0.5, w.head[2]],
+    armL: { root: [42 * s, 0, 12], mid: 75 },
+    armR: { root: [-42 * s, 0, -12], mid: 75 },
+  };
+}
+
 /** Standing idle: breathing, a slow weight shift and a little head drift. Never fully still. */
 export function idlePose(frame: number, period = 60): Pose {
   const b = Math.sin((2 * Math.PI * frame) / period);
