@@ -1,16 +1,16 @@
 {
   "fps": 30,
-  "total_frames": 1485,
-  "total_s": 49.5,
+  "total_frames": 1264,
+  "total_s": 42.133,
   "vo_start_frame": 0,
-  "vo_end_s": 46.99,
+  "vo_end_s": 39.64,
   "beats": [
     {
       "id": "b1",
       "start_s": 0,
-      "end_s": 4.36,
+      "end_s": 3.03,
       "start_frame": 0,
-      "frames": 131,
+      "frames": 91,
       "words": [
         0,
         6
@@ -18,10 +18,10 @@
     },
     {
       "id": "b2",
-      "start_s": 4.36,
-      "end_s": 9.635,
-      "start_frame": 131,
-      "frames": 158,
+      "start_s": 3.03,
+      "end_s": 7.525,
+      "start_frame": 91,
+      "frames": 135,
       "words": [
         6,
         18
@@ -29,10 +29,10 @@
     },
     {
       "id": "b3",
-      "start_s": 9.635,
-      "end_s": 15.63,
-      "start_frame": 289,
-      "frames": 180,
+      "start_s": 7.525,
+      "end_s": 12.93,
+      "start_frame": 226,
+      "frames": 162,
       "words": [
         18,
         29
@@ -40,10 +40,10 @@
     },
     {
       "id": "b4",
-      "start_s": 15.63,
-      "end_s": 24.905,
-      "start_frame": 469,
-      "frames": 278,
+      "start_s": 12.93,
+      "end_s": 21.004,
+      "start_frame": 388,
+      "frames": 242,
       "words": [
         29,
         51
@@ -51,10 +51,10 @@
     },
     {
       "id": "b5a",
-      "start_s": 24.905,
-      "end_s": 28.095,
-      "start_frame": 747,
-      "frames": 96,
+      "start_s": 21.004,
+      "end_s": 23.24,
+      "start_frame": 630,
+      "frames": 67,
       "words": [
         51,
         56
@@ -62,10 +62,10 @@
     },
     {
       "id": "b5b",
-      "start_s": 28.095,
-      "end_s": 32.965,
-      "start_frame": 843,
-      "frames": 146,
+      "start_s": 23.24,
+      "end_s": 27.83,
+      "start_frame": 697,
+      "frames": 138,
       "words": [
         56,
         65
@@ -73,10 +73,10 @@
     },
     {
       "id": "b6",
-      "start_s": 32.965,
-      "end_s": 37.835,
-      "start_frame": 989,
-      "frames": 146,
+      "start_s": 27.83,
+      "end_s": 32.415,
+      "start_frame": 835,
+      "frames": 137,
       "words": [
         65,
         73
@@ -84,10 +84,10 @@
     },
     {
       "id": "b7",
-      "start_s": 37.835,
-      "end_s": 49.49,
-      "start_frame": 1135,
-      "frames": 350,
+      "start_s": 32.415,
+      "end_s": 42.14,
+      "start_frame": 972,
+      "frames": 292,
       "words": [
         73,
         89

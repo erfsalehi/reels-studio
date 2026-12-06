@@ -19,8 +19,9 @@ palette: ["#2F8F3A", "#D62828", "#1E5BD8", "#FFD23F", "#14141F"]   # pitch green
 # Several speakers: each beat names its voice; consecutive beats with the same voice are one TTS call.
 voice:
   source: tts
-  model: elevenlabs/eleven-v4
-  voice: brian                 # the channel voice ("you"); beats override it
+  model: google/gemini-3.8-flash-tts
+  voice: Charon                # the channel voice ("you"); beats override it
+  instructions: "Read in Persian (Farsi) as the host of a punchy football-quiz show, talking straight to the viewer: confident, warm, brisk pace, no long pauses."
 
 music:
   mode: generated
@@ -64,7 +65,8 @@ beats:
   - id: b1
     vo: "شوت آبی‌ها… دروازه‌بان جا موند… گل!"
     tts: "شوتِ آبی‌ها… دَروازه‌بان جا مونْد… گُل!"
-    voice: liam
+    voice: Fenrir
+    instructions: "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
     on_screen: "Referee POV running up behind play: the blue striker's shot loops past the diving red keeper toward the empty net; a figure in a red training bib sprints in from the touchline"
     emphasis: ["گل!"]
     route: three
@@ -74,7 +76,8 @@ beats:
   - id: b2
     vo: "نه! این کی بود؟! یه ذخیره‌ی پرسپولیس از کنار زمین دوید تو!"
     tts: "نه! این کی بود؟! یه ذَخیره‌یِ پِرسپولیس اَز کِنارِ زَمین دَوید تو!"
-    voice: liam
+    voice: Fenrir
+    instructions: "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
     on_screen: "Close on the goal line: the bib player slides and hooks the ball off the line; freeze, red ring on him"
     emphasis: ["ذخیره‌ی"]
     route: three
@@ -102,7 +105,8 @@ beats:
   - id: b5a
     vo: "داور! گله! توپ تو بود!"
     tts: "داوَر! گُلِه! توپ تو بود!"
-    voice: callum
+    voice: Orus
+    instructions: "An angry Persian football captain shouting in the referee's face, insistent and loud, fast."
     on_screen: "The blue captain in your face, pointing at the goal, crowd roaring behind"
     emphasis: ["گله!"]
     route: three
@@ -111,7 +115,8 @@ beats:
   - id: b5b
     vo: "کجا گله؟ توپ رد نشده! نهایتش یه زرد بده!"
     tts: "کُجا گُلِه؟ توپ رَد نَشُده! نَهایَتِش یه زَرد بِده!"
-    voice: harry
+    voice: Algenib
+    instructions: "A gruff Persian football captain arguing with the referee, dismissive and loud, waving it away, fast."
     on_screen: "The red captain shoulders in from the other side, waving it away, both benches up behind"
     emphasis: ["زرد"]
     route: three
@@ -121,7 +126,8 @@ beats:
   - id: b6
     vo: "ورود بدون اجازه تأیید شد. تصمیم با خودته."
     tts: "وُرودِ بِدونِ اِجازه تَأیید شُد. تَصمیم با خودِته."
-    voice: daniel
+    voice: Schedar
+    instructions: "A calm Persian VAR official speaking over the referee's earpiece radio: flat, measured, matter-of-fact."
     on_screen: "Dark close-up: your earpiece; a glowing waveform pulses with the VAR voice"
     emphasis: ["تصمیم"]
     route: three

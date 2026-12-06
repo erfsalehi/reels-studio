@@ -72,7 +72,7 @@
       "type": "text",
       "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۲",
       "from": 0,
-      "frames": 289,
+      "frames": 226,
       "y": 300,
       "fontSize": 58,
       "font": "Vazirmatn",
@@ -82,8 +82,8 @@
     {
       "type": "text",
       "text": "داور تویی · قسمت ۱",
-      "from": 427,
-      "frames": 42,
+      "from": 337,
+      "frames": 51,
       "y": 420,
       "fontSize": 120,
       "font": "Vazirmatn",
@@ -94,8 +94,8 @@
     {
       "type": "text",
       "text": "بازپخش",
-      "from": 469,
-      "frames": 278,
+      "from": 388,
+      "frames": 242,
       "y": 290,
       "fontSize": 58,
       "font": "Vazirmatn",
@@ -106,8 +106,8 @@
     {
       "type": "text",
       "text": "۱ · شوت",
-      "from": 504,
-      "frames": 243,
+      "from": 438,
+      "frames": 192,
       "y": 400,
       "fontSize": 70,
       "font": "Vazirmatn",
@@ -118,8 +118,8 @@
     {
       "type": "text",
       "text": "۲ · ورود ذخیره",
-      "from": 555,
-      "frames": 192,
+      "from": 475,
+      "frames": 155,
       "y": 510,
       "fontSize": 70,
       "font": "Vazirmatn",
@@ -130,8 +130,8 @@
     {
       "type": "text",
       "text": "۳ · دفع روی خط",
-      "from": 689,
-      "frames": 58,
+      "from": 581,
+      "frames": 49,
       "y": 620,
       "fontSize": 70,
       "font": "Vazirmatn",
@@ -141,8 +141,8 @@
     {
       "type": "text",
       "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۳",
-      "from": 747,
-      "frames": 242,
+      "from": 630,
+      "frames": 205,
       "y": 300,
       "fontSize": 58,
       "font": "Vazirmatn",
@@ -152,8 +152,8 @@
     {
       "type": "text",
       "text": "VAR",
-      "from": 989,
-      "frames": 146,
+      "from": 835,
+      "frames": 137,
       "y": 360,
       "fontSize": 84,
       "font": "Montserrat",
@@ -163,8 +163,8 @@
     {
       "type": "text",
       "text": "تصمیمت چیه؟",
-      "from": 1135,
-      "frames": 350,
+      "from": 972,
+      "frames": 292,
       "y": 380,
       "fontSize": 110,
       "font": "Vazirmatn",
@@ -175,8 +175,8 @@
     {
       "type": "text",
       "text": "A · گل برای استقلال (۰–۱)",
-      "from": 1152,
-      "frames": 333,
+      "from": 989,
+      "frames": 275,
       "y": 620,
       "fontSize": 62,
       "width": 860,
@@ -188,8 +188,8 @@
     {
       "type": "text",
       "text": "B · پنالتی برای استقلال + قرمز برای ذخیره",
-      "from": 1172,
-      "frames": 313,
+      "from": 997,
+      "frames": 267,
       "y": 830,
       "fontSize": 62,
       "width": 860,
@@ -201,8 +201,8 @@
     {
       "type": "text",
       "text": "C · ضربه آزاد غیرمستقیم + کارت زرد",
-      "from": 1192,
-      "frames": 293,
+      "from": 1016,
+      "frames": 248,
       "y": 1040,
       "fontSize": 62,
       "width": 860,
@@ -215,42 +215,42 @@
   "sfx": [
     {
       "src": "audio/sfx/scratch.wav",
-      "at": 181,
+      "at": 132,
       "volume": 0.6
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 286,
+      "at": 217,
       "volume": 0.5
     },
     {
       "src": "audio/sfx/whistle.wav",
-      "at": 385,
+      "at": 314,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/boom.wav",
-      "at": 431,
+      "at": 349,
       "volume": 0.7
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 466,
+      "at": 373,
       "volume": 0.5
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 744,
+      "at": 621,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 840,
+      "at": 688,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/sting.wav",
-      "at": 1135,
+      "at": 972,
       "volume": 0.6
     }
   ],
