@@ -1,0 +1,658 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "recap"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "hook",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "rewind",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "options",
+      "transition": {
+        "type": "zoom",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "answer"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "bars",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "payoff",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_08",
+      "beat": "next",
+      "transition": {
+        "type": "fade",
+        "frames": 8
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "جواب قسمت قبل",
+      "from": 2,
+      "frames": 104,
+      "y": 300,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "اولین پراید · سال ۱۳۷۲",
+      "from": 2,
+      "frames": 104,
+      "y": 410,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · حدود ۲ میلیون",
+      "from": 76,
+      "frames": 30,
+      "y": 560,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۷۰۰ هزار؟",
+      "from": 24,
+      "frames": 52,
+      "y": 560,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#7FD8FF"
+    },
+    {
+      "type": "text",
+      "text": "۷۰۰ هزار تومن؟!",
+      "from": 112,
+      "frames": 35,
+      "y": 400,
+      "fontSize": 130,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "یه شونه تخم‌مرغ · ۳۰ عدد\nبازار، آذر ۱۴۰۵",
+      "from": 147,
+      "frames": 79,
+      "y": 320,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "حدود ۷۰۰٬۰۰۰ تومن",
+      "from": 187,
+      "frames": 39,
+      "y": 500,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "خرداد ۱۳۹۰",
+      "from": 251,
+      "frames": 56,
+      "y": 380,
+      "fontSize": 150,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "اون موقع چند بود؟",
+      "from": 278,
+      "frames": 29,
+      "y": 540,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "اون موقع چند بود؟ · قسمت ۲",
+      "from": 307,
+      "frames": 87,
+      "y": 300,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۶ هزار",
+      "from": 314,
+      "frames": 80,
+      "y": 440,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#7FD8FF"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · ۱۵ هزار",
+      "from": 336,
+      "frames": 58,
+      "y": 590,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "C‏ · ۳۰ هزار",
+      "from": 368,
+      "frames": 26,
+      "y": 740,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFB0A0"
+    },
+    {
+      "type": "text",
+      "text": "۶، ۱۵ یا ۳۰ هزار؟",
+      "from": 394,
+      "frames": 67,
+      "y": 300,
+      "fontSize": 64,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "۳",
+      "from": 397,
+      "frames": 26,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "۲",
+      "from": 423,
+      "frames": 24,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "۱",
+      "from": 447,
+      "frames": 14,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۶ هزار",
+      "from": 479,
+      "frames": 35,
+      "y": 400,
+      "fontSize": 124,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "دی ۱۳۹۶",
+      "from": 514,
+      "frames": 60,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۱۸ هزار",
+      "from": 549,
+      "frames": 25,
+      "y": 485,
+      "fontSize": 116,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آذر ۱۳۹۹",
+      "from": 574,
+      "frames": 55,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۴۰ هزار",
+      "from": 598,
+      "frames": 31,
+      "y": 485,
+      "fontSize": 116,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آذر ۱۴۰۱",
+      "from": 629,
+      "frames": 45,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "۱۰۵ هزار",
+      "from": 655,
+      "frames": 19,
+      "y": 485,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "آذر ۱۴۰۴",
+      "from": 674,
+      "frames": 55,
+      "y": 440,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 305,
+      "width": 430
+    },
+    {
+      "type": "text",
+      "text": "۲۴۵ هزار",
+      "from": 701,
+      "frames": 28,
+      "y": 565,
+      "fontSize": 80,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 305,
+      "width": 430
+    },
+    {
+      "type": "text",
+      "text": "آذر ۱۴۰۵",
+      "from": 729,
+      "frames": 66,
+      "y": 480,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "۷۰۰ هزار",
+      "from": 757,
+      "frames": 38,
+      "y": 605,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "قیمت مغازه · منبع: بانک مرکزی، تسنیم، ایسنا، پوپک‌نگار، مهر، YJC",
+      "from": 514,
+      "frames": 281,
+      "y": 268,
+      "fontSize": 30,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "پول ۱ تخم‌مرغ امروز",
+      "from": 803,
+      "frames": 88,
+      "y": 400,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "≈ ۴ شونه در ۱۳۹۰",
+      "from": 895,
+      "frames": 85,
+      "y": 310,
+      "fontSize": 104,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "سال ۱۳۷۰",
+      "from": 1018,
+      "frames": 223,
+      "y": 330,
+      "fontSize": 120,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "بلیت سینما چند بود؟",
+      "from": 1045,
+      "frames": 196,
+      "y": 470,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۳۰۰ تومن",
+      "from": 1103,
+      "frames": 138,
+      "y": 640,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#7FD8FF"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · ۱۰۰ تومن",
+      "from": 1117,
+      "frames": 124,
+      "y": 770,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "C‏ · ۳۰ تومن",
+      "from": 1132,
+      "frames": 109,
+      "y": 900,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFB0A0"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 24,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 30,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 76,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 112,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 187,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/rewind.wav",
+      "at": 226,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 261,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 314,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 336,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 368,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 397,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 423,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 447,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 479,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 549,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 598,
+      "volume": 0.43
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 655,
+      "volume": 0.51
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 701,
+      "volume": 0.59
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 737,
+      "volume": 0.6699999999999999
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 757,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 875,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 883,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 895,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 913,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 895,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 972,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1103,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1117,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1132,
+      "volume": 0.5
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/theme.mp3",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1345,
+    "fontSize": 88
+  }
+}

@@ -73,6 +73,11 @@ in reel.yaml) return the audio and the word timings in one call and need no alig
 differ between the two families. Whisper (`scripts/transcribe.py`) remains only for timing a recorded
 human voice.
 
+To fix one line and keep the rest of an approved take, `reel vo <slug> --beats b1,b6` re-records only
+those beats and splices them in at the pauses (`src/lib/splice.ts`). When a name comes out wrong, mark it
+in the beat's `tts` (a sukun where a vowel must not be dropped or added: «پِرایْد») and say how it sounds in
+`voice.instructions`. Later beats move, so check the absolute frames in `edit.json` afterwards.
+
 ## Images
 
 `reel image` / `reel frames` use OpenRouter's `/images` endpoint. Listed and working model ids on

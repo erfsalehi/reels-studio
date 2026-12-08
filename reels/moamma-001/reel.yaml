@@ -1,0 +1,96 @@
+# یه لحظه فکر کن · معما #۰۰۱ · گوشی و قاب. Story and sources: channels/moamma/episodes/001-gooshi-va-ghab.md
+# Route: three (comic toon 3D, src/three/riddle.tsx). Answer (opens #002): 500,000 toman.
+version: 2
+title: "یه لحظه فکر کن · معما #۰۰۱ · گوشی و قاب"
+slug: moamma-001
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 32
+  min_s: 25
+  max_s: 42
+
+hook: "A giant question mark swells up and thumps down behind eleven students in graduation caps, who jump; more than half of them get a red cross"
+payoff: "The bulb lights up on «۱ میلیون» and burns out on «مطمئنی؟»: the obvious answer is wrong"
+cta: "جوابت رو کامنت کن"
+palette: ["#5B3FD6", "#FFD23F", "#FF5A4A", "#FFFFFF", "#14101A"]   # thinking violet, bulb yellow, wrong red, white, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Aoede
+  instructions: "Read in Persian (Farsi), colloquial Tehrani accent, as the sly, friendly host of a daily riddle, talking straight to one viewer: lively, quick and clear like a social-media reel, a teasing smile in the voice, numbers said very clearly, only tiny pauses between sentences."
+
+music:
+  mode: file
+  file: audio/theme.mp3       # made once for the channel (google/lyria-3-clip-preview), see channels/moamma/audio
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: bulb
+    name: "لامپ"
+    description: "the channel's mascot: a light bulb with big eyes, thick brows, white gloves and red trainers; unlit while it thinks"
+  - id: students
+    name: "دانشجوها"
+    description: "eleven students in dark gowns and square graduation caps; no university crest or colours"
+
+props: [giant question mark, smartphone with no brand, coral phone case, countdown ring, red crosses]
+
+beats:
+  - id: hook
+    vo: "اصل این سؤال رو، از دانشجوهای هاروارد، ام‌آی‌تی و پرینستون پرسیدن. بیشتر از نصف‌شون، اشتباه جواب دادن!"
+    tts: "اَصلِ این سُؤال رو، از دانِشجوهای هاروارد، اِم‌آی‌تی و پِرینستون پُرسیدَن. بیشتَر از نِصفِشون، اِشتِباه جَواب دادَن!"
+    on_screen: "A giant question mark swells up and thumps down behind eleven students in caps, who jump; cut: six of the eleven get a red cross and slump"
+    emphasis: ["هاروارد،", "نصف‌شون،", "اشتباه"]
+    route: three
+    camera: "wide, shake on the landing, slow push; cut to a tighter, lower view for the crosses"
+    cast: [students]
+    cuts: 1
+  - id: setup
+    vo: "یه گوشی و قابش، روی هم، بیست و یک میلیون تومن."
+    tts: "یه گوشی و قابِش، رویِ هَم، بیست و یِک میلیون تومَن."
+    on_screen: "The phone hops in, its case hops in beside it, and one bracket closes over both with the total on top"
+    emphasis: ["بیست", "یک"]
+    route: three
+    camera: "close on the two as they land; cut wider, head-on, for the bracket"
+    cuts: 1
+  - id: rule
+    vo: "گوشی، دقیقاً بیست میلیون تومن از قاب گرون‌تره."
+    tts: "گوشی، دَقیقاً بیست میلیون تومَن از قاب گِرون‌تَره."
+    on_screen: "The phone shoots up on a yellow column, leaving the case on the floor looking up; the gap carries the difference"
+    emphasis: ["دقیقاً", "بیست"]
+    route: three
+    camera: "crane up with the phone, then settle on both"
+  - id: question
+    vo: "حالا، قاب چنده؟ یه لحظه فکر کن."
+    tts: "حالا، قاب چَنده؟ یه لَحظه فِکر کُن."
+    on_screen: "The bulb holds up the case; then it thinks inside a five-second countdown ring, its filament flickering"
+    emphasis: ["قاب", "فکر"]
+    route: three
+    camera: "medium on the bulb and the case; cut wider for the ring, pushing in with every second; cut closer on 2"
+    cast: [bulb]
+    cuts: 2
+    hold_s: 5.2
+  - id: doubt
+    vo: "بیشتر مردم می‌گن یک میلیون. مطمئنی؟ جوابت رو کامنت کن. جواب درست، قسمت بعد."
+    tts: "بیشتَرِ مَردُم می‌گَن یِک میلیون. مُطمَئِنّی؟ جَوابِت رو کامِنت کُن. جَوابِ دُرُست، قِسمَتِ بَعد."
+    on_screen: "The bulb lights up and jumps for joy; on «مطمئنی؟» it burns out with a puff of smoke and eyes the viewer; then it points down to the comments"
+    emphasis: ["یک", "میلیون.", "مطمئنی؟", "کامنت"]
+    route: three
+    camera: "low hero angle on the lit bulb; cut to a close-up when it burns out; cut back for the pointing"
+    cast: [bulb]
+    cuts: 2
+    hold_s: 1.6
+
+# Prices, the question, the countdown and the source line are edit.json overlays (RTL, Vazirmatn).
+on_screen_text: []
+
+notes: >-
+  The answer stays out of this episode. The yellow column shows only the difference, never the two prices to scale
+  (that would give the answer away). No university crest, no phone brand.

@@ -1,7 +1,36 @@
 # یه لحظه فکر کن — "Think for a second"
 
-**Premise.** One riddle a day, 25–40 s, pure motion graphics (`code` route). The answer opens the
+**Premise.** One riddle a day, 25–40 s, in the comic 3D look (`three` route). The answer opens the
 next day's episode, so the channel is a daily chain.
+
+**The host is a light bulb.** It thinks unlit, lights up on the *tempting wrong* answer, burns out on «مطمئنی؟», and
+lights up for real only when the next episode opens with the right answer.
+
+## Making an episode
+
+Reference episode: `reels/moamma-001`.
+
+1. `node reel.mjs new moamma-NNN --template channels/moamma/reel.yaml --title "یه لحظه فکر کن · معما #۰۰N · …"`, then copy
+   the beats from the story file. Keep the ids `question` and `doubt`. The first riddle has no `recap`.
+2. `node reel.mjs vo moamma-NNN`. The five silent seconds after the question are `hold_s: 5.2` on that beat.
+   A Persian speaker listens before the final render.
+3. `reels/<slug>/episode.json`: the riddle's own text and sounds, the two givens shown during the countdown, the wrong
+   answer. `node channels/moamma/edit.mjs <slug> --words` numbers the words; without `--words` it writes `edit.json`.
+   The countdown, «مطمئنی؟» and the call to comment are laid out there, the same every time.
+4. `reels/<slug>/three/index.tsx`: copy it from #001. The room colours, the bulb, the ring, the crosses and the «؟» are
+   in [`src/three/riddle.tsx`](../../src/three/riddle.tsx); only the riddle's own props are new.
+5. `node reel.mjs three <slug> --scale 0.5` and `node reel.mjs render <slug> --draft`, then both again without the flags.
+
+| Room (`ROOMS`) | Means |
+|---|---|
+| `think` violet | the question, the countdown, the call to comment |
+| `fact` blue | what the riddle gives you |
+| `wrong` red | people who got it wrong |
+| `lit` gold | an idea (the wrong one, or the real answer in the recap) |
+| `night` dark | the last two seconds, the burned-out bulb |
+
+Picture rules: feet at about y 1280 so captions (y 1345) stay clear; the top text line is at y 330–370. The countdown digit sits in
+the ring above the bulb (y 655), so nothing else goes there. Never draw the givens to a scale that gives the answer away. The recap that opens #002 has not been designed yet.
 
 Handle ideas: `@ye.lahze.fekr.kon` · `@moamma.rooz` · `@99.darsad.eshtebah` (۹۹٪ اشتباه)
 
@@ -13,7 +42,7 @@ Handle ideas: `@ye.lahze.fekr.kon` · `@moamma.rooz` · `@99.darsad.eshtebah` (�
 |---|---|---|
 | 0–3 s | **Yesterday's answer** | «جواب معمای دیروز: …» with a 1-line why; the share of commenters who got it right («فقط ۲۳٪ درست گفتن»). |
 | 3–5 s | **Social-proof hook** | «از ۱۰ نفر پرسیدم، ۹ نفر اشتباه جواب دادن.» Ten person icons, nine turn red. Series pill «معما #۰۱۲». |
-| 5–20 s | **Setup** | Flat icons, two colours, one prop per line of narration. No clutter. |
+| 5–20 s | **Setup** | Props with faces in the blue room, one per line of narration. No clutter. |
 | 20–30 s | **Question + countdown ring** | The question in big type, a 5-second ring. |
 | 30–35 s | **Doubt** | «بیشتر مردم می‌گن X. مطمئنی؟» + «جوابت رو کامنت کن 👇». |
 

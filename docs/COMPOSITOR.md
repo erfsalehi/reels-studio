@@ -3,7 +3,7 @@
 The final edit for every reel: shots + transitions + overlays + captions + voice-over, music and sound
 effects → 1080×1920, 30 fps, H.264. Code lives in `src/compositor/`; the composition id is `Reel`.
 
-Render with `node reel.mjs render <slug>`. It links `reels/<slug>` to `public/reel`, resolves `beat`
+Render with `node reel.mjs render <slug>`. It links `reels/<slug>` into a temporary public folder, resolves `beat`
 lengths from `timing.json` and inlines the captions file, then runs Remotion. Remotion's output is
 already delivery spec (see *Output* below). Preview interactively with `npm run studio` (built-in
 preview props in `src/compositor/Root.tsx`).

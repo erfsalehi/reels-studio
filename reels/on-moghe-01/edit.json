@@ -1,0 +1,603 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "hook"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "rewind",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "options",
+      "transition": {
+        "type": "zoom",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "answer"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "bars",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "payoff",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "next",
+      "transition": {
+        "type": "fade",
+        "frames": 8
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "۱ میلیارد تومن؟!",
+      "from": 6,
+      "frames": 49,
+      "y": 400,
+      "fontSize": 130,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "پراید ۱۳۱ مدل ۹۹ · کارکرده\nآگهی آذر ۱۴۰۵",
+      "from": 55,
+      "frames": 82,
+      "y": 320,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۱٬۰۰۰٬۰۰۰٬۰۰۰ تومن",
+      "from": 106,
+      "frames": 31,
+      "y": 500,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آخر ۱۳۹۰",
+      "from": 194,
+      "frames": 91,
+      "y": 380,
+      "fontSize": 150,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "اون موقع چند بود؟",
+      "from": 254,
+      "frames": 31,
+      "y": 540,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "اون موقع چند بود؟ · قسمت ۱",
+      "from": 285,
+      "frames": 88,
+      "y": 300,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۵ میلیون",
+      "from": 292,
+      "frames": 81,
+      "y": 440,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#7FD8FF"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · ۱۰ میلیون",
+      "from": 320,
+      "frames": 53,
+      "y": 590,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "C‏ · ۲۰ میلیون",
+      "from": 347,
+      "frames": 26,
+      "y": 740,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFB0A0"
+    },
+    {
+      "type": "text",
+      "text": "۵، ۱۰ یا ۲۰ میلیون؟",
+      "from": 373,
+      "frames": 74,
+      "y": 300,
+      "fontSize": 64,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "۳",
+      "from": 376,
+      "frames": 27,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "۲",
+      "from": 403,
+      "frames": 26,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "۱",
+      "from": 429,
+      "frames": 18,
+      "y": 580,
+      "fontSize": 340,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · ۱۰ میلیون",
+      "from": 455,
+      "frames": 33,
+      "y": 400,
+      "fontSize": 124,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آخر ۱۳۹۱",
+      "from": 488,
+      "frames": 72,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۱۷ میلیون",
+      "from": 532,
+      "frames": 28,
+      "y": 485,
+      "fontSize": 116,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آخر ۱۳۹۷",
+      "from": 560,
+      "frames": 87,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "۴۵ میلیون",
+      "from": 602,
+      "frames": 45,
+      "y": 485,
+      "fontSize": 116,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "آبان ۱۴۰۰",
+      "from": 647,
+      "frames": 99,
+      "y": 360,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "۱۶۸ میلیون",
+      "from": 686,
+      "frames": 60,
+      "y": 485,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "مهر ۱۴۰۴",
+      "from": 746,
+      "frames": 54,
+      "y": 440,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 305,
+      "width": 430
+    },
+    {
+      "type": "text",
+      "text": "۴۷۵ میلیون",
+      "from": 763,
+      "frames": 37,
+      "y": 565,
+      "fontSize": 80,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 305,
+      "width": 430
+    },
+    {
+      "type": "text",
+      "text": "آذر ۱۴۰۵",
+      "from": 800,
+      "frames": 70,
+      "y": 480,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "۱ میلیارد",
+      "from": 833,
+      "frames": 37,
+      "y": 605,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F",
+      "x": 330,
+      "width": 480
+    },
+    {
+      "type": "text",
+      "text": "منبع: همشهری، تجارت‌نیوز، خبرآنلاین، وانانیوز",
+      "from": 488,
+      "frames": 382,
+      "y": 268,
+      "fontSize": 30,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "پول ۱ پراید امروز",
+      "from": 878,
+      "frames": 116,
+      "y": 400,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "= ۱۰۰ پراید در ۱۳۹۰",
+      "from": 998,
+      "frames": 90,
+      "y": 310,
+      "fontSize": 104,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "سال ۱۳۷۲",
+      "from": 1135,
+      "frames": 249,
+      "y": 330,
+      "fontSize": 120,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "اولین پراید چند بود؟",
+      "from": 1177,
+      "frames": 207,
+      "y": 470,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "A‏ · ۷۰۰ هزار تومن",
+      "from": 1247,
+      "frames": 137,
+      "y": 640,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#7FD8FF"
+    },
+    {
+      "type": "text",
+      "text": "B‏ · ۲ میلیون تومن",
+      "from": 1259,
+      "frames": 125,
+      "y": 770,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "C‏ · ۷ میلیون تومن",
+      "from": 1275,
+      "frames": 109,
+      "y": 900,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFB0A0"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 6,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 106,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/rewind.wav",
+      "at": 137,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 213,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 292,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 320,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 347,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 376,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 403,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 429,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 455,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 532,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 602,
+      "volume": 0.43
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 686,
+      "volume": 0.51
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 763,
+      "volume": 0.59
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 806,
+      "volume": 0.6699999999999999
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 833,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 961,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 969,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 977,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 985,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 993,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 1001,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 1009,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 998,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 1080,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1247,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1259,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1275,
+      "volume": 0.5
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1345,
+    "fontSize": 88
+  }
+}

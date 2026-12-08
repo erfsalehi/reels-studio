@@ -113,7 +113,7 @@ const FOLDS_ONE: [[number, number], [number, number], number?][] = [
   [[0.36, -14], [0.3, 4], 0.0024],
 ];
 
-export const HeroTorso: React.FC<{ b: number; shirt: string; trim?: string; neckR: number; neckY: number }> = ({ b, shirt, trim, neckR, neckY }) => {
+export const HeroTorso: React.FC<{ b: number; shirt: string; trim?: string; neckR: number; neckY: number; folds?: boolean }> = ({ b, shirt, trim, neckR, neckY, folds = true }) => {
   const fold = foldColor(shirt);
   const collar = trim ?? shirt;
   return (
@@ -126,15 +126,52 @@ export const HeroTorso: React.FC<{ b: number; shirt: string; trim?: string; neck
       {[-1, 1].map((sx) => (
         <Crease key={sx} b={b} from={[0.955, sx * 22]} to={[0.875, 0]} color={collar} w={0.009} />
       ))}
-      {FOLDS_MIRROR.flatMap(([a, c, w], i) =>
+      {(folds ? FOLDS_MIRROR : []).flatMap(([a, c, w], i) =>
         [-1, 1].map((sx) => <Crease key={`f${i}${sx}`} b={b} from={[a[0], a[1] * sx]} to={[c[0], c[1] * sx]} color={fold} w={w} />),
       )}
-      {FOLDS_ONE.map(([a, c, w], i) => (
+      {(folds ? FOLDS_ONE : []).map(([a, c, w], i) => (
         <Crease key={`o${i}`} b={b} from={a} to={c} color={fold} w={w} />
       ))}
     </group>
   );
 };
+
+const bands = new Map<string, THREE.BufferGeometry>();
+/** A ring of cloth on the torso surface between heights h0 and h1 (0..1). */
+function bandGeo(b: number, h0: number, h1: number): THREE.BufferGeometry {
+  const key = `${b}:${h0}:${h1}`;
+  const hit = bands.get(key);
+  if (hit) return hit;
+  const N = 64;
+  const M = 4;
+  const pos: number[] = [];
+  const idx: number[] = [];
+  for (let j = 0; j <= M; j++)
+    for (let i = 0; i <= N; i++) {
+      const th = (i / N) * Math.PI * 2;
+      const p = torsoPoint(b, h0 + ((h1 - h0) * j) / M, th);
+      const out = new THREE.Vector3(Math.sin(th), 0, Math.cos(th)).multiplyScalar(0.003);
+      pos.push(p.x + out.x, p.y, p.z + out.z);
+      if (j < M && i < N) {
+        const a = j * (N + 1) + i;
+        idx.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1);
+      }
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  bands.set(key, g);
+  return g;
+}
+/** Horizontal stripes on the hero torso (a burglar's jumper, a sailor shirt). */
+export const HeroStripes: React.FC<{ b: number; color: string }> = ({ b, color }) => (
+  <>
+    {[0.16, 0.32, 0.48, 0.64].map((h) => (
+      <Toon key={h} geometry={bandGeo(b, h, h + 0.075)} color={color} outline={0} />
+    ))}
+  </>
+);
 
 /**
  * A cloth cuff over the top of a limb segment (a short sleeve, a shorts leg): flares out to its hem, with an

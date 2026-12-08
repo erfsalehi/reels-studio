@@ -14,12 +14,16 @@ export type HandPose = {
   thumb: number;
   /** Fingers fanned apart, 0..1. */
   spread: number;
+  /** The thumb lies straight across the closed fingers instead of curling in on itself. */
+  thumbOver?: boolean;
 };
 
 export const HAND_POSES = {
   open: { curl: [0.04, 0.03, 0.05, 0.08], thumb: 0.05, spread: 1 },
   relaxed: { curl: [0.25, 0.32, 0.38, 0.45], thumb: 0.25, spread: 0.35 },
   fist: { curl: [1, 1, 1, 1], thumb: 0.85, spread: 0 },
+  /** Closed on a handle, thumb over the fingers. */
+  grip: { curl: [0.92, 0.94, 0.96, 1], thumb: 1, spread: 0, thumbOver: true },
   point: { curl: [0, 1, 1, 1], thumb: 0.75, spread: 0.15 },
   hold: { curl: [0.62, 0.68, 0.72, 0.76], thumb: 0.55, spread: 0.1 },
   /** Fingers straight and together: a raised signal hand, a calm-down palm. */
@@ -34,6 +38,7 @@ export const mixHand = (a: HandPose, b: HandPose, t: number): HandPose => ({
   curl: a.curl.map((c, i) => c + (b.curl[i] - c) * t) as HandPose["curl"],
   thumb: a.thumb + (b.thumb - a.thumb) * t,
   spread: a.spread + (b.spread - a.spread) * t,
+  thumbOver: t < 0.5 ? a.thumbOver : b.thumbOver,
 });
 
 const D = Math.PI / 180;
@@ -86,6 +91,8 @@ export const Hand: React.FC<{
 }> = ({ side, pose = HAND_POSES.relaxed, skin, nail = "#F3C9B5", sleeve, sleeveStripe, watch, watchGlow = "#38E0A8", line = 0.012, position, rotation, scale = 1 }) => {
   // the thumb sits on +X for a left hand seen from its back, -X for a right hand
   const s = side === "left" ? 1 : -1;
+  // degrees: the root's fold, its swing away from the palm, then the two joints
+  const th = (pose as HandPose).thumbOver ? [-34, 20, -4, -8] : [-18 - 30 * pose.thumb, 52 - 34 * pose.thumb, -(10 + 40 * pose.thumb), -(12 + 45 * pose.thumb)];
   return (
     <group position={position} rotation={rotation ? (rotation.map((a) => a * D) as [number, number, number]) : undefined} scale={scale}>
       {/* palm: wider at the knuckles, a knuckle ridge on the back */}
@@ -99,11 +106,11 @@ export const Hand: React.FC<{
         </group>
       ))}
       {/* thumb: out from the base of the palm, folding across it */}
-      <group position={[s * 0.036, 0.018, -0.008]} rotation={[(-18 - 30 * pose.thumb) * D, 0, -s * (52 - 34 * pose.thumb) * D]}>
+      <group position={[s * 0.036, 0.018, -0.008]} rotation={[th[0] * D, 0, -s * th[1] * D]}>
         <Toon geometry={geo.capsule(0.017, 0.03)} color={skin} position={[0, 0.022, 0]} outline={line} />
-        <group position={[0, 0.045, 0]} rotation={[-(10 + 40 * pose.thumb) * D, 0, s * 8 * D]}>
+        <group position={[0, 0.045, 0]} rotation={[th[2] * D, 0, s * 8 * D]}>
           <Toon geometry={geo.capsule(0.0128, 0.022)} color={skin} position={[0, 0.017, 0]} outline={line} />
-          <group position={[0, 0.034, 0]} rotation={[-(12 + 45 * pose.thumb) * D, 0, 0]}>
+          <group position={[0, 0.034, 0]} rotation={[th[3] * D, 0, 0]}>
             <Toon geometry={geo.capsule(0.0118, 0.018)} color={skin} position={[0, 0.015, 0]} outline={line} />
             <Toon geometry={geo.rbox(0.017, 0.017, 0.006, 0.003)} color={nail} position={[0, 0.02, 0.008]} outline={line * 0.5} />
           </group>

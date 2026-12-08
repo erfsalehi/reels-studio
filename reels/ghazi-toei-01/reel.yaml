@@ -1,0 +1,120 @@
+# قاضی تویی · قسمت ۱ · برق روی دیوار. Story, sources and the vote: channels/ghazi-toei/episodes/01-bargh-roo-divar.md
+# Route: three (comic toon 3D, src/three). The vote's answer: A (opens episode 2). Needs a lawyer's check before posting.
+version: 2
+title: "قاضی تویی · قسمت ۱ · برق روی دیوار"
+slug: ghazi-toei-01
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 42
+  min_s: 30
+  max_s: 50          # the channel runs 35-45 s
+
+hook: "Night: a masked burglar on top of a courtyard wall has his hand on a sparking wire and lights up like an X-ray, skeleton and all"
+payoff: "The burglar is suing the homeowner, and the viewer has to rule: A, B or C"
+cta: "کامنت کن A، B یا C"
+palette: ["#1B2150", "#E8743B", "#FFD23F", "#58E1FF", "#14101A"]   # night, brick, evidence yellow, electric blue, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Read in Persian (Farsi) as the host of a darkly funny true-crime quiz, talking straight to the viewer: teasing, dry humour, fast and energetic like a social-media reel, sentences running into each other with only tiny pauses, punchlines hit hard."
+
+music:
+  mode: generated
+  prompt: "sneaky comedic crime caper underscore, pizzicato strings, upright bass walk, brushed drums, muted trumpet stabs, mischievous and suspenseful, 116 bpm, no vocals"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: thief
+    name: "دزد"
+    description: "skinny burglar: navy-and-white striped jumper, black eye mask, black beanie, dark trousers; in court his right leg is in plaster and he leans on a crutch"
+    humanoid: true
+  - id: owner
+    name: "صاحب‌خونه"
+    description: "homeowner around sixty: white undershirt, blue-and-white striped pyjama trousers, grey hair, big grey moustache, brown slippers, one slipper in his hand"
+    humanoid: true
+
+props: [brick courtyard wall with bare wire on steel posts, tiled courtyard with a small blue pool and geranium pots, police tape, numbered evidence markers, crowbar, loot sack, judge's bench with gavel, giant brass scales]
+
+beats:
+  - id: b1
+    vo: "این دزد رو پلیس نگرفت… برق گرفت!"
+    tts: "این دُزد رو پُلیس نَگِرِفت… بَرق گِرِفت!"
+    on_screen: "The burglar on top of the wall, hand on the sparking wire; on «برق» he is X-rayed by the shock, skeleton flashing, bolts around him"
+    emphasis: ["برق"]
+    route: three
+    camera: "low from the yard, push in; shake and punch on the shock"
+    cast: [thief]
+    cuts: 1
+  - id: b2
+    vo: "افتاد، پاش شکست. حالا از صاحب‌خونه دیه می‌خواد!"
+    tts: "اُفتاد، پاش شِکَست. حالا از صاحِب‌خونه دیه می‌خواد!"
+    on_screen: "Smoking, he drops off the wall into the yard; cut to him in court with a plaster leg and a crutch, pointing an accusing finger"
+    emphasis: ["دیه"]
+    route: three
+    camera: "low wide for the fall; cut to the judge's eye view in court, push in"
+    cast: [thief]
+    cuts: 1
+  - id: b3
+    vo: "اینم صحنه‌ی جرم. قاضی… تویی."
+    tts: "اینَم صَحنه‌ی جُرم. قاضی… تویی."
+    on_screen: "The yard behind police tape with a chalk outline and evidence markers, red and blue light; cut to the gavel slamming on the bench"
+    emphasis: ["قاضی…", "تویی."]
+    route: three
+    camera: "crane over the tape; cut to a low close shot of the gavel"
+    cuts: 1
+  - id: b4
+    vo: "مدرک یک: دیلم و کیسه‌ی دزد. مدرک دو: سیم روی دیوار، که صاحب‌خونه بهش برق وصل کرده! مدرک سه: تابلوی هشدار… که نبود!"
+    tts: "مَدرَکِ یِک: دِیلَم و کیسه‌ی دُزد. مَدرَکِ دو: سیمِ روی دیوار، که صاحِب‌خونه بِهِش بَرق وَصل کَرده! مَدرَکِ سه: تابلوی هُشدار… که نَبود!"
+    on_screen: "Evidence 1: the crowbar and the sack; 2: the bare wire sparking along the wall and the cable the owner ran to a socket; 3: a bare patch of wall where a warning sign should be"
+    emphasis: ["یک:", "دو:", "برق", "سه:", "نبود!"]
+    route: three
+    camera: "one close camera per exhibit, each drifting; the cable is followed down to the plug"
+    cuts: 3
+  - id: b5
+    vo: "جناب قاضی! دیوار خودمه، برق خودمه! کارت دعوت که براش نفرستادم!"
+    tts: "جِنابِ قاضی! دیوارِ خودَمه، بَرقِ خودَمه! کارتِ دَعوَت که بَراش نَفِرِستادَم!"
+    voice: Algenib
+    instructions: "A grumpy, outraged old Iranian homeowner arguing in court in Persian (Farsi): gravelly, loud, very fast with no pauses between sentences, comic indignation, rising to the last line."
+    on_screen: "The owner in pyjamas and undershirt leans at the bench and shakes his slipper"
+    emphasis: ["خودمه،", "دعوت"]
+    route: three
+    camera: "judge's eye view; punch in on the last line"
+    cast: [owner]
+    cuts: 1
+  - id: b6
+    vo: "جناب قاضی، دزدم، ولی آدمم! یه تابلو می‌زد، می‌رفتم خونه‌ی بغلی!"
+    tts: "جِنابِ قاضی، دُزدَم، وَلی آدَمَم! یه تابلو می‌زَد، می‌رَفتَم خونه‌ی بَغَلی!"
+    voice: Zubenelgenubi
+    instructions: "A whiny, self-pitying but sincere comic burglar pleading in court in Persian (Farsi): hurt pride, very quick with no long pauses, then a perfectly reasonable shrug on the last line."
+    on_screen: "The burglar on his crutch, hand on heart, then pointing next door; cut wide: the owner beside him is speechless"
+    emphasis: ["آدمم!", "تابلو", "بغلی!"]
+    route: three
+    camera: "judge's eye view; cut close on «آدمم», then a two-shot on the last line"
+    cast: [thief, owner]
+    cuts: 2
+  - id: b7
+    vo: "حکم با توئه. صاحب‌خونه دیه بده، دزد هیچی نگیره، یا نصف‌نصف؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "حُکم با توئه. صاحِب‌خونه دیه بِدِه، دُزد هیچی نَگیرِه، یا نِصف‌نِصف؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "A giant pair of brass scales, the owner in one pan and the burglar in the other, tipping each way and never settling; three options above"
+    emphasis: ["حکم", "دیه", "هیچی", "نصف‌نصف؟", "A،", "B", "C."]
+    route: three
+    camera: "slow push on the scales; cut closer as the options land; pull back to the whole scale"
+    cast: [owner, thief]
+    cuts: 3
+    hold_s: 2.2
+
+# Title, exhibit names and options are edit.json overlays (RTL, Vazirmatn). The digits on the evidence markers are part of the set.
+on_screen_text: []
+
+notes: >-
+  The sign that isn't there is the fact that decides the case: show it plainly, never circle it.
+  No blood, no state emblem. Full-frame brightness changes stay under three flashes a second.

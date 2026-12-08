@@ -1,0 +1,125 @@
+# اون موقع چند بود؟ · قسمت ۲ · یه شونه تخم‌مرغ. Story and sources: channels/on-moghe/episodes/02-tokhmemorgh.md
+# Route: three (comic toon 3D, src/three). Closing question's answer: C, 30 toman (opens episode 3).
+version: 2
+title: "اون موقع چند بود؟ · قسمت ۲ · تخم‌مرغ"
+slug: on-moghe-02
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 48
+  min_s: 30
+  max_s: 50
+
+hook: "A giant tray of thirty eggs drops onto a Tehran street, the eggs jump in their cups, and «۷۰۰ هزار تومن؟!» slams in above it"
+payoff: "The price of one egg today bought about four whole trays in 1390, shown as one egg beside exactly four trays"
+cta: "کامنت کن A، B یا C"
+palette: ["#3FA7D6", "#F4F1E8", "#FF5A3C", "#FFD23F", "#14141F"]
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Puck
+  instructions: "Read in Persian (Farsi) as the playful host of a guess-the-price show, talking straight to the viewer: lively, amused, very fast and energetic like a social-media reel, real surprise on the big numbers, almost no pause between sentences, a brisk pace from the first word to the last. The word شونه is said shūne (a tray of eggs) and تخم‌مرغ is said tokhm-e-morgh, clearly, every time. The car's name پراید is the English word Pride said in Persian: perāyd, with a clear y glide, rhyming with ride; never prād. Say the letters A, B and C as in English."
+
+music:
+  mode: file
+  file: audio/theme.mp3
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: tray
+    name: "شونه تخم‌مرغ"
+    description: "square tray of thirty eggs, five rows of six, shown as big as a car. Today: brown eggs in a blue plastic tray. 1390: white eggs in a grey paper-pulp tray, red ribbon"
+  - id: pride
+    name: "پراید"
+    description: "the boxy white sedan of episode 1, under its dust sheet"
+  - id: projector
+    name: "آپارات"
+    description: "old film projector with two reels, only seen as a shape under a dust sheet"
+  - id: buyer
+    name: "خریدار"
+    description: "ordinary man around thirty, short dark hair, stubble, mustard shirt, jeans, white trainers"
+    humanoid: true
+
+props: [Tehran street with plane trees and brick apartment blocks, Alborz mountains, red gift ribbon, price columns, confetti, night garage]
+
+beats:
+  - id: recap
+    vo: "یکی‌تون گفت A، ولی اولین پراید حدود دو میلیون بود!"
+    tts: "یِکی‌تون گُفت A، وَلی اَوَّلین پِرایْد حُدودِ دو میلیون بود!"
+    on_screen: "Last episode's covered car in the night garage; the sheet flies off on «ولی» and the new Pride hops with its lamps on"
+    emphasis: ["دو", "میلیون"]
+    route: three
+    camera: "slow push on the covered car, punch in as the sheet goes"
+    cast: [pride]
+  - id: hook
+    vo: "یه شونه تخم‌مرغ. قیمتش؟ حدود هفتصد هزار تومن!"
+    tts: "یه شونه تُخمِ‌مُرغ. قِیمَتِش؟ حُدودِ هَفتصَد هِزار تومَن!"
+    on_screen: "A giant tray of eggs drops into the street, all the eggs jump in their cups; the buyer jumps back; cut: he grabs his head at the price"
+    emphasis: ["هفتصد"]
+    route: three
+    camera: "three-quarter view from above eye level, shake on the landing; cut closer on the buyer"
+    cast: [tray, buyer]
+    cuts: 1
+  - id: rewind
+    vo: "حالا برگردیم به سال نود. همین شونه، اون موقع چند بود؟"
+    tts: "حالا بَرگَردیم به سالِ نَوَد. هَمین شونه، اون موقِع چَند بود؟"
+    on_screen: "The tray spins backwards while the sky rewinds from dusk to morning; cut: white eggs in a paper tray with a red ribbon"
+    emphasis: ["نود.", "چند"]
+    route: three
+    cast: [tray]
+    cuts: 1
+  - id: options
+    vo: "شش هزار، پونزده هزار، یا سی هزار؟ سه… دو… یک…"
+    tts: "شِش هِزار، پونزدَه هِزار، یا سی هِزار؟ سه… دو… یِک…"
+    on_screen: "The tray turns on the round stage under the three options; cut: closer for the count, the eggs jump on each number"
+    emphasis: ["شش", "پونزده", "سی"]
+    route: three
+    cast: [tray]
+    cuts: 1
+  - id: answer
+    vo: "حدود شش هزار تومن!"
+    tts: "حُدودِ شِش هِزار تومَن!"
+    on_screen: "The tray hops, the eggs fly up and fall back, confetti on green rays"
+    emphasis: ["شش"]
+    route: three
+    cast: [tray]
+  - id: bars
+    vo: "سال نود و شش، هجده هزار. نود و نه، چهل هزار. هزار و چهارصد و یک، صد و پنج. پارسال، دویست و چهل و پنج. و امروز… هفتصد هزار."
+    tts: "سالِ نَوَد و شِش، هِجدَه هِزار. نَوَد و نُه، چِهِل هِزار. هِزار و چهارصَد و یِک، صَد و پَنج. پارسال، دِویست و چِهِل و پَنج. و اِمروز… هَفتصَد هِزار."
+    on_screen: "Six price columns on one linear scale, a tray riding each; one camera per column, then the whole row"
+    emphasis: ["هجده", "هفتصد"]
+    route: three
+    cast: [tray]
+    cuts: 4
+  - id: payoff
+    vo: "یعنی با پول یه دونه تخم‌مرغ امروز، سال نود، حدود چهار تا شونه می‌خریدی. چهار تا شونه!"
+    tts: "یَعنی با پولِ یه دونه تُخمِ‌مُرغِ اِمروز، سالِ نَوَد، حُدودِ چهار تا شونه می‌خَریدی. چهار تا شونه!"
+    on_screen: "One brown egg and the buyer; four full trays drop in; cut: the egg and exactly four trays from above"
+    emphasis: ["دونه", "چهار"]
+    route: three
+    cast: [tray, buyer]
+    cuts: 1
+  - id: next
+    vo: "حالا سؤال اصلی. سال هفتاد، بلیت سینما چند بود؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "حالا سُؤالِ اَصلی. سالِ هَفتاد، بِلیتِ سینِما چَند بود؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "Night garage: a film projector under a dust sheet, two reels as humps, its lamp throwing a beam of light"
+    emphasis: ["هفتاد،", "سینما", "A،", "B", "C."]
+    route: three
+    cast: [projector]
+    cuts: 2
+    hold_s: 2.2
+
+# Every title, price, year, option and the count are edit.json overlays, written by channels/on-moghe/edit.mjs.
+on_screen_text: []
+
+notes: >-
+  Facts only: no politics, sanctions or wages. No badge, brand or real shop.
+  The columns use one linear scale (700 thousand = 20 m). Shop prices of a 30-egg tray throughout.
+  Source line on the bars beat: «منبع: بانک مرکزی، تسنیم، ایسنا، مهر، باشگاه خبرنگاران».

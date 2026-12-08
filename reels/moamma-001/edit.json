@@ -1,0 +1,409 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "hook"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "setup",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "rule",
+      "transition": {
+        "type": "slide-up",
+        "frames": 7
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "question",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "doubt"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "معمای ۰۰۱ · آسون",
+      "from": 0,
+      "frames": 145,
+      "y": 278,
+      "fontSize": 46,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "تو هم اشتباه می‌گی؟",
+      "from": 0,
+      "frames": 63,
+      "y": 360,
+      "fontSize": 104,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "هاروارد",
+      "from": 66,
+      "frames": 25,
+      "y": 360,
+      "fontSize": 116,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "هاروارد · MIT",
+      "from": 91,
+      "frames": 13,
+      "y": 360,
+      "fontSize": 100,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "هاروارد · MIT · پرینستون",
+      "from": 104,
+      "frames": 41,
+      "y": 360,
+      "fontSize": 80,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "بیش از ۵۰٪ اشتباه!",
+      "from": 167,
+      "frames": 60,
+      "y": 375,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "منبع: دنیل کانمن، کتاب «تفکر، سریع و کند»",
+      "from": 149,
+      "frames": 78,
+      "y": 268,
+      "fontSize": 34,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "۲۱٬۰۰۰٬۰۰۰ تومن",
+      "from": 304,
+      "frames": 49,
+      "y": 350,
+      "fontSize": 112,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "۲۰ میلیون\nگرون‌تر",
+      "from": 391,
+      "frames": 55,
+      "y": 500,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F",
+      "x": 715,
+      "width": 540
+    },
+    {
+      "type": "text",
+      "text": "قاب = ؟",
+      "from": 468,
+      "frames": 32,
+      "y": 350,
+      "fontSize": 150,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "گوشی + قاب = ۲۱ میلیون",
+      "from": 500,
+      "frames": 185,
+      "y": 290,
+      "fontSize": 62,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "گوشی − قاب = ۲۰ میلیون",
+      "from": 500,
+      "frames": 185,
+      "y": 368,
+      "fontSize": 62,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "none"
+    },
+    {
+      "type": "text",
+      "text": "۵",
+      "from": 535,
+      "frames": 30,
+      "y": 655,
+      "fontSize": 160,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "text": "۴",
+      "from": 565,
+      "frames": 30,
+      "y": 655,
+      "fontSize": 160,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "text": "۳",
+      "from": 595,
+      "frames": 30,
+      "y": 655,
+      "fontSize": 160,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "text": "۲",
+      "from": 625,
+      "frames": 30,
+      "y": 655,
+      "fontSize": 160,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FF8A7A"
+    },
+    {
+      "type": "text",
+      "text": "۱",
+      "from": 655,
+      "frames": 30,
+      "y": 655,
+      "fontSize": 160,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FF8A7A"
+    },
+    {
+      "type": "text",
+      "text": "۱ میلیون!",
+      "from": 727,
+      "frames": 37,
+      "y": 330,
+      "fontSize": 130,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "مطمئنی؟",
+      "from": 773,
+      "frames": 25,
+      "y": 330,
+      "fontSize": 150,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "جوابت رو کامنت کن",
+      "from": 802,
+      "frames": 132,
+      "y": 320,
+      "fontSize": 100,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "جواب درست: قسمت بعد",
+      "from": 844,
+      "frames": 90,
+      "y": 440,
+      "fontSize": 64,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 6,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 155,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 165,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 175,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 186,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 243,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 260,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 304,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/rise.wav",
+      "at": 386,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 468,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 535,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 565,
+      "volume": 0.6799999999999999
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 595,
+      "volume": 0.76
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 625,
+      "volume": 0.84
+    },
+    {
+      "src": "audio/sfx/tick.wav",
+      "at": 655,
+      "volume": 0.9199999999999999
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 725,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/burnout.wav",
+      "at": 764,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 802,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 221,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 347,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 440,
+      "volume": 0.35
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/theme.mp3",
+  "musicVolume": 0.26,
+  "musicDuck": 0.5,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1345,
+    "fontSize": 88
+  }
+}

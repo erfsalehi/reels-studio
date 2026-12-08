@@ -22,6 +22,8 @@ export const RULES = {
   minWordS: 0.03,
   /** Silence kept after the last word when a beat does not set hold_s. */
   defaultTailS: 0.8,
+  /** After the pause of a voiced beat with hold_s: how early the next beat's picture starts before its first word. */
+  holdLeadS: 0.2,
   /** Delivery loudness. */
   lufs: -14,
   lufsTolerance: 1,

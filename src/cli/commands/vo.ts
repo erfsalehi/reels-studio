@@ -9,12 +9,13 @@ import { beatsGates, formatGate, gatesFailed, loadReelData, voGates } from "../.
 import { alignTextToTranscript } from "../../lib/align";
 import { OpenRouter, returnsWordTimings, type SpeechRequest } from "../../lib/openrouter";
 import { loadCaptions, loadReelSpec } from "../../lib/spec";
-import { scriptWords } from "../../lib/timing";
+import { readWav, spliceBeats, writeWav, type Retake } from "../../lib/splice";
+import { alignScriptToWords, scriptWords } from "../../lib/timing";
 import { beatTable, existingReel, logAsset, needPositional, parse, show, today } from "../util";
-import { writeTiming } from "./timing";
+import { writeHolds, writeTiming } from "./timing";
 
 export const summary = "synthesise the voice-over from reel.yaml and derive captions + timing.json";
-const usage = "reel vo <slug> [--model M] [--voice V] [--dry-run]";
+const usage = "reel vo <slug> [--beats b1,b2] [--model M] [--voice V] [--dry-run]";
 
 /** Silence between two speakers when beats have different voices. */
 export const SPEAKER_GAP_S = 0.15;
@@ -78,7 +79,7 @@ export async function synthesise(api: OpenRouter, req: SpeechRequest, out: strin
 export async function run(argv: string[], client?: OpenRouter): Promise<number> {
   const { values, positionals } = parse(
     argv,
-    { model: { type: "string" }, voice: { type: "string" }, "dry-run": { type: "boolean" } },
+    { beats: { type: "string" }, model: { type: "string" }, voice: { type: "string" }, "dry-run": { type: "boolean" } },
     usage,
   );
   needPositional(positionals, 1, usage);
@@ -109,6 +110,7 @@ ${voiced}`);
   const audioDir = join(dir, "audio");
   const wav = join(audioDir, "vo.wav");
   const voWords = join(audioDir, "vo_words.json");
+  if (values.beats && spec.voice.source !== "tts") throw new ReelError("--beats re-records a generated voice-over; this reel's voice.source is not tts");
   if (spec.voice.source === "none") throw new ReelError('voice.source is "none" in reel.yaml: there is no voice-over to make');
   if (spec.voice.source === "recorded") {
     if (!existsSync(wav) || !existsSync(voWords)) {
@@ -124,7 +126,41 @@ ${voiced}`);
     const runs = voiceRuns(spec, voice, spec.voice.instructions);
     const how = returnsWordTimings(model) ? "" : ` (timed by ${stt})`;
     mkdirSync(audioDir, { recursive: true });
-    if (runs.length === 1) {
+    if (values.beats) {
+      if (!existsSync(wav) || !existsSync(voWords)) throw new ReelError("--beats needs an existing voice-over: run `reel vo` without it first");
+      const ids = values.beats.split(",").map((x) => x.trim()).filter(Boolean);
+      const voicedBeats = spec.beats.filter((b) => b.vo.trim());
+      const unknown = ids.filter((id) => !voicedBeats.some((b) => b.id === id));
+      if (unknown.length || !ids.length) throw new ReelError(`no voiced beat "${unknown.join(", ")}"; this reel has ${voicedBeats.map((b) => b.id).join(", ")}`);
+      const old = readWav(wav);
+      // throws when the script no longer matches the recording, so kept beats always say what reel.yaml says
+      const { words: oldWords, ranges } = alignScriptToWords(spec, loadCaptions(voWords));
+      const counts = ranges.flatMap((r) => (r ? [r[1] - r[0]] : []));
+      const groups: Beats[] = [];
+      voicedBeats.forEach((b, i) => {
+        if (!ids.includes(b.id)) return;
+        if (i && ids.includes(voicedBeats[i - 1].id)) groups[groups.length - 1].push(b);
+        else groups.push([b]);
+      });
+      const tmp = mkdtempSync(join(tmpdir(), "reel-vo-"));
+      try {
+        const retakes: Retake[] = [];
+        for (const [k, r] of groups.flatMap((beats) => voiceRuns({ beats }, voice, spec.voice.instructions)).entries()) {
+          console.log(`[vo] ${model}, voice ${r.voice}: ${r.beats.map((b) => b.id).join(", ")} again${how}`);
+          const part = join(tmp, `part_${k}.wav`);
+          const timed = await synthesise(api, { input: ttsScriptOf({ beats: r.beats }), model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt);
+          const audio = readWav(part);
+          if (audio.rate !== old.rate) throw new ReelError(`the new take is ${audio.rate} Hz, the old one ${old.rate} Hz`);
+          const first = voicedBeats.indexOf(r.beats[0]);
+          retakes.push({ samples: audio.samples, words: alignScriptToWords({ beats: r.beats }, timed).words, first, last: first + r.beats.length - 1 });
+        }
+        const joined = spliceBeats({ samples: old.samples, words: oldWords }, counts, retakes, old.rate);
+        writeWav(wav, joined.samples, old.rate);
+        writeFileSync(voWords, `${JSON.stringify(joined.words, null, 1)}\n`, "utf-8");
+      } finally {
+        rmSync(tmp, { recursive: true, force: true });
+      }
+    } else if (runs.length === 1) {
       console.log(`[vo] ${model}, voice ${runs[0].voice}, ${words} words${how}`);
       const timed = await synthesise(api, { input: voiced, model, voice: runs[0].voice, instructions: runs[0].instructions, speed: spec.voice.speed }, wav, stt);
       writeFileSync(voWords, `${JSON.stringify(timed, null, 1)}\n`, "utf-8");
@@ -152,8 +188,9 @@ ${voiced}`);
         rmSync(tmp, { recursive: true, force: true });
       }
     }
+    writeHolds(dir, spec);
     const voices = [...new Set(runs.map((r) => r.voice))].map((v) => `"${v}"`).join(", ");
-    logAsset(dir, ["audio/vo.wav", `OpenRouter TTS ${model}, voice ${voices}${returnsWordTimings(model) ? "" : `, timed by ${stt}`}`, "generated", `narration, ${today()}`]);
+    logAsset(dir, ["audio/vo.wav", `OpenRouter TTS ${model}, voice ${voices}${returnsWordTimings(model) ? "" : `, timed by ${stt}`}`, "generated", `narration${values.beats ? ` (beats ${values.beats} re-recorded)` : ""}, ${today()}`]);
     console.log(`[vo] ${show(wav)} (${(await duration(wav)).toFixed(1)}s)`);
   }
 

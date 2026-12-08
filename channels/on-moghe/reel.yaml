@@ -1,0 +1,105 @@
+# اون موقع چند بود؟: the channel's reel template. Start an episode with
+#   node reel.mjs new on-moghe-NN --template channels/on-moghe/reel.yaml --title "اون موقع چند بود؟ · قسمت N · …"
+# then follow channels/on-moghe/STYLE.md. Reference episode: reels/on-moghe-01 (approved 2026-12-07).
+# Replace everything in [brackets]. Keep the beat ids: edit.mjs and the 3D shots find their beats by id.
+version: 2
+title: ""
+slug: on-moghe-00              # filled in by `reel new`
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 46
+  min_s: 30
+  max_s: 50                    # about 100 words in all, the recap included
+
+hook: "[The thing] with today's price slamming in above it inside the first second"
+payoff: "[Today's price of one] shown as how many it bought back then"
+cta: "کامنت کن A، B یا C"
+palette: ["#3FA7D6", "#F4F1E8", "#FF5A3C", "#FFD23F", "#14141F"]   # stage blue, off-white, price red, caption yellow, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Puck                  # the host of every episode
+  # If the thing's name comes out wrong, add a sentence here saying how it sounds (see STYLE.md, "Voice")
+  instructions: "Read in Persian (Farsi) as the playful host of a guess-the-price show, talking straight to the viewer: lively, amused, fast and energetic like a social-media reel, real surprise on the big numbers, only tiny pauses between sentences."
+
+music:
+  mode: file
+  file: audio/theme.mp3        # copied in by edit.mjs; the same theme in every episode
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: thing
+    name: "[چیز]"
+    description: "[the thing being priced: shape, colours, era; no badge or brand]"
+  - id: buyer
+    name: "خریدار"
+    description: "ordinary man around thirty, short dark hair, stubble, mustard shirt, jeans, white trainers"
+    humanoid: true
+
+props: [Tehran street with plane trees and brick apartment blocks, Alborz mountains, red gift ribbon, price columns, confetti]
+
+# `vo` is what captions show; add a `tts` line with vowel marks to every beat once the words are final.
+beats:
+  - id: recap                  # from episode 2 on: the answer to the last episode's question, 4 s at most
+    vo: "یکی‌تون گفت [A]، ولی [اولین پراید] حدود [دو میلیون] بود!"
+    on_screen: "The dust sheet comes off the covered thing of the last episode"
+    route: three
+    cast: [thing]
+  - id: hook
+    vo: "این [چیز]. قیمتش؟ [یک میلیارد] تومن!"
+    on_screen: "The thing drops into the street and bounces; the buyer jumps back; cut: he grabs his head at the price"
+    route: three
+    camera: "wide three-quarter view, shake on the landing; cut closer on the buyer"
+    cast: [thing, buyer]
+    cuts: 1
+  - id: rewind
+    vo: "حالا برگردیم به آخر سال [نود]. یه [چیز] نو، اون موقع چند بود؟"
+    on_screen: "The thing spins backwards while the sky rewinds from dusk to morning; cut: it stands new, with a red ribbon"
+    route: three
+    cast: [thing]
+    cuts: 1
+  - id: options
+    vo: "[پنج] میلیون، [ده] میلیون، یا [بیست] میلیون؟ سه… دو… یک…"
+    on_screen: "The new thing turns on the round stage under the three options; cut: head-on for the count"
+    route: three
+    cast: [thing]
+    cuts: 1
+  - id: answer
+    vo: "[ده] میلیون تومن!"
+    on_screen: "It hops, confetti bursts on green rays"
+    route: three
+    cast: [thing]
+  - id: bars
+    vo: "یک سال بعد، [هفده] میلیون. [سال]، [قیمت]. [سال]، [قیمت]. پارسال، [قیمت]. و امروز… [قیمت]."
+    on_screen: "Six price columns on one linear scale, the thing riding each; one camera per column, then the whole row"
+    route: three
+    cast: [thing]
+    cuts: 4
+  - id: payoff
+    vo: "یعنی با پول یه [چیز] امروز، آخر سال [نود]، [صد] تا [چیز] می‌خریدی. [صد] تا!"
+    on_screen: "One thing and the buyer; more drop in until the exact number is there; cut: the whole field from above"
+    route: three
+    cast: [thing, buyer]
+    cuts: 1
+  - id: next
+    vo: "حالا سؤال اصلی. سال [هفتاد و دو]، [چیز بعدی] چند بود؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    on_screen: "Night garage: the next question's thing under a dust sheet, a light glowing through it"
+    route: three
+    cast: [thing]
+    cuts: 2
+    hold_s: 2.2
+
+# Every title, price, year, option and the count are edit.json overlays, written by channels/on-moghe/edit.mjs.
+on_screen_text: []
+
+notes: >-
+  Facts only: no politics, sanctions or wages. No badge, brand or real shop.
+  The columns use one linear scale. The kind of each price (new, used, market, asking) is in the episode file.

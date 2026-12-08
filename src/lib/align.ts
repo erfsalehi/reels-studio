@@ -5,7 +5,8 @@ import { normalizeWord, type Word } from "../schema";
  * model) may spell, split or join words differently from the text, so the two are aligned letter by
  * letter (edit distance over the normalised letters): each text word takes its times from the transcript
  * letters it lines up with. The words returned are the text's own, so captions never show the
- * transcriber's spelling. A text word with no letters matched gets the gap between its neighbours.
+ * transcriber's spelling. Numbers a Persian transcript writes in digits ("۱۶۸") are spelled out first,
+ * because the script spells them. A text word with no letters matched gets the gap between its neighbours.
  */
 export function alignTextToTranscript(text: string, transcript: readonly Word[]): Word[] {
   const tokens = text.split(/\s+/).filter((t) => normalizeWord(t));
@@ -19,8 +20,9 @@ export function alignTextToTranscript(text: string, transcript: readonly Word[])
     for (const ch of letters(t)) a.push({ ch, word: i });
   });
   const b: { ch: string; t0: number; t1: number }[] = [];
+  const persian = /[؀-ۿ]/.test(text);
   for (const w of heard) {
-    const ls = letters(w.text);
+    const ls = letters(persian ? spellNumbers(w.text) : w.text);
     const span = Math.max(0, w.end - w.start);
     ls.forEach((ch, k) => b.push({ ch, t0: w.start + (span * k) / ls.length, t1: w.start + (span * (k + 1)) / ls.length }));
   }
@@ -77,8 +79,43 @@ export function alignTextToTranscript(text: string, transcript: readonly Word[])
     out.push({ text: tokens[i], start: round3(s), end: round3(e) });
     prevEnd = e;
   }
+  // a transcriber can give a short "و" 20 ms with silence after it: let it run into that silence
+  out.forEach((w, i) => {
+    if (w.end - w.start < MIN_WORD_S && i + 1 < out.length) w.end = round3(Math.max(w.end, Math.min(w.start + MIN_WORD_S, out[i + 1].start)));
+  });
   return out;
 }
+
+const MIN_WORD_S = 0.06;
+
+const ONES = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
+const TENS = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
+const HUNDREDS = ["", "صد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد"];
+const SCALES = ["", "هزار", "میلیون", "میلیارد"];
+
+/** A whole number as it is read aloud in Persian: 168 → "صد و شصت و هشت", 1400 → "هزار و چهارصد". */
+export function persianNumber(n: number): string {
+  if (n === 0) return "صفر";
+  const parts: string[] = [];
+  for (let scale = SCALES.length - 1; scale >= 0; scale--) {
+    const g = Math.floor(n / 1000 ** scale) % 1000;
+    if (!g) continue;
+    const rest = g % 100;
+    const words = [HUNDREDS[Math.floor(g / 100)], ...(rest < 20 ? [ONES[rest]] : [TENS[Math.floor(rest / 10)], ONES[rest % 10]])].filter(Boolean).join(" و ");
+    parts.push(scale === 1 && g === 1 ? SCALES[1] : [words, SCALES[scale]].filter(Boolean).join(" "));
+  }
+  return parts.join(" و ");
+}
+
+/** Digits (Latin, Persian or Arabic, with thousands separators) inside `w` replaced by the words for them. */
+const spellNumbers = (w: string) =>
+  w
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/\d{1,3}(?:[,٬]\d{3})+|\d+/g, (d) => {
+      const n = Number(d.replace(/[,٬]/g, ""));
+      return n < 1e12 ? persianNumber(n) : d;
+    });
 
 const round3 = (x: number) => Math.round(x * 1000) / 1000;
 const letters = (w: string) => [...normalizeWord(fold(w))];

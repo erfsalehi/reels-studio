@@ -1,0 +1,79 @@
+# یه لحظه فکر کن: the channel's reel template. Start an episode with
+#   node reel.mjs new moamma-NNN --template channels/moamma/reel.yaml --title "یه لحظه فکر کن · معما #۰۰N · …"
+# Story files: channels/moamma/episodes/. Reference episode: reels/moamma-001. Set and mascot: src/three/riddle.tsx.
+# Replace everything in [brackets].
+version: 2
+title: ""
+slug: moamma-000               # filled in by `reel new`
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 32
+  min_s: 25
+  max_s: 42
+
+hook: "[The surprising thing about this riddle], already on screen in the first second"
+payoff: "The bulb lights up on the wrong answer and burns out: the viewer has to think again"
+cta: "جوابت رو کامنت کن"
+palette: ["#5B3FD6", "#FFD23F", "#FF5A4A", "#FFFFFF", "#14101A"]   # thinking violet, bulb yellow, wrong red, white, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Aoede                 # the host of every episode
+  instructions: "Read in Persian (Farsi), colloquial Tehrani accent, as the sly, friendly host of a daily riddle, talking straight to one viewer: lively, quick and clear like a social-media reel, a teasing smile in the voice, numbers said very clearly, only tiny pauses between sentences."
+
+music:
+  mode: file
+  file: audio/theme.mp3        # channels/moamma/audio/theme.mp3, the same in every episode
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: bulb
+    name: "لامپ"
+    description: "the channel's mascot: a light bulb with big eyes, thick brows, white gloves and red trainers; unlit while it thinks"
+
+props: []
+
+beats:
+  - id: recap                  # from #002 on: the Answer block of the previous riddle, 6 s at most
+    vo: "جواب معمای قبل: [جواب]. [چرا]."
+    on_screen: "The bulb lights up for real; the answer is shown step by step"
+    route: three
+    cast: [bulb]
+  - id: hook
+    vo: "[قلاب]"
+    on_screen: "[the hook picture]"
+    route: three
+  - id: setup
+    vo: "[فرض اول]"
+    on_screen: "[one prop per line]"
+    route: three
+  - id: rule
+    vo: "[فرض دوم]"
+    on_screen: "[one prop per line]"
+    route: three
+  - id: question
+    vo: "[سؤال]؟ یه لحظه فکر کن."
+    on_screen: "The bulb thinks inside the countdown ring; 5, 4, 3, 2, 1"
+    route: three
+    cast: [bulb]
+    cuts: 2
+    hold_s: 5.2                # the five seconds of thinking
+  - id: doubt
+    vo: "بیشتر مردم می‌گن [جواب غلط]. مطمئنی؟ جوابت رو کامنت کن. جواب درست، قسمت بعد."
+    on_screen: "The bulb lights up on the wrong answer, then burns out and looks at the viewer"
+    route: three
+    cast: [bulb]
+    cuts: 2
+    hold_s: 1.6
+
+on_screen_text: []
+notes: >-
+  The answer is never in the same episode. A statistic in the hook needs a source in the story file's Facts block.

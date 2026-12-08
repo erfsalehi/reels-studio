@@ -1,0 +1,28 @@
+{
+  "episode": "۱",
+  "hook": { "shout": "۱ میلیارد تومن؟!", "card": "پراید ۱۳۱ مدل ۹۹ · کارکرده\nآگهی آذر ۱۴۰۵", "price": "۱٬۰۰۰٬۰۰۰٬۰۰۰ تومن", "cut": 3, "priceWord": 6 },
+  "rewind": { "when": "آخر ۱۳۹۰", "whenWord": 5, "thingWord": 6, "askWord": 9 },
+  "options": { "items": ["۵ میلیون", "۱۰ میلیون", "۲۰ میلیون"], "words": [0, 2, 5], "reminder": "۵، ۱۰ یا ۲۰ میلیون؟", "count": [7, 8, 9] },
+  "answer": { "option": "B", "word": 0 },
+  "bars": {
+    "source": "منبع: همشهری، تجارت‌نیوز، خبرآنلاین، وانانیوز",
+    "first": 10,
+    "items": [
+      { "year": "آخر ۱۳۹۱", "label": "۱۷ میلیون", "value": 17, "word": 3 },
+      { "year": "آخر ۱۳۹۷", "label": "۴۵ میلیون", "value": 45, "cut": 5, "word": 9 },
+      { "year": "آبان ۱۴۰۰", "label": "۱۶۸ میلیون", "value": 168, "cut": 13, "word": 17 },
+      { "year": "مهر ۱۴۰۴", "label": "۴۷۵ میلیون", "value": 475, "cut": 22, "word": 23 },
+      { "year": "آذر ۱۴۰۵", "label": "۱ میلیارد", "value": 1000, "cut": 28, "rise": 29, "word": 30 }
+    ]
+  },
+  "payoff": { "one": "پول ۱ پراید امروز", "many": "= ۱۰۰ پراید در ۱۳۹۰", "start": 6, "manyWord": 9 },
+  "next": {
+    "when": "سال ۱۳۷۲",
+    "question": "اولین پراید چند بود؟",
+    "items": ["۷۰۰ هزار تومن", "۲ میلیون تومن", "۷ میلیون تومن"],
+    "words": [13, 14, 16],
+    "whenWord": 3,
+    "questionWord": 7,
+    "commentWord": 11
+  }
+}

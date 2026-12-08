@@ -33,7 +33,7 @@ All run from the repo root as `node reel.mjs <command>` (TypeScript, no build st
 |---|---|
 | `new <slug> [--style cartoon] [--template channels/<ch>/reel.yaml]` | Create `reels/<slug>/` with a `reel.yaml` template (a channel's own when given) |
 | `check <slug> [--stage ...]` | Run the gates: brief, beats, vo, edit, assets |
-| `vo <slug>` | Voice-over + word timings → `audio/`, `timing.json` (`--dry-run` shows the budget first) |
+| `vo <slug>` | Voice-over + word timings → `audio/`, `timing.json` (`--dry-run` shows the budget first; `--beats b1,b6` re-records only those) |
 | `frames <slug>` | Generate images from `frames/jobs.json` (prompts assembled from style + cast) |
 | `music <slug>` | Music bed from `music.prompt` |
 | `blender <slug> <script.py>` | Run a script in headless Blender with `reelkit` importable |

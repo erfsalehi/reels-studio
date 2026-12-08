@@ -1,0 +1,64 @@
+{
+  "fps": 30,
+  "total_frames": 934,
+  "total_s": 31.133,
+  "vo_start_frame": 0,
+  "vo_end_s": 29.52,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 7.55,
+      "start_frame": 0,
+      "frames": 227,
+      "words": [
+        0,
+        17
+      ]
+    },
+    {
+      "id": "setup",
+      "start_s": 7.55,
+      "end_s": 11.77,
+      "start_frame": 227,
+      "frames": 126,
+      "words": [
+        17,
+        28
+      ]
+    },
+    {
+      "id": "rule",
+      "start_s": 11.77,
+      "end_s": 14.87,
+      "start_frame": 353,
+      "frames": 93,
+      "words": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "question",
+      "start_s": 14.87,
+      "end_s": 22.84,
+      "start_frame": 446,
+      "frames": 239,
+      "words": [
+        36,
+        43
+      ]
+    },
+    {
+      "id": "doubt",
+      "start_s": 22.84,
+      "end_s": 31.12,
+      "start_frame": 685,
+      "frames": 249,
+      "words": [
+        43,
+        57
+      ]
+    }
+  ]
+}

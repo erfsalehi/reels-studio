@@ -127,7 +127,9 @@ export const DuskLights: React.FC<{
   fill?: number;
   focus?: Vec3;
   radius?: number;
-}> = ({ sunDir = [-0.6, 0.55, 0.6], sunColor = "#FFD9B0", sunIntensity = 2.4, sky = "#B9B2F0", groundColor = "#7A9A4A", fill = 1.25, focus = [0, 0, 0], radius = 12 }) => {
+  /** Shadow map size in pixels: 4096 for clean edges on a hero prop. */
+  shadowMap?: number;
+}> = ({ sunDir = [-0.6, 0.55, 0.6], sunColor = "#FFD9B0", sunIntensity = 2.4, sky = "#B9B2F0", groundColor = "#7A9A4A", fill = 1.25, focus = [0, 0, 0], radius = 12, shadowMap = 2048 }) => {
   const light = useMemo(() => new THREE.DirectionalLight(), []);
   const fillColor = useMemo(() => new THREE.Color(sky).lerp(new THREE.Color(groundColor), 0.35), [sky, groundColor]);
   const n = new THREE.Vector3(...sunDir).normalize();
@@ -137,7 +139,7 @@ export const DuskLights: React.FC<{
   light.color.set(sunColor);
   light.intensity = sunIntensity;
   light.castShadow = true;
-  light.shadow.mapSize.set(2048, 2048);
+  light.shadow.mapSize.set(shadowMap, shadowMap);
   light.shadow.bias = -0.0004;
   light.shadow.normalBias = 0.045;
   const cam = light.shadow.camera;

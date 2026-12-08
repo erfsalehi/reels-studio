@@ -21,7 +21,7 @@ export const Beat = z.object({
    * checks both have the same words once marks are ignored.
    */
   tts: z.string().optional(),
-  /** Silent beat: its length in seconds. Voiced last beat: silence kept after the final word. */
+  /** Silent beat: its length in seconds. Voiced beat: silence kept after its final word (a countdown, a reaction); `reel vo` / `reel timing` put it in the voice-over. */
   hold_s: z.number().min(0).optional(),
   /** What the viewer sees. */
   on_screen: z.string().default(""),

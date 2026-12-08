@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { geo, INK, stripes, Toon } from "./toon";
 import { Hand, HAND_POSES, type HandPose } from "./Hand";
 import { HeroHead } from "./heroHead";
-import { Cuff, HeroShorts, HeroTorso } from "./heroBody";
+import { Cuff, HeroShorts, HeroStripes, HeroTorso } from "./heroBody";
 import { REST, rng, type LimbPose, type Pose, type Rot, type Vec3 } from "./motion";
 
 /**
@@ -23,6 +23,10 @@ export type HumanoidSpec = {
   coat?: { color: string; style: "raincoat" | "jacket" };
   vest?: string;
   pants: string;
+  /** Second colour of vertically striped trousers (pyjamas). */
+  pantsStripe?: string;
+  /** Hero proportions: no inked cloth folds on the shirt (they read as glitches on white or striped cloth). */
+  plainShirt?: boolean;
   shoes: string;
   glasses?: string;
   moustache?: string;
@@ -51,7 +55,8 @@ export type HumanoidSpec = {
 /** Hero hands: a finger pose, and a wrist twist in degrees about the forearm (+ turns the palm forward on the right, back on the left). */
 export type HandSet = { pose?: HandPose; twist?: number; /** Wrist bend in degrees: + curls toward the palm, - bends the hand back. */ bend?: number };
 
-type Slots = Partial<Record<"spine" | "handL" | "handR" | "head", React.ReactNode>>;
+/** handL/handR: wrist frame; shinL/shinR: knee frame, the shin along -Y (a plaster cast, a knee pad). */
+type Slots = Partial<Record<"spine" | "handL" | "handR" | "head" | "shinL" | "shinR", React.ReactNode>>;
 
 const D = Math.PI / 180;
 const rot = (r: Rot): [number, number, number] => [r[0] * D, r[1] * D, r[2] * D];
@@ -83,13 +88,19 @@ const Limb: React.FC<{
   cover?: React.ReactNode;
   /** Something at the top of the lower part (a sock top), in its frame. */
   lowerTop?: React.ReactNode;
-}> = ({ pose, at, upper, lower, r, upperColor, lowerColor, kind, end, band, cover, lowerTop }) => (
+  /** Cloth pattern for both parts (striped pyjamas); the colours are then in the texture. */
+  map?: THREE.Texture;
+  /** Colour of rings around both parts (the sleeves of a striped jumper). */
+  rings?: string;
+}> = ({ pose, at, upper, lower, r, upperColor, lowerColor, kind, end, band, cover, lowerTop, map, rings }) => (
   <group position={at} rotation={rot(pose.root)}>
-    <Toon geometry={geo.capsule(r, upper - r)} color={upperColor} position={[0, -upper / 2, 0]} />
+    <Toon geometry={geo.capsule(r, upper - r)} color={map ? "#FFFFFF" : upperColor} map={map} position={[0, -upper / 2, 0]} />
+    {rings ? [0.3, 0.62].map((k) => <Toon key={k} geometry={geo.cyl(r * 1.035, r * 1.035, 0.045, 24, true)} color={rings} position={[0, -upper * k, 0]} outline={0} />) : null}
     {cover}
     {band ? <Toon geometry={cover ? geo.cyl(r * 1.24, r * 1.28, 0.055, 24) : geo.cyl(r * 1.12, r * 1.12, 0.06, 20)} color={band} position={[0, -upper * (cover ? 0.3 : 0.45), 0]} outline={0.006} /> : null}
     <group position={[0, -upper, 0]} rotation={[(kind === "leg" ? pose.mid : -pose.mid) * D, 0, 0]}>
-      <Toon geometry={geo.capsule(r * 0.88, lower - r)} color={lowerColor} position={[0, -lower / 2, 0]} />
+      <Toon geometry={geo.capsule(r * 0.88, lower - r)} color={map ? "#FFFFFF" : lowerColor} map={map} position={[0, -lower / 2, 0]} />
+      {rings ? [0.22, 0.6].map((k) => <Toon key={k} geometry={geo.cyl(r * 0.88 * 1.035, r * 0.88 * 1.035, 0.045, 24, true)} color={rings} position={[0, -lower * k, 0]} outline={0} />) : null}
       {lowerTop}
       <group position={[0, -lower, 0]}>{end}</group>
     </group>
@@ -200,10 +211,12 @@ export const Humanoid: React.FC<{
   const b = spec.build ?? 1;
   const hero = spec.proportions === "hero";
   const shorts = hero && !!spec.socks;
-  const sleeve = (k: string) => (hero && spec.shortSleeves ? <Cuff key={k} r={0.062} length={UPPER * 0.52} color={top} trim={spec.trim} /> : undefined);
+  const sleeve = (k: string) => (hero && spec.shortSleeves ? <Cuff key={k} r={0.062} length={UPPER * 0.52} color={top} trim={spec.trim} fold={!spec.plainShirt} /> : undefined);
   const headScale = hero ? 0.74 : 1;
   const top = spec.coat?.color ?? spec.shirt;
   const shirtMap = spec.stripe ? stripes(spec.shirt, spec.stripe, 7) : undefined;
+  const legMap = spec.pantsStripe ? stripes(spec.pants, spec.pantsStripe, 7, true) : undefined;
+  const rings = hero && spec.stripe && !spec.shortSleeves ? spec.stripe : undefined;
   const hipW = 0.085 * b;
   const shW = 0.2 * b;
   const raincoat = spec.coat?.style === "raincoat";
@@ -233,7 +246,7 @@ export const Humanoid: React.FC<{
         {shorts ? (
           <HeroShorts b={b} color={spec.pants} />
         ) : (
-          <Toon geometry={geo.capsule(0.13 * b, 0.05)} color={spec.pants} position={[0, 0.02, 0]} scale={[1.05, 0.9, 0.8]} />
+          <Toon geometry={geo.capsule(0.13 * b, 0.05)} color={legMap ? "#FFFFFF" : spec.pants} map={spec.pantsStripe ? stripes(spec.pants, spec.pantsStripe, 14, true) : undefined} position={[0, legMap ? -0.015 : 0.02, 0]} scale={[1.05, 0.9, legMap ? 0.7 : 0.8]} />
         )}
         {([["L", 1], ["R", -1]] as const).map(([k, sx]) => (
           <Limb
@@ -248,14 +261,23 @@ export const Humanoid: React.FC<{
             lowerColor={spec.socks ?? spec.pants}
             end={foot}
             cover={shorts ? <group position={[sx * 0.008, 0.03, 0]}><Cuff r={0.074} length={THIGH * 0.5} color={spec.pants} flare={1.4} /></group> : undefined}
-            lowerTop={shorts ? <Toon geometry={geo.cyl(0.074 * 0.92, 0.07 * 0.92, 0.05, 20)} color={spec.socks!} position={[0, -0.03, 0]} outline={0.006} /> : undefined}
+            lowerTop={
+              <>
+                {shorts ? <Toon geometry={geo.cyl(0.074 * 0.92, 0.07 * 0.92, 0.05, 20)} color={spec.socks!} position={[0, -0.03, 0]} outline={0.006} /> : null}
+                {k === "L" ? slots.shinL : slots.shinR}
+              </>
+            }
+            map={shorts ? undefined : legMap}
           />
         ))}
 
         <group position={[0, 0.06, 0]} rotation={rot(pose.spine)}>
           {/* torso: shirt shows in the coat's open front */}
           {hero ? (
-            <HeroTorso b={b} shirt={spec.shirt} trim={spec.trim} neckR={0.066} neckY={NECK_Y} />
+            <>
+              <HeroTorso b={b} shirt={spec.shirt} trim={spec.trim} neckR={0.066} neckY={NECK_Y} folds={!spec.plainShirt} />
+              {spec.stripe ? <HeroStripes b={b} color={spec.stripe} /> : null}
+            </>
           ) : (
             <Toon geometry={geo.capsule(0.135 * b, 0.27)} color={spec.shirt} map={shirtMap} position={[0, 0.24, 0]} scale={[1, 1, 0.82]} />
           )}
@@ -288,8 +310,8 @@ export const Humanoid: React.FC<{
                 <Toon key={sx} geometry={geo.cone(0.035, 0.06, 12)} color={spec.bowtie!} outline={0.006} position={[sx * 0.028, NECK_Y - 0.02, 0.12]} rotation={[0, 0, (sx * Math.PI) / 2]} />
               ))
             : null}
-          <Limb kind="arm" pose={pose.armL} at={[shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handL, "left")} band={spec.armband} cover={sleeve("L")} />
-          <Limb kind="arm" pose={pose.armR} at={[-shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handR, "right")} cover={sleeve("R")} />
+          <Limb kind="arm" pose={pose.armL} at={[shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handL, "left")} band={spec.armband} cover={sleeve("L")} rings={rings} />
+          <Limb kind="arm" pose={pose.armR} at={[-shW, SHOULDER_Y, 0]} upper={UPPER} lower={FORE} r={hero ? 0.062 : 0.055} upperColor={hero && spec.shortSleeves ? spec.skin : top} lowerColor={spec.shortSleeves ? spec.skin : top} end={hand(slots.handR, "right")} cover={sleeve("R")} rings={rings} />
           {slots.spine}
           {/* neck + head */}
           <Toon geometry={hero ? geo.capsule(0.066, 0.07) : geo.cyl(0.05, 0.055, 0.1, 16)} color={spec.skin} position={[0, NECK_Y + (hero ? 0.018 : 0.02), 0]} outline={0.01} />
@@ -310,6 +332,22 @@ export const Humanoid: React.FC<{
     </group>
   );
 };
+
+/**
+ * Where a hand's grip is (the middle of a closed fist), in the space the humanoid stands in before its
+ * position and yaw: for planting a stick, a crutch or a rail in somebody's hand.
+ */
+export function gripAt(spec: HumanoidSpec, pose: Pose, side: "L" | "R"): Vec3 {
+  const sx = side === "L" ? 1 : -1;
+  const arm = side === "L" ? pose.armL : pose.armR;
+  const turn = (v: THREE.Vector3, r: Rot) => v.applyEuler(new THREE.Euler(...rot(r)));
+  const v = new THREE.Vector3(-sx * 0.028, -FORE - 0.07, 0); // the palm faces the body
+  turn(v, [-arm.mid, 0, 0]).add(new THREE.Vector3(0, -UPPER, 0));
+  turn(v, arm.root).add(new THREE.Vector3(sx * 0.2 * (spec.build ?? 1), SHOULDER_Y, 0));
+  turn(v, pose.spine).add(new THREE.Vector3(...([0, 0.06, 0] as Vec3)));
+  turn(v, pose.hips).add(new THREE.Vector3(0, LEG + pose.hipsY, 0));
+  return v.multiplyScalar(spec.scale ?? 1).toArray() as Vec3;
+}
 
 /** Rest proportions in metres at scale 1, for placing held props and cameras. */
 export const PROPORTIONS = { LEG, THIGH, SHIN, UPPER, FORE, SHOULDER_Y, NECK_Y, HEAD_R };

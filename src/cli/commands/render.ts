@@ -1,11 +1,12 @@
-import { existsSync, lstatSync, mkdirSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { EditProps, ReelSpec, StylePack, Timing } from "../../schema";
 import { editGates, formatGate, gatesFailed, loadReelData } from "../../lib/gates";
 import { resolveEdit } from "../../lib/edit";
 import { ToolError } from "../../lib/errors";
 import { ffmpeg, loudnessChain, probe, run as runProgram } from "../../lib/ffmpeg";
-import { ROOT, publicDir } from "../../lib/paths";
+import { ROOT } from "../../lib/paths";
 import { checkVideo, deliveryReady, formatQa } from "../../lib/qa";
 import { loadEditFile, loadReelSpec, loadStylePack, loadTiming, reelYamlPath, stylePackPath } from "../../lib/spec";
 import { existingReel, needPositional, parse, show } from "../util";
@@ -22,29 +23,25 @@ export const REENCODE = [
   "-vf", "scale=out_range=tv:out_color_matrix=bt709,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709,format=yuv420p",
 ];
 
-const LINK = () => join(publicDir(), "reel");
+/**
+ * A public folder of this render's own, holding `reel` -> the reel folder (a junction on Windows,
+ * which needs no admin rights). Its own, so two renders at once cannot swap each other's link.
+ */
+function makePublicDir(dir: string): string {
+  const pub = mkdtempSync(join(tmpdir(), "reel-public-"));
+  symlinkSync(dir, join(pub, "reel"), process.platform === "win32" ? "junction" : "dir");
+  return pub;
+}
 
-function removeLink(link: string): void {
-  let st;
-  try {
-    st = lstatSync(link);
-  } catch {
-    return;
-  }
-  if (!st.isSymbolicLink()) throw new ToolError(`${link} is a real folder, not a link; move it away first`);
+/** Removes the link itself first, and never recursively, so the reel behind it is safe. */
+function removePublicDir(pub: string): void {
+  const link = join(pub, "reel");
   try {
     unlinkSync(link);
   } catch {
     rmdirSync(link); // Windows junctions
   }
-}
-
-/** public/reel -> the reel folder (a junction on Windows, which needs no admin rights). */
-function linkReel(dir: string): void {
-  const link = LINK();
-  removeLink(link);
-  mkdirSync(publicDir(), { recursive: true });
-  symlinkSync(dir, link, process.platform === "win32" ? "junction" : "dir");
+  rmdirSync(pub);
 }
 
 const hasAudio = (p: EditProps) => !!(p.vo || p.music || p.sfx?.length);
@@ -83,16 +80,16 @@ export async function run(argv: string[]): Promise<number> {
   writeFileSync(propsFile, JSON.stringify(props), "utf-8");
 
   try {
-    linkReel(dir);
+    const pub = makePublicDir(dir);
     try {
-      const args = ["remotion", "render", "src/compositor/index.ts", "Reel", raw, `--props=${propsFile}`];
+      const args = ["remotion", "render", "src/compositor/index.ts", "Reel", raw, `--props=${propsFile}`, `--public-dir=${pub}`];
       if (values.draft) args.push("--scale=0.5");
       console.log(`[render] npx ${args.map(show).join(" ")}`);
       const win = process.platform === "win32";
       const r = await runProgram("npx", win ? args.map((a) => (/\s/.test(a) ? `"${a}"` : a)) : args, { cwd: ROOT, stream: true, shell: win });
       if (r.code !== 0) throw new ToolError(`remotion render exited with ${r.code}`);
     } finally {
-      removeLink(LINK());
+      removePublicDir(pub);
     }
 
     const v = (await probe(raw)).streams.find((s) => s.codec_type === "video");

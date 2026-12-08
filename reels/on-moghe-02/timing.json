@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 1241,
+  "total_s": 41.367,
+  "vo_start_frame": 0,
+  "vo_end_s": 39.16,
+  "beats": [
+    {
+      "id": "recap",
+      "start_s": 0,
+      "end_s": 3.54,
+      "start_frame": 0,
+      "frames": 106,
+      "words": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "hook",
+      "start_s": 3.54,
+      "end_s": 7.54,
+      "start_frame": 106,
+      "frames": 120,
+      "words": [
+        10,
+        18
+      ]
+    },
+    {
+      "id": "rewind",
+      "start_s": 7.54,
+      "end_s": 10.24,
+      "start_frame": 226,
+      "frames": 81,
+      "words": [
+        18,
+        29
+      ]
+    },
+    {
+      "id": "options",
+      "start_s": 10.24,
+      "end_s": 15.37,
+      "start_frame": 307,
+      "frames": 154,
+      "words": [
+        29,
+        39
+      ]
+    },
+    {
+      "id": "answer",
+      "start_s": 15.37,
+      "end_s": 17.13,
+      "start_frame": 461,
+      "frames": 53,
+      "words": [
+        39,
+        43
+      ]
+    },
+    {
+      "id": "bars",
+      "start_s": 17.13,
+      "end_s": 26.5,
+      "start_frame": 514,
+      "frames": 281,
+      "words": [
+        43,
+        72
+      ]
+    },
+    {
+      "id": "payoff",
+      "start_s": 26.5,
+      "end_s": 32.65,
+      "start_frame": 795,
+      "frames": 185,
+      "words": [
+        72,
+        89
+      ]
+    },
+    {
+      "id": "next",
+      "start_s": 32.65,
+      "end_s": 41.36,
+      "start_frame": 980,
+      "frames": 261,
+      "words": [
+        89,
+        107
+      ]
+    }
+  ]
+}

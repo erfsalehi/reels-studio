@@ -210,16 +210,17 @@ export const geo = {
     }),
 };
 
-/** Canvas stripes (shirts, awnings). Horizontal bands, `count` repeats over the texture height. */
-export function stripes(a: string, b: string, count = 8): THREE.Texture {
-  return cached(`stripes:${a}:${b}:${count}`, () => {
+/** Canvas stripes (shirts, awnings). `count` repeats: horizontal bands over the texture height, or around it when `vertical`. */
+export function stripes(a: string, b: string, count = 8, vertical = false): THREE.Texture {
+  return cached(`stripes:${a}:${b}:${count}:${vertical}`, () => {
     const c = document.createElement("canvas");
-    c.width = 4;
-    c.height = count * 16;
+    c.width = vertical ? count * 16 : 4;
+    c.height = vertical ? 4 : count * 16;
     const ctx = c.getContext("2d")!;
     for (let i = 0; i < count * 2; i++) {
       ctx.fillStyle = i % 2 ? b : a;
-      ctx.fillRect(0, i * 8, 4, 8);
+      if (vertical) ctx.fillRect(i * 8, 0, 8, 4);
+      else ctx.fillRect(0, i * 8, 4, 8);
     }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;

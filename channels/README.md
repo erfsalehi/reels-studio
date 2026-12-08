@@ -1,6 +1,6 @@
 # Farsi interactive channels
 
-Four Instagram/TikTok/Shorts channels in Farsi, modelled on the formats in `Desktop/What if`
+Six Instagram/TikTok/Shorts channels in Farsi, modelled on the formats in `Desktop/What if`
 (23 reference reels, analysed 2026-12-06). Every channel runs on the same loop:
 
 > **Episode N** shows a situation → ends on a vote card (A / B / C) → **Episode N+1** opens with
@@ -15,6 +15,8 @@ to stay, and the comment section is where people argue.
 | [`agar/`](agar/channel.md) | **اگه تو بودی** — "If it were you" | Serialized mysteries in Iranian settings, "you" as the hero | A/B choice → majority writes the next part |
 | [`moamma/`](moamma/channel.md) | **یه لحظه فکر کن** — "Think for a second" | Daily riddles and logic puzzles | Comment your answer → answer opens the next episode |
 | [`30-rooz/`](30-rooz/channel.md) | **سی روز وقت داری** — "You have 30 days" | Transformation challenges (catfish, Nowruz glow-up, a Pride car before a khastegari) | A/B plan for each day block → sarcastic progress update |
+| [`on-moghe/`](on-moghe/channel.md) | **اون موقع چند بود؟** — "How much was it back then?" | Guess an old price, then its history as a to-scale bar race | A/B/C price guess → answer opens the next episode |
+| [`ghazi-toei/`](ghazi-toei/channel.md) | **قاضی تویی** — "You're the judge" | A comic crime scene, three exhibits, both sides at the bench | A/B/C verdict → the ruling and its source open the next episode |
 | [`more-accounts.md`](more-accounts.md) | Ten more account ideas | Discussion and engagement formats for Iranian users | — |
 
 ## Story files (written 2026-12-06)
@@ -28,6 +30,8 @@ rules (answer votes vs. branch-and-merge story votes) are in [`STORY_FORMAT.md`]
 | یه لحظه فکر کن | [`moamma/episodes/`](moamma/episodes/) · riddles 001–030 + story riddles s1–s4 | Facts/check, hook, setup, question, trap, answer that opens the next riddle |
 | اگه تو بودی | [`agar/series/`](agar/series/) · 6 series | Facts, the hidden truth, branch map, every part with both branch openings, ★ default branch, both endings |
 | سی روز وقت داری | [`30-rooz/series/`](30-rooz/series/) · 5 series | Facts (1405 prices, health line), branch map, every episode with both openings, endings and vote-dependent lines |
+| اون موقع چند بود؟ | [`on-moghe/episodes/`](on-moghe/episodes/) · episodes 1–2 | Sourced price table, beat script, and the answer that opens the next episode |
+| قاضی تویی | [`ghazi-toei/episodes/`](ghazi-toei/episodes/) · episode 1 | Sourced facts, beat script, and the ruling that opens the next episode. **A lawyer checks every ruling before posting** |
 
 Prices in the story files were checked on 15 Azar 1405. Before producing an episode that says
 a price aloud, re-check it, because the facts tables name their sources. Where a story file and the outline in
@@ -76,8 +80,10 @@ ones (Hitler, Epstein…). Don't do that. Keep every character fictional.
 |---|---|---|---|
 | داور تویی | `blender` (toon) for the pitch, `code` for HUD, replay lines, cards | Build the stadium, two kits and a referee POV rig **once**; every episode is new blocking + camera on the same set | 35–50 s |
 | اگه تو بودی | `layers` (generated plates + cut-out characters) + `code` HUD | Many locations per series; plates are cheap, characters stay consistent as cut-outs | 50–90 s |
-| یه لحظه فکر کن | `code` only | Pure motion graphics, near-zero cost per episode, can batch 10 a day | 25–40 s |
+| یه لحظه فکر کن | `three` (comic look) + `code` text | The room, the bulb host, the countdown and the text layout are shared; a riddle adds only its own props. Steps in [`moamma/channel.md`](moamma/channel.md) | 25–40 s |
 | سی روز وقت داری | `blender` toon with **shape keys** for the body/face change, or `layers` | A transformation is literally a slider from 0 % to 100 %; shape keys make each day's look exact and repeatable | 45–70 s |
+| اون موقع چند بود؟ | `three` (comic look) + `code` text | The set, text layout and sounds are shared; each episode is a new thing and new prices. Follow [`on-moghe/STYLE.md`](on-moghe/STYLE.md) | 40–50 s |
+| قاضی تویی | `three` (comic look) + `code` text | The courtroom, scales, gavel and crime-scene kit are in `src/three` (`court.tsx`, `crime.tsx`); each episode is a new scene and two new people | 40–45 s |
 
 Notes:
 
@@ -87,7 +93,7 @@ Notes:
   (`src/compositor/fonts.ts`, `Captions.tsx`). Use Persian digits (۰–۹) in HUDs.
 - Voice: test Farsi TTS with `node reel.mjs vo <slug> --dry-run` on the first episode of each
   channel before committing to a voice. Once a channel has its voices, keep them in a channel
-  template (`channels/<channel>/reel.yaml`, used with `reel new --template`); داور تویی has one.
+  template (`channels/<channel>/reel.yaml`, used with `reel new --template`); داور تویی and اون موقع چند بود؟ have one.
   If the TTS model's Persian is weak, record the VO (`voice.source: recorded`) — word timings then come from `audio/vo_words.json`.
 - **Club names, not club marks.** Say "پرسپولیس" and "استقلال", use red and blue kits, but no
   crests, sponsor logos or real players' names or faces. Fictional players only.

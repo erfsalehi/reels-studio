@@ -59,6 +59,8 @@ Short-form rules:
 - Pace is about 2.7 words per second; the script must fit the target length with 1.5 s to spare.
 - End on a loopable frame where possible, since loops lift watch time.
 - A silent beat (no narration) is allowed only first or last, with `hold_s`.
+- `hold_s` on a voiced beat keeps that much silence after its last word (a countdown, a reaction). `reel vo` puts the
+  pause into the voice-over; after changing `hold_s`, `reel timing` re-sets it without a new recording.
 
 **Gate:** `reel check <slug> --stage beats` (ids, cast references, emphasis words, script budget).
 Show the user the hook and a short beat table in chat, and continue unless they object.

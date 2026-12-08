@@ -1,0 +1,390 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "b1"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "b2"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "b3",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "b4"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "b5",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "b6",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "b7",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "شاکی: آقای دزد!",
+      "from": 148,
+      "frames": 49,
+      "y": 330,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "صحنه‌ی جرم",
+      "from": 202,
+      "frames": 31,
+      "y": 620,
+      "fontSize": 110,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "قاضی تویی",
+      "from": 242,
+      "frames": 34,
+      "y": 450,
+      "fontSize": 170,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "قسمت ۱",
+      "from": 250,
+      "frames": 26,
+      "y": 300,
+      "fontSize": 64,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "مدرک ۱ · دیلم و کیسه",
+      "from": 285,
+      "frames": 78,
+      "y": 320,
+      "fontSize": 76,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "مدرک ۲ · سیم برق‌دار",
+      "from": 367,
+      "frames": 133,
+      "y": 320,
+      "fontSize": 76,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "مدرک ۳ · تابلوی هشدار",
+      "from": 504,
+      "frames": 83,
+      "y": 285,
+      "fontSize": 76,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "مدرک ۳ · نبود!",
+      "from": 587,
+      "frames": 24,
+      "y": 285,
+      "fontSize": 96,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFFFFF",
+      "animate": "slam"
+    },
+    {
+      "type": "text",
+      "text": "صاحب‌خونه",
+      "from": 619,
+      "frames": 83,
+      "y": 300,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop",
+      "x": 730
+    },
+    {
+      "type": "text",
+      "text": "دزد",
+      "from": 772,
+      "frames": 68,
+      "y": 300,
+      "fontSize": 72,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "حکمت چیه؟",
+      "from": 976,
+      "frames": 303,
+      "y": 305,
+      "fontSize": 84,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFD23F",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "A · صاحب‌خونه دیه بده",
+      "from": 1009,
+      "frames": 270,
+      "y": 420,
+      "fontSize": 66,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "B · دزد هیچی نگیره",
+      "from": 1056,
+      "frames": 223,
+      "y": 500,
+      "fontSize": 66,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    },
+    {
+      "type": "text",
+      "text": "C · نصف‌نصف",
+      "from": 1095,
+      "frames": 184,
+      "y": 580,
+      "fontSize": 66,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/zap_short.wav",
+      "at": 5,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/zap_long.wav",
+      "at": 69,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 69,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/fall.wav",
+      "at": 102,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 114,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/crack.wav",
+      "at": 131,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 140,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 202,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/gavel.wav",
+      "at": 242,
+      "volume": 0.9
+    },
+    {
+      "src": "audio/sfx/gavel.wav",
+      "at": 258,
+      "volume": 0.75
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 242,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 283,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 361,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 365,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/zap_short.wav",
+      "at": 374,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 431,
+      "volume": 0.3
+    },
+    {
+      "src": "audio/sfx/zap_short.wav",
+      "at": 449,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 498,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 502,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 587,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 608,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 761,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 965,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1009,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/creak.wav",
+      "at": 1009,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1056,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/creak.wav",
+      "at": 1056,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1095,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/creak.wav",
+      "at": 1095,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/gavel.wav",
+      "at": 1212,
+      "volume": 0.7
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1372,
+    "fontSize": 88
+  }
+}

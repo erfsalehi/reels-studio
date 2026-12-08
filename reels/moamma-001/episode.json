@@ -1,0 +1,29 @@
+{
+  "texts": [
+    { "beat": "hook", "frame": 0, "text": "معمای ۰۰۱ · آسون", "y": 278, "size": 46, "look": "still", "until": { "word": 11, "shift": -4 } },
+    { "beat": "hook", "frame": 0, "text": "تو هم اشتباه می‌گی؟", "y": 360, "size": 104, "look": "still", "color": "#FFD23F", "until": { "word": 6, "shift": -3 } },
+    { "beat": "hook", "word": 6, "text": "هاروارد", "y": 360, "size": 116, "until": { "word": 7 } },
+    { "beat": "hook", "word": 7, "text": "هاروارد · MIT", "y": 360, "size": 100, "look": "still", "until": { "word": 9 } },
+    { "beat": "hook", "word": 9, "text": "هاروارد · MIT · پرینستون", "y": 360, "size": 80, "look": "still", "until": { "word": 11, "shift": -4 } },
+    { "beat": "hook", "word": 13, "text": "بیش از ۵۰٪ اشتباه!", "y": 375, "size": 92, "look": "big" },
+    { "beat": "hook", "word": 11, "text": "منبع: دنیل کانمن، کتاب «تفکر، سریع و کند»", "y": 268, "size": 34, "look": "still" },
+    { "beat": "setup", "word": 6, "text": "۲۱٬۰۰۰٬۰۰۰ تومن", "y": 350, "size": 112, "look": "big" },
+    { "beat": "rule", "word": 2, "text": "۲۰ میلیون\nگرون‌تر", "y": 500, "size": 92, "look": "line", "color": "#FFD23F", "x": 715, "width": 540 },
+    { "beat": "question", "word": 1, "text": "قاب = ؟", "y": 350, "size": 150, "look": "big", "until": { "word": 3, "shift": -4 } }
+  ],
+  "sounds": [
+    { "name": "boom", "beat": "hook", "frame": 6, "volume": 0.8 },
+    { "name": "thud", "beat": "hook", "word": 11, "shift": 6, "volume": 0.45 },
+    { "name": "thud", "beat": "hook", "word": 11, "shift": 16, "volume": 0.45 },
+    { "name": "thud", "beat": "hook", "word": 11, "shift": 26, "volume": 0.45 },
+    { "name": "sting", "beat": "hook", "word": 14, "volume": 0.4 },
+    { "name": "pop", "beat": "setup", "word": 1, "volume": 0.5 },
+    { "name": "pop", "beat": "setup", "word": 3, "volume": 0.5 },
+    { "name": "ding", "beat": "setup", "word": 6, "volume": 0.5 },
+    { "name": "rise", "beat": "rule", "word": 2, "shift": -5, "volume": 0.6 },
+    { "name": "pop", "beat": "question", "word": 1, "volume": 0.55 }
+  ],
+  "givens": ["گوشی + قاب = ۲۱ میلیون", "گوشی − قاب = ۲۰ میلیون"],
+  "thinkWord": 3,
+  "doubt": { "wrong": "۱ میلیون!", "wrongWord": 3, "sureWord": 5, "callWord": 6, "nextWord": 10 }
+}

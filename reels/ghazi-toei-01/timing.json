@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "total_frames": 1279,
+  "total_s": 42.633,
+  "vo_start_frame": 0,
+  "vo_end_s": 40.43,
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 3.41,
+      "start_frame": 0,
+      "frames": 102,
+      "words": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "b2",
+      "start_s": 3.41,
+      "end_s": 6.55,
+      "start_frame": 102,
+      "frames": 95,
+      "words": [
+        7,
+        15
+      ]
+    },
+    {
+      "id": "b3",
+      "start_s": 6.55,
+      "end_s": 9.2,
+      "start_frame": 197,
+      "frames": 79,
+      "words": [
+        15,
+        20
+      ]
+    },
+    {
+      "id": "b4",
+      "start_s": 9.2,
+      "end_s": 20.355,
+      "start_frame": 276,
+      "frames": 335,
+      "words": [
+        20,
+        43
+      ]
+    },
+    {
+      "id": "b5",
+      "start_s": 20.355,
+      "end_s": 25.455,
+      "start_frame": 611,
+      "frames": 153,
+      "words": [
+        43,
+        54
+      ]
+    },
+    {
+      "id": "b6",
+      "start_s": 25.455,
+      "end_s": 32.285,
+      "start_frame": 764,
+      "frames": 205,
+      "words": [
+        54,
+        65
+      ]
+    },
+    {
+      "id": "b7",
+      "start_s": 32.285,
+      "end_s": 42.63,
+      "start_frame": 969,
+      "frames": 310,
+      "words": [
+        65,
+        85
+      ]
+    }
+  ]
+}

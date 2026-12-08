@@ -172,8 +172,13 @@ export function computeTiming(spec: Pick<ReelSpec, "beats">, rawWords: readonly 
     }
     if (i === voiced[0]) starts.push(leading ? offset : 0);
     else {
-      const prev = ranges[voiced[voiced.indexOf(i) - 1]] as [number, number];
-      starts.push((captions[prev[1] - 1].end + captions[range[0]].start) / 2);
+      const before = voiced[voiced.indexOf(i) - 1];
+      const prev = ranges[before] as [number, number];
+      const spoken = captions[prev[1] - 1].end;
+      const next = captions[range[0]].start;
+      const hold = beats[before].hold_s;
+      // a held beat keeps its whole pause; otherwise the cut sits in the middle of the gap
+      starts.push(hold === undefined ? (spoken + next) / 2 : Math.max(spoken, Math.min(spoken + hold, next)));
     }
     if (i === lastVoiced) end = captions[range[1] - 1].end + (beat.hold_s ?? RULES.defaultTailS);
   });

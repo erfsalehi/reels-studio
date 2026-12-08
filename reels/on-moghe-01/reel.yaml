@@ -1,0 +1,118 @@
+# اون موقع چند بود؟ · قسمت ۱ · پراید. Story, sources and the vote: channels/on-moghe/episodes/01-pride.md
+# Route: three (comic toon 3D, src/three). Closing question's answer: B, about 2 million (opens episode 2).
+version: 2
+title: "اون موقع چند بود؟ · قسمت ۱ · پراید"
+slug: on-moghe-01
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 42
+  min_s: 30
+  max_s: 50          # the channel template runs 35-45 s
+
+hook: "A white Pride falls out of the sky onto a Tehran street and bounces on its springs; «۱٬۰۰۰٬۰۰۰٬۰۰۰ تومن» slams in above it inside the first second"
+payoff: "The price of one Pride today bought one hundred Prides at the end of 1390, shown as exactly 100 cars"
+cta: "کامنت کن A، B یا C"
+palette: ["#3FA7D6", "#F4F1E8", "#FF5A3C", "#FFD23F", "#14141F"]   # Tehran sky, Pride white, price red, caption yellow, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Puck
+  instructions: "Read in Persian (Farsi) as the playful host of a guess-the-price show, talking straight to the viewer: lively, amused, fast and energetic like a social-media reel, real surprise on the big numbers, only tiny pauses between sentences. The car's name پراید is the English word Pride said in Persian: perāyd, with a clear y glide, rhyming with ride; never prād. Say that name slowly and clearly every time, holding the y before the final d."
+
+music:
+  mode: generated
+  prompt: "playful retro game show groove, funky bass, hand claps, light percussion, curious and bouncy, 112 bpm, no vocals"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1345
+  font_size: 88
+
+cast:
+  - id: pride
+    name: "پراید"
+    description: "small boxy white 1990s sedan: short bonnet, upright glasshouse, stubby boot, rectangular headlights with orange corner lamps, black side strip, no badge"
+  - id: buyer
+    name: "خریدار"
+    description: "ordinary man around thirty, short dark hair, stubble, mustard shirt, jeans, white trainers"
+    humanoid: true
+
+props: [Tehran street with plane trees and brick apartment blocks, Alborz mountains, red gift ribbon, price columns, confetti]
+
+beats:
+  - id: hook
+    vo: "این پراید، کارکرده‌ست. قیمتش؟ حدود یک میلیارد تومن!"
+    tts: "این پِرایْد، کارکَرده‌ست. قِیمَتِش؟ حُدودِ یِک میلیارد تومَن!"
+    on_screen: "The dusty Pride drops onto the street, squashes and bounces; the buyer jumps back, then grabs his head at the price"
+    emphasis: ["میلیارد"]
+    route: three
+    camera: "low three-quarter front, shake on the landing, then a push-in; cut to the buyer's reaction beside the car"
+    cast: [pride, buyer]
+    cuts: 1
+  - id: rewind
+    vo: "حالا برگردیم به آخر سال نود. یه پراید صفر، اون موقع چند بود؟"
+    tts: "حالا بَرگَردیم به آخَرِ سالِ نَوَد. یه پِرایْدِ صِفر، اون موقِع چَند بود؟"
+    on_screen: "The car spins backwards while the sky rewinds from dusk to a bright morning; it stops clean and shiny with a red ribbon over the roof"
+    emphasis: ["نود.", "چند"]
+    route: three
+    camera: "orbit against the spin; cut to a front three-quarter beauty shot of the new car"
+    cast: [pride]
+    cuts: 1
+  - id: options
+    vo: "پنج میلیون، ده میلیون، یا بیست میلیون؟ سه… دو… یک…"
+    tts: "پَنج میلیون، دَه میلیون، یا بیست میلیون؟ سه… دو… یِک…"
+    on_screen: "The new car turns on a round platform, three options stacked above it; then the count 3, 2, 1 with the headlights blinking on each number"
+    emphasis: ["پنج", "ده", "بیست"]
+    route: three
+    camera: "slow push on the turning car; cut to a head-on view of the face of the car for the count"
+    cast: [pride]
+    cuts: 1
+  - id: answer
+    vo: "ده میلیون تومن!"
+    tts: "دَه میلیون تومَن!"
+    on_screen: "The car hops, headlights flash, confetti bursts; the right option stays alone on screen"
+    emphasis: ["ده"]
+    route: three
+    camera: "head-on, punch in on the hop"
+    cast: [pride]
+  - id: bars
+    vo: "یک سال بعد، هفده میلیون. آخر نود و هفت، چهل و پنج میلیون. سال هزار و چهارصد، صد و شصت و هشت. پارسال، چهارصد و هفتاد و پنج. و امروز… یک میلیارد."
+    tts: "یِک سال بَعد، هِفدَه میلیون. آخَرِ نَوَد و هَفت، چِهِل و پَنج میلیون. سالِ هِزار و چهارصَد، صَد و شَصت و هَشت. پارسال، چهارصَد و هَفتاد و پَنج. و اِمروز… یِک میلیارد."
+    on_screen: "A row of price columns drawn to one linear scale, a Pride riding each; every new column dwarfs the last, and the camera has to climb to find the final car"
+    emphasis: ["هفده", "میلیارد."]
+    route: three
+    camera: "a new camera per column; the last one cranes up the tallest column to the car on top, then shows the whole row"
+    cast: [pride]
+    cuts: 4
+  - id: payoff
+    vo: "یعنی با پول یه پراید امروز، آخر سال نود، صد تا پراید می‌خریدی. صد تا!"
+    tts: "یَعنی با پولِ یه پِرایْدِ اِمروز، آخَرِ سالِ نَوَد، صَد تا پِرایْد می‌خَریدی. صَد تا!"
+    on_screen: "One Pride and the buyer; rows of identical cars drop in behind and around until there are exactly 100"
+    emphasis: ["صد", "تا!"]
+    route: three
+    camera: "pull up and back as the rows land; cut to a high view of the full ten-by-ten field"
+    cast: [pride, buyer]
+    cuts: 1
+  - id: next
+    vo: "حالا سؤال اصلی. سال هفتاد و دو، اولین پراید چند بود؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "حالا سُؤالِ اَصلی. سالِ هَفتاد و دو، اَوَّلین پِرایْد چَند بود؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "Night garage: a car under a dust sheet with only its headlights glowing through; the three options slide in above it"
+    emphasis: ["هفتاد", "اولین", "A،", "B", "C."]
+    route: three
+    camera: "slow push toward the covered car; cut closer as the options land"
+    cast: [pride]
+    cuts: 2
+    hold_s: 2.2
+
+# Prices, years, options and the count are edit.json overlays (RTL, Vazirmatn).
+on_screen_text: []
+
+notes: >-
+  Facts only: no politics, sanctions or wages. The columns use one linear scale (1,000 m = 20 m tall).
+  Source line on the bars beat: «منبع: همشهری، تجارت‌نیوز، خبرآنلاین، وانانیوز».
+  Today's price is an asking price for a used model-99 car; the hook overlay says so.
+  No carmaker badge or logo.

@@ -22,5 +22,3 @@ export const setStylesDir = (dir: string): void => {
 export const logsDir = (): string => join(ROOT, "logs");
 export const templatesDir = (): string => join(ROOT, "templates");
 export const blenderLibDir = (): string => join(ROOT, "blender");
-/** Remotion's public folder; `reel render` links public/reel to the reel being rendered. */
-export const publicDir = (): string => join(ROOT, "public");
