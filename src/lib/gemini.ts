@@ -11,8 +11,8 @@ import type { SpeechRequest, SpeechResult } from "./openrouter";
 
 export const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
 
-/** The key for Google's API, if one is set (GOOGLE_API_KEY is what Google's own tools read). */
-export const geminiKey = (env: NodeJS.ProcessEnv = process.env): string | undefined => env.GEMINI_API_KEY || env.GOOGLE_API_KEY || undefined;
+/** The key for Google's API, if one is set. Only this name: a GOOGLE_API_KEY kept for something else must not reroute the voice. */
+export const geminiKey = (env: NodeJS.ProcessEnv = process.env): string | undefined => env.GEMINI_API_KEY || undefined;
 
 /** Voice models Google serves itself: OpenRouter's "google/gemini-…-tts" ids, or the bare Google id. */
 export const isGeminiTts = (model: string): boolean => /^(google\/)?gemini-.*tts/.test(model);

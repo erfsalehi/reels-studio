@@ -351,8 +351,8 @@ export const Stand: React.FC<{
         const pal = home ? colors.home : colors.away;
         return (
           <group key={i} position={[x, top + 2.5, -depth + 0.03]}>
-            <Toon geometry={geo.rbox(5.2, 1.7, 0.06, 0.02)} color={pal[i % 2 ? 2 : 0]} outline={0.01} castShadow={false} />
-            <Toon geometry={geo.rbox(5.2, 0.42, 0.07, 0.02)} color={pal[3]} outline={0} position={[0, i % 2 ? 0.4 : -0.4, 0.01]} castShadow={false} />
+            <Toon geometry={geo.rbox(5.2, 1.7, 0.06, 0.02)} color={pal[(i % 2 ? 2 : 0) % pal.length]} outline={0.01} castShadow={false} />
+            <Toon geometry={geo.rbox(5.2, 0.42, 0.07, 0.02)} color={pal[3 % pal.length]} outline={0} position={[0, i % 2 ? 0.4 : -0.4, 0.01]} castShadow={false} />
           </group>
         );
       })}

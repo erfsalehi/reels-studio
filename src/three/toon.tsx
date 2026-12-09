@@ -230,8 +230,9 @@ export function outlineMat(width = OUTLINE, color = INK, varied = false): THREE.
         uniform vec3 color;
         void main() {
           gl_FragColor = vec4(color, 1.0);
-          #include <fog_fragment>
+          // same order as three's own materials, so a line fades exactly like the fill beside it
           #include <colorspace_fragment>
+          #include <fog_fragment>
         }`,
       side: THREE.BackSide,
       fog: true,

@@ -12,6 +12,8 @@ import { badgePulse, fitScale, formatNumber, isLight, layoutChoices, placeBox, s
  * is a pure function of the frame. Layout maths lives in graphics-layout.ts (tested under Node).
  */
 
+/** The graphics' own default face (the edit's caption font may be a Latin one). */
+const FONT = "Vazirmatn";
 const INK = "#0E0B10";
 const PAPER = "#FBF8F2";
 const SAFE_W = SAFE.x1 - SAFE.x0;
@@ -50,12 +52,12 @@ const textOn = (fill: string): string => (isLight(fill) ? INK : "#FFFFFF");
 
 /** Home slab, score box, away slab in one bar, with an optional clock tab hanging under the score. */
 export const ScoreBug: React.FC<{ o: ScoreBugOverlay }> = ({ o }) => {
-  const ready = useFontsReady([o.font]);
+  const ready = useFontsReady([o.font ?? FONT]);
   const exit = useExit(o.frames, o.exitFrames);
   const drop = usePop(0, { damping: 12, stiffness: 200 });
   const frame = useCurrentFrame();
   if (!ready) return null;
-  const font = getFont(o.font ?? "Vazirmatn");
+  const font = getFont(o.font ?? FONT);
   const rtl = (o.direction ?? "rtl") === "rtl";
   const size = o.fontSize ?? 46;
   const scoreSize = size * 1.3;
@@ -127,12 +129,12 @@ export const ScoreBug: React.FC<{ o: ScoreBugOverlay }> = ({ o }) => {
 
 /** A badge ("بازپخش", "VAR", "LIVE"): an ink pill, tilted a touch, with an optional pulsing record dot. */
 export const Chip: React.FC<{ o: ChipOverlay }> = ({ o }) => {
-  const ready = useFontsReady([o.font]);
+  const ready = useFontsReady([o.font ?? FONT]);
   const exit = useExit(o.frames, o.exitFrames);
   const pop = usePop(0, { damping: 14, stiffness: 260 });
   const frame = useCurrentFrame();
   if (!ready) return null;
-  const font = getFont(o.font ?? "Vazirmatn");
+  const font = getFont(o.font ?? FONT);
   const rtl = (o.direction ?? "rtl") === "rtl";
   const size = o.fontSize ?? 48;
   const fill = o.color ?? INK;
@@ -221,10 +223,10 @@ const StepRow: React.FC<{ n: string; text: string; at: number; color: string; to
 
 /** A numbered list: each row pops in at its own frame and stays. */
 export const Steps: React.FC<{ o: StepsOverlay }> = ({ o }) => {
-  const ready = useFontsReady([o.font]);
+  const ready = useFontsReady([o.font ?? FONT]);
   const exit = useExit(o.frames, o.exitFrames);
   if (!ready) return null;
-  const font = getFont(o.font ?? "Vazirmatn");
+  const font = getFont(o.font ?? FONT);
   const rtl = (o.direction ?? "rtl") === "rtl";
   const size = o.fontSize ?? 54;
   const row = Math.round(size * 1.5);
@@ -310,12 +312,12 @@ const ChoiceCard: React.FC<{
 
 /** Vote card: a question, then answer cards that slide in one by one; the letter badges then pulse in turn as the call to comment. */
 export const Choices: React.FC<{ o: ChoicesOverlay }> = ({ o }) => {
-  const ready = useFontsReady([o.font, o.keyFont ?? "Bangers"]);
+  const ready = useFontsReady([o.font ?? FONT, o.keyFont ?? "Bangers"]);
   const exit = useExit(o.frames, o.exitFrames);
   const qPop = usePop(0, { damping: 15, stiffness: 260 });
   const frame = useCurrentFrame();
   if (!ready) return null;
-  const font = getFont(o.font ?? "Vazirmatn");
+  const font = getFont(o.font ?? FONT);
   const keyFont = getFont(o.keyFont ?? "Bangers");
   const rtl = (o.direction ?? "rtl") === "rtl";
   const top = o.top ?? 290;

@@ -14,7 +14,7 @@ test("a Gemini voice model is recognised with or without OpenRouter's prefix, an
   assert.equal(isGeminiTts("google/lyria-3-clip-preview"), false);
   assert.equal(geminiModelId("google/gemini-3.8-flash-tts"), "gemini-3.8-flash-tts");
   assert.equal(geminiKey({ GEMINI_API_KEY: "g" }), "g");
-  assert.equal(geminiKey({ GOOGLE_API_KEY: "x" }), "x");
+  assert.equal(geminiKey({ GOOGLE_API_KEY: "x" }), undefined);
   assert.equal(geminiKey({}), undefined);
 });
 
@@ -82,10 +82,9 @@ test("estimateWordTimings copes with no usable pause, vowel marks and silence", 
 });
 
 test("voicePlan uses Google's API for a Gemini voice only when its key is set, and says how the words are timed", () => {
-  const saved = { g: process.env.GEMINI_API_KEY, g2: process.env.GOOGLE_API_KEY, o: process.env.OPENROUTER_API_KEY };
+  const saved = { g: process.env.GEMINI_API_KEY, o: process.env.OPENROUTER_API_KEY };
   try {
     delete process.env.GEMINI_API_KEY;
-    delete process.env.GOOGLE_API_KEY;
     delete process.env.OPENROUTER_API_KEY;
     const withKey = new OpenRouter({ apiKey: "or", costLog: null });
     const noKey = new OpenRouter({ costLog: null });
@@ -106,7 +105,7 @@ test("voicePlan uses Google's API for a Gemini voice only when its key is set, a
     assert.equal(voiceProvider("gemini", { REEL_TTS_PROVIDER: "openrouter" }), "gemini");
     assert.throws(() => voiceProvider("google"), /use openrouter, gemini or auto/);
   } finally {
-    for (const [k, v] of [["GEMINI_API_KEY", saved.g], ["GOOGLE_API_KEY", saved.g2], ["OPENROUTER_API_KEY", saved.o]] as const) {
+    for (const [k, v] of [["GEMINI_API_KEY", saved.g], ["OPENROUTER_API_KEY", saved.o]] as const) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;
     }
