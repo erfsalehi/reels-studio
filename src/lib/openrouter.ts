@@ -117,6 +117,11 @@ export class OpenRouter {
     this.costLog = opts.costLog === undefined ? join(logsDir(), "openrouter_costs.csv") : opts.costLog;
   }
 
+  /** True when an OpenRouter key is available (set here or in the environment). */
+  hasKey(): boolean {
+    return !!(this.opts.apiKey ?? process.env.OPENROUTER_API_KEY);
+  }
+
   private key(): string {
     const k = this.opts.apiKey ?? process.env.OPENROUTER_API_KEY;
     if (!k) {
@@ -131,7 +136,7 @@ export class OpenRouter {
    * fetch with retry: 429, 5xx and network errors/timeouts are retried with exponential backoff
    * and jitter (Retry-After wins when present); other 4xx fail at once.
    */
-  async request(url: string, init: RequestInit, timeoutMs: number, label = url): Promise<Response> {
+  async request(url: string, init: RequestInit, timeoutMs: number, label = url, service = "OpenRouter"): Promise<Response> {
     let lastError = "";
     for (let attempt = 1; attempt <= this.attempts; attempt++) {
       let delay: number | null = null;
@@ -139,7 +144,7 @@ export class OpenRouter {
         const res = await this.fetchFn(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
         if (res.ok) return res;
         const detail = (await res.text().catch(() => "")).slice(0, 800);
-        lastError = `OpenRouter ${res.status} on ${label}: ${detail}`;
+        lastError = `${service} ${res.status} on ${label}: ${detail}`;
         if (!RETRY_STATUS(res.status)) throw new ApiError(lastError, res.status);
         delay = retryAfterMs(res.headers.get("retry-after"));
         if (attempt === this.attempts) throw new ApiError(lastError, res.status);

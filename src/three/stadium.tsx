@@ -1,12 +1,14 @@
 import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
-import { Flat, geo, INK, toonMat, Toon } from "./toon";
+import { Flat, geo, INK, lampMat, toonMat, Toon } from "./toon";
 import { rng, type Vec3 } from "./motion";
+import { Glow } from "./sedan";
 
 /**
  * Football stadium set for toon three.js shots: pitch with mowing stripes and markings, goals with
- * nets, tiered stands with an instanced, animated crowd split in two colours, floodlights and blank
- * LED boards (never sponsors or crests). Metres, real pitch dimensions, y up. The pitch runs along Z:
+ * nets, tiered stands with an instanced, animated crowd split in two colours (heads, raised arms and
+ * scarves), floodlights that glow, and patterned LED boards (never sponsors or crests). It is a night
+ * ground: light it with NightMatchLook (night.tsx). Metres, real pitch dimensions, y up. The pitch runs along Z:
  * goal lines at z = ±PITCH.halfLength, touchlines at x = ±PITCH.halfWidth.
  */
 export const PITCH = {
@@ -44,7 +46,7 @@ const Line: React.FC<{ a: [number, number]; b: [number, number]; color?: string 
 const ringGeo = (r: number, start = 0, len = Math.PI * 2) => new THREE.RingGeometry(r - PITCH.line / 2, r + PITCH.line / 2, 96, 1, start, len);
 
 /** Grass with alternating mowing stripes, all the markings, and a grass apron to the stands. */
-export const Pitch: React.FC<{ light?: string; dark?: string; apron?: string }> = ({ light = "#3FA34A", dark = "#348E3F", apron = "#2C7A36" }) => {
+export const Pitch: React.FC<{ light?: string; dark?: string; apron?: string }> = ({ light = "#2F9548", dark = "#27833F", apron = "#1F6E36" }) => {
   const L = PITCH.halfLength;
   const W = PITCH.halfWidth;
   const stripes = 20;
@@ -202,12 +204,15 @@ const DEFAULT_CROWD: CrowdColors = {
   away: ["#1E5BD8", "#2F6FE8", "#174AB5", "#F4F1EA", "#1E5BD8", "#1B2033"],
 };
 
-type Seat = { p: THREE.Vector3; yaw: number; color: THREE.Color; phase: number; amp: number };
+type Seat = { p: THREE.Vector3; yaw: number; color: THREE.Color; skin: THREE.Color; h: number; phase: number; amp: number; /** 0 = sits, 1 = throws both arms up, 2 = holds a scarf overhead */ act: 0 | 1 | 2 };
+const SKINS = ["#E2B08C", "#D39B74", "#C98E68", "#B47A55", "#8E5B3C", "#F0C7A4"];
 
 /**
  * One stand: `rows` tiers rising away from the pitch, `length` metres long, centred at `position`,
  * facing the pitch along its local +Z. The crowd's colour comes from `side(x)`: which club's fans sit
- * at that world x (home on x < 0 by default). `excite(frame)` 0..1 scales the bounce.
+ * at that world x (home on x < 0 by default). `excite(frame)` 0..1 scales the bounce and how many arms
+ * are in the air. Each fan is a body in club colours with a head in a skin tone; about a third raise
+ * their arms and a few hold a scarf up.
  */
 export const Stand: React.FC<{
   position: Vec3;
@@ -235,43 +240,93 @@ export const Stand: React.FC<{
         const local = new THREE.Vector3(-length / 2 + (i + 0.5 + (r() - 0.5) * 0.3) * spacing, 0.9 + row * rise, -(row + 0.5) * tread);
         const world = local.clone().applyMatrix4(m).add(new THREE.Vector3(...position));
         const pal = world.x < 0 ? colors.home : colors.away;
-        out.push({ p: local, yaw: (r() - 0.5) * 30, color: new THREE.Color(pal[Math.floor(r() * pal.length)]), phase: r() * Math.PI * 2, amp: 0.4 + r() * 0.8 });
+        const k = r();
+        out.push({
+          p: local,
+          yaw: (r() - 0.5) * 30,
+          color: new THREE.Color(pal[Math.floor(r() * pal.length)]),
+          skin: new THREE.Color(SKINS[Math.floor(r() * SKINS.length)]),
+          h: 0.86 + r() * 0.3,
+          phase: r() * Math.PI * 2,
+          amp: 0.4 + r() * 0.8,
+          act: k < 0.06 ? 2 : k < 0.38 ? 1 : 0,
+        });
       }
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [length, rows, rise, tread, perRow, yaw, seed, colors, posKey]);
 
-  const body = useMemo(() => {
-    const g = new THREE.CapsuleGeometry(0.2, 0.42, 3, 8);
-    g.translate(0, 0.42, 0);
-    const head = new THREE.SphereGeometry(0.15, 8, 6);
+  const crowd = useMemo(() => {
+    const body = new THREE.CapsuleGeometry(0.2, 0.42, 3, 8);
+    body.translate(0, 0.42, 0);
+    const head = new THREE.SphereGeometry(0.15, 10, 8);
     head.translate(0, 0.98, 0);
-    return mergeGeos([g, head]);
-  }, []);
-  const mesh = useMemo(() => {
-    const im = new THREE.InstancedMesh(body, toonMat("#FFFFFF"), seats.length);
-    seats.forEach((s, i) => im.setColorAt(i, s.color));
-    if (im.instanceColor) im.instanceColor.needsUpdate = true;
-    im.frustumCulled = false;
-    return im;
-  }, [body, seats]);
+    // both arms up in a V from the shoulders; scaled from the shoulder line as they go up
+    const arm = (sx: number) => {
+      const g = new THREE.CapsuleGeometry(0.055, 0.42, 2, 6);
+      g.translate(0, 0.26, 0);
+      g.rotateZ(-sx * 0.38);
+      g.translate(sx * 0.2, 0, 0);
+      return g;
+    };
+    const arms = mergeGeos([arm(-1), arm(1)]);
+    const scarf = new THREE.BoxGeometry(0.86, 0.13, 0.03);
+    const make = (g: THREE.BufferGeometry, list: Seat[], color: (s: Seat) => THREE.Color) => {
+      const im = new THREE.InstancedMesh(g, toonMat("#FFFFFF"), Math.max(1, list.length));
+      im.count = list.length;
+      list.forEach((s, i) => im.setColorAt(i, color(s)));
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.frustumCulled = false;
+      return im;
+    };
+    const wavers = seats.filter((s) => s.act === 1);
+    const scarves = seats.filter((s) => s.act === 2);
+    const white = new THREE.Color("#F4F1EA");
+    return {
+      wavers,
+      scarves,
+      bodies: make(body, seats, (s) => s.color),
+      heads: make(head, seats, (s) => s.skin),
+      arms: make(arms, [...wavers, ...scarves], (s) => s.color),
+      cloth: make(scarf, scarves, (s) => (s.phase > Math.PI ? white : s.color)),
+    };
+  }, [seats]);
 
   const tmp = useMemo(() => new THREE.Object3D(), []);
   useLayoutEffect(() => {
-    seats.forEach((s, i) => {
-      const t = frame * 0.32 + s.phase;
-      const jump = Math.max(0, Math.sin(t)) * 0.28 * excite * s.amp;
-      tmp.position.set(s.p.x, s.p.y + jump, s.p.z);
-      tmp.rotation.set(0, (s.yaw + Math.sin(t * 0.37) * 8) * D, 0);
-      tmp.scale.setScalar(1);
+    const place = (mesh: THREE.InstancedMesh, i: number, s: Seat, y: number, sy: number, yawDeg: number, sx = s.h) => {
+      tmp.position.set(s.p.x, y, s.p.z);
+      tmp.rotation.set(0, yawDeg * D, 0);
+      tmp.scale.set(sx, sy, sx);
       tmp.updateMatrix();
       mesh.setMatrixAt(i, tmp.matrix);
+    };
+    const move = (s: Seat) => {
+      const t = frame * 0.32 + s.phase;
+      return { y: s.p.y + Math.max(0, Math.sin(t)) * 0.28 * excite * s.amp, yaw: s.yaw + Math.sin(t * 0.37) * 8, t };
+    };
+    seats.forEach((s, i) => {
+      const m = move(s);
+      place(crowd.bodies, i, s, m.y, s.h, m.yaw);
+      place(crowd.heads, i, s, m.y, s.h, m.yaw);
     });
-    mesh.instanceMatrix.needsUpdate = true;
+    // arms go up and down with the noise (a scarf stays up); the shoulder line is 0.72 m up the body
+    [...crowd.wavers, ...crowd.scarves].forEach((s, i) => {
+      const m = move(s);
+      const up = s.act === 2 ? 0.75 + 0.25 * excite : Math.max(0, Math.sin(m.t * 0.5 + s.amp * 5)) * (0.25 + 0.75 * excite);
+      place(crowd.arms, i, s, m.y + 0.72 * s.h, Math.max(0.001, up) * s.h, m.yaw);
+    });
+    crowd.scarves.forEach((s, i) => {
+      const m = move(s);
+      place(crowd.cloth, i, s, m.y + (0.72 + 0.56 * (0.75 + 0.25 * excite)) * s.h, 1, m.yaw + Math.sin(m.t * 0.8) * 10, 1);
+    });
+    for (const mesh of [crowd.bodies, crowd.heads, crowd.arms, crowd.cloth]) mesh.instanceMatrix.needsUpdate = true;
   });
 
   const depth = rows * tread;
+  const top = 0.9 + rows * rise;
+  const banners = Math.max(1, Math.floor(length / 14));
   return (
     <group position={position} rotation={[0, yaw * D, 0]}>
       {Array.from({ length: rows }, (_, row) => (
@@ -284,11 +339,27 @@ export const Stand: React.FC<{
           castShadow={false}
         />
       ))}
-      <Toon geometry={geo.rbox(length, 1.0, 0.2, 0.02)} color="#2B2F44" outline={0} position={[0, 0.5, 0.1]} castShadow={false} />
-      {/* back wall and a roof lip, both dark so the crowd reads */}
-      <Toon geometry={geo.rbox(length, 5, 0.4, 0.05)} color="#23263A" outline={0} position={[0, 0.9 + rows * rise + 2, -depth - 0.2]} castShadow={false} />
-      <Toon geometry={geo.rbox(length, 0.5, depth * 0.55, 0.05)} color="#1B1E2E" outline={0} position={[0, 0.9 + rows * rise + 4.2, -depth * 0.72]} castShadow={false} />
-      <primitive object={mesh} />
+      {/* the front wall carries the ink line that the tiers leave out */}
+      <Toon geometry={geo.rbox(length, 1.0, 0.2, 0.02)} color="#2B2F44" outline={0.012} position={[0, 0.5, 0.1]} castShadow={false} />
+      {/* back wall and a roof lip, both dark so the crowd reads; the wall stops inside the roof, so no edge of it shows along the lip */}
+      <Toon geometry={geo.rbox(length, 4.1, 0.4, 0.05)} color="#23263A" outline={0} position={[0, top + 2.05, -depth - 0.2]} castShadow={false} />
+      <Toon geometry={geo.rbox(length + 0.6, 0.5, depth * 0.55, 0.05)} color="#1B1E2E" outline={0.014} position={[0, top + 4.2, -depth * 0.72]} castShadow={false} />
+      {/* club banners hung along the back wall */}
+      {Array.from({ length: banners }, (_, i) => {
+        const x = -length / 2 + ((i + 0.5) * length) / banners;
+        const home = new THREE.Vector3(x, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw * D).x + position[0] < 0;
+        const pal = home ? colors.home : colors.away;
+        return (
+          <group key={i} position={[x, top + 2.5, -depth + 0.03]}>
+            <Toon geometry={geo.rbox(5.2, 1.7, 0.06, 0.02)} color={pal[i % 2 ? 2 : 0]} outline={0.01} castShadow={false} />
+            <Toon geometry={geo.rbox(5.2, 0.42, 0.07, 0.02)} color={pal[3]} outline={0} position={[0, i % 2 ? 0.4 : -0.4, 0.01]} castShadow={false} />
+          </group>
+        );
+      })}
+      <primitive object={crowd.bodies} />
+      <primitive object={crowd.heads} />
+      <primitive object={crowd.arms} />
+      <primitive object={crowd.cloth} />
     </group>
   );
 };
@@ -307,7 +378,66 @@ function mergeGeos(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
   return out;
 }
 
-/** Blank LED advertising boards along a line (no sponsors): plain glowing colour panels. */
+const boardMats = new Map<string, THREE.MeshBasicMaterial>();
+/** A board panel: its colour with an ink frame and one of four printed patterns (stripes, chevrons, dots, a bar). Never a sponsor. */
+function boardMat(color: string, pattern: number): THREE.MeshBasicMaterial {
+  const key = `${color}:${pattern}`;
+  const hit = boardMats.get(key);
+  if (hit) return hit;
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 64;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 512, 64);
+  const ink = "#16182A";
+  const tone = `#${new THREE.Color(color).multiplyScalar(0.72).getHexString()}`;
+  ctx.fillStyle = tone;
+  ctx.strokeStyle = tone;
+  if (pattern === 0) {
+    for (let x = -64; x < 560; x += 44) {
+      ctx.beginPath();
+      ctx.moveTo(x, 64);
+      ctx.lineTo(x + 20, 64);
+      ctx.lineTo(x + 68, 0);
+      ctx.lineTo(x + 48, 0);
+      ctx.fill();
+    }
+  } else if (pattern === 1) {
+    ctx.lineWidth = 11;
+    for (let x = 30; x < 512; x += 60) {
+      ctx.beginPath();
+      ctx.moveTo(x - 16, 8);
+      ctx.lineTo(x + 10, 32);
+      ctx.lineTo(x - 16, 56);
+      ctx.stroke();
+    }
+  } else if (pattern === 2) {
+    for (let x = 32; x < 512; x += 64) {
+      ctx.beginPath();
+      ctx.arc(x, 32, 15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = ink;
+    ctx.fillRect(150, 24, 212, 16);
+    for (const x of [96, 416]) {
+      ctx.beginPath();
+      ctx.arc(x, 32, 13, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(0, 0, 512, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshBasicMaterial({ map: t });
+  boardMats.set(key, m);
+  return m;
+}
+
+/** LED advertising boards along a line (no sponsors): glowing colour panels with printed patterns that change every second and a half. */
 export const Boards: React.FC<{ position: Vec3; yaw?: number; length: number; colors?: string[]; frame?: number }> = ({
   position,
   yaw = 0,
@@ -321,24 +451,34 @@ export const Boards: React.FC<{ position: Vec3; yaw?: number; length: number; co
     <group position={position} rotation={[0, yaw * D, 0]}>
       <Toon geometry={geo.rbox(length, 0.95, 0.25, 0.03)} color="#16182A" outline={0.015} position={[0, 0.475, 0]} />
       {Array.from({ length: n }, (_, i) => (
-        <Flat key={i} geometry={geo.plane(length / n - 0.25, 0.7)} color={colors[(i + shift) % colors.length]} position={[-length / 2 + (i + 0.5) * (length / n), 0.5, 0.13]} />
+        <mesh key={i} geometry={geo.plane(length / n - 0.25, 0.7)} material={boardMat(colors[(i + shift) % colors.length], (i + shift * 3) % 4)} position={[-length / 2 + (i + 0.5) * (length / n), 0.5, 0.13]} />
       ))}
     </group>
   );
 };
 
+/** Where the four floodlight masts stand (their feet; the lamps are FLOODLIGHT_HEIGHT above). The night look aims its lights from here. */
+export const FLOODLIGHT_HEIGHT = 34;
+export const FLOODLIGHTS: Vec3[] = [
+  [-PITCH.halfWidth - 22, 0, -PITCH.halfLength - 18],
+  [PITCH.halfWidth + 22, 0, -PITCH.halfLength - 18],
+  [-PITCH.halfWidth - 22, 0, PITCH.halfLength + 18],
+  [PITCH.halfWidth + 22, 0, PITCH.halfLength + 18],
+];
+
 /** Floodlight mast with a lit panel of lamps, aimed at the pitch centre. */
-export const Floodlight: React.FC<{ position: Vec3; height?: number }> = ({ position, height = 34 }) => {
+export const Floodlight: React.FC<{ position: Vec3; height?: number }> = ({ position, height = FLOODLIGHT_HEIGHT }) => {
   const yaw = Math.atan2(-position[0], -position[2]);
   return (
     <group position={position}>
       <Toon geometry={geo.cyl(0.35, 0.6, height, 10)} color="#2E3146" outline={0.03} position={[0, height / 2, 0]} castShadow={false} />
       <group position={[0, height, 0]} rotation={[0, yaw, 0]}>
         <Toon geometry={geo.rbox(7, 4, 0.5, 0.1)} color="#2E3146" outline={0.03} rotation={[-0.35, 0, 0]} castShadow={false} />
+        {/* lamps brighter than white, so bloom finds them; a soft glow card stands in for it when bloom is off */}
         {Array.from({ length: 12 }, (_, i) => (
-          <Flat key={i} geometry={geo.sphere(0.42, 12)} color="#FFFBE8" position={[-2.6 + (i % 4) * 1.75, -1.1 + Math.floor(i / 4) * 1.1, 0.35]} />
+          <mesh key={i} geometry={geo.sphere(0.42, 12)} material={lampMat("#FFFBE8", 3)} position={[-2.6 + (i % 4) * 1.75, -1.1 + Math.floor(i / 4) * 1.1, 0.35]} />
         ))}
-        <Flat geometry={geo.sphere(4.5, 16)} color="#FFF6D0" opacity={0.12} position={[0, 0, 1]} />
+        <Glow size={26} strength={0.5} color="#FFF3CC" position={[0, 0, 0.8]} />
       </group>
     </group>
   );
@@ -362,13 +502,8 @@ export const Stadium: React.FC<{ frame: number; excite?: number; colors?: CrowdC
       <Boards position={[0, 0, L + 3.2]} yaw={180} length={2 * W} frame={frame} />
       <Boards position={[-W - 3.2, 0, 0]} yaw={90} length={2 * L} frame={frame} />
       <Boards position={[W + 3.2, 0, 0]} yaw={-90} length={2 * L} frame={frame} />
-      {[
-        [-W - 22, 0, -L - 18],
-        [W + 22, 0, -L - 18],
-        [-W - 22, 0, L + 18],
-        [W + 22, 0, L + 18],
-      ].map((p, i) => (
-        <Floodlight key={i} position={p as Vec3} />
+      {FLOODLIGHTS.map((p, i) => (
+        <Floodlight key={i} position={p} />
       ))}
     </group>
   );
@@ -378,28 +513,46 @@ export const Stadium: React.FC<{ frame: number; excite?: number; colors?: CrowdC
 
 function ballTexture(): THREE.Texture {
   const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 128;
+  c.width = 512;
+  c.height = 256;
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = "#FBFBF7";
-  ctx.fillRect(0, 0, 256, 128);
+  ctx.fillRect(0, 0, 512, 256);
   ctx.fillStyle = INK;
-  const r = rng(9);
-  for (let row = 0; row < 3; row++) {
-    for (let i = 0; i < 6; i++) {
-      const x = (i + (row % 2) * 0.5) * (256 / 6) + (r() - 0.5) * 6;
-      const y = 22 + row * 42;
-      ctx.beginPath();
-      for (let k = 0; k < 5; k++) {
-        const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
-        ctx.lineTo(x + Math.cos(a) * 11, y + Math.sin(a) * 13);
-      }
-      ctx.closePath();
-      ctx.fill();
+  // big pentagon patches: a ring of five above and five below the equator, staggered, and one on each pole
+  const patch = (x: number, y: number, rx: number, ry: number, turn: number) => {
+    ctx.beginPath();
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + turn;
+      ctx.lineTo(x + Math.cos(a) * rx, y + Math.sin(a) * ry);
     }
+    ctx.closePath();
+    ctx.fill();
+  };
+  for (let i = 0; i < 6; i++) {
+    patch(i * 102.4, 88, 31, 27, -Math.PI / 2);
+    patch((i + 0.5) * 102.4, 168, 31, 27, Math.PI / 2);
+  }
+  // the map pinches to a point at the poles, so a band there reads as one patch
+  ctx.fillRect(0, 0, 512, 17);
+  ctx.fillRect(0, 239, 512, 17);
+  // seams from patch to patch
+  ctx.strokeStyle = "#B9BCC4";
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * 102.4, 112);
+    ctx.lineTo((i + 0.5) * 102.4, 144);
+    ctx.lineTo((i + 1) * 102.4, 112);
+    ctx.moveTo(i * 102.4, 62);
+    ctx.lineTo(i * 102.4, 17);
+    ctx.moveTo((i + 0.5) * 102.4, 194);
+    ctx.lineTo((i + 0.5) * 102.4, 239);
+    ctx.stroke();
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping;
   return t;
 }
 let BALL_TEX: THREE.Texture | null = null;
@@ -535,50 +688,3 @@ export const RefereeArm: React.FC<{ position?: Vec3; rotation?: Vec3; skin?: str
     {whistle ? <Whistle position={[0, 0.07, -0.05]} /> : null}
   </group>
 );
-
-/**
- * Rain: streaks falling through a box around `center` (w x h x d metres), frame-pure, slanted by `wind`.
- * Thin additive lines catch the floodlight; keep `count` in the low thousands. Streaks closer to the camera
- * than `clear` metres shrink away, so none crosses the lens as a giant bar.
- */
-export const Rain: React.FC<{ frame: number; center: Vec3; size?: Vec3; count?: number; speed?: number; wind?: number; opacity?: number; clear?: number }> = ({
-  frame,
-  center,
-  size = [14, 9, 14],
-  count = 1800,
-  speed = 0.55,
-  wind = 0.12,
-  opacity = 0.32,
-  clear = 4,
-}) => {
-  const mesh = useMemo(() => {
-    const g = new THREE.BoxGeometry(0.008, 0.34, 0.008);
-    const m = new THREE.MeshBasicMaterial({ color: "#DCE6FF", transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
-    m.onBeforeCompile = (s) => {
-      s.vertexShader = s.vertexShader.replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        vec4 rainW = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        transformed *= smoothstep(${(clear * 0.6).toFixed(3)}, ${clear.toFixed(3)}, distance(rainW.xyz, cameraPosition));`,
-      );
-    };
-    m.customProgramCacheKey = () => `rain:${clear}`;
-    const im = new THREE.InstancedMesh(g, m, count);
-    im.frustumCulled = false;
-    return im;
-  }, [count, opacity, clear]);
-  const seeds = useMemo(() => {
-    const r = rng(11);
-    return Array.from({ length: count }, () => [r(), r(), r(), r()]);
-  }, [count]);
-  const o = new THREE.Object3D();
-  seeds.forEach(([a, b, c, d], i) => {
-    const fall = (frame * speed * (0.85 + d * 0.3) + c * size[1]) % size[1];
-    o.position.set(center[0] + (a - 0.5) * size[0] - fall * wind, center[1] + size[1] / 2 - fall, center[2] + (b - 0.5) * size[2]);
-    o.rotation.set(0, 0, wind);
-    o.updateMatrix();
-    mesh.setMatrixAt(i, o.matrix);
-  });
-  mesh.instanceMatrix.needsUpdate = true;
-  return <primitive object={mesh} />;
-};

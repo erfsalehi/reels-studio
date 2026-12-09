@@ -95,23 +95,54 @@ export function toonMat(color: string, opts: { map?: THREE.Texture; side?: THREE
   });
 }
 
-/** Shadow tint and rim for the comic look (multipliers on the fill / added light). */
-export const COMIC = { shadowTint: new THREE.Color(0.5, 0.47, 0.68), rim: new THREE.Color(1.0, 0.93, 0.8), rimAmount: 0.32, litAt: 0.62 };
+/**
+ * The comic look's mood: how a scene's light colours the two tones. The material paints the lit side as
+ * fill x `lit` and the shadow side as fill x `shadow` (multipliers, linear RGB), then adds a hard band
+ * of `rim` light along edges that face up and sideways. `gradient` 0..1 brings back a soft top-lit
+ * shading on the lit side (off: curved things such as hair and shoulders stay in two flat tones).
+ */
+export type ComicMood = { shadow: [number, number, number]; lit: [number, number, number]; rim: [number, number, number]; rimAmount: number; gradient: number };
+export const MOODS = {
+  /** Daylight: colours as picked, cool violet shadows, a warm rim. */
+  day: { shadow: [0.5, 0.47, 0.68], lit: [1, 1, 1], rim: [1.0, 0.93, 0.8], rimAmount: 0.32, gradient: 0 },
+  /** Low sun: warm light, plum shadows, an orange rim. */
+  dusk: { shadow: [0.5, 0.38, 0.58], lit: [1.0, 0.93, 0.84], rim: [1.0, 0.7, 0.42], rimAmount: 0.42, gradient: 0 },
+  /** Night under lamps or floodlights: cool light, deep blue shadows, a strong blue-white rim. */
+  night: { shadow: [0.28, 0.32, 0.58], lit: [0.86, 0.91, 1.0], rim: [0.72, 0.86, 1.0], rimAmount: 0.5, gradient: 0 },
+  /** Indoors: soft neutral shadows and next to no rim. */
+  indoor: { shadow: [0.6, 0.55, 0.62], lit: [1.0, 0.98, 0.95], rim: [1.0, 0.95, 0.85], rimAmount: 0.14, gradient: 0 },
+} satisfies Record<string, ComicMood>;
+
+// one set of uniforms shared by every comic material, so a mood set while a shot renders reaches them all
+const comicUniforms = {
+  cShadow: { value: new THREE.Color(...MOODS.day.shadow) },
+  cLit: { value: new THREE.Color(...MOODS.day.lit) },
+  cRim: { value: new THREE.Color(...MOODS.day.rim) },
+  cRimAmt: { value: MOODS.day.rimAmount },
+  cGrad: { value: MOODS.day.gradient },
+  cLitAt: { value: 0.62 },
+};
+/** Set the mood for the shot being rendered (see `Mood` in Stage.tsx); with no argument, back to daylight. */
+export function setComicMood(m: Partial<ComicMood> = {}): void {
+  const mood = { ...MOODS.day, ...m };
+  comicUniforms.cShadow.value.setRGB(...mood.shadow);
+  comicUniforms.cLit.value.setRGB(...mood.lit);
+  comicUniforms.cRim.value.setRGB(...mood.rim);
+  comicUniforms.cRimAmt.value = mood.rimAmount;
+  comicUniforms.cGrad.value = mood.gradient;
+}
 
 /**
  * MeshToonMaterial (so lights and cast shadows still work) whose result is repainted: where the light
- * reaching the surface is above litAt the fill shows as picked, below it the fill times a cool tint,
- * with a soft top-lit gradient and a rim of floodlight on edges facing up and sideways.
+ * reaching the surface is above cLitAt the fill shows in the mood's lit colour, below it in the shadow
+ * colour, both flat, with a hard-edged rim of light on edges facing up and sideways.
  */
 function comicMat(base: { color: string; map: THREE.Texture | null; side: THREE.Side }): THREE.MeshToonMaterial {
   const m = new THREE.MeshToonMaterial({ ...base, gradientMap: toonRamp(2) });
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.cShadow = { value: COMIC.shadowTint };
-    sh.uniforms.cRim = { value: COMIC.rim };
-    sh.uniforms.cRimAmt = { value: COMIC.rimAmount };
-    sh.uniforms.cLitAt = { value: COMIC.litAt };
+    Object.assign(sh.uniforms, comicUniforms);
     sh.fragmentShader = sh.fragmentShader
-      .replace("void main() {", "uniform vec3 cShadow; uniform vec3 cRim; uniform float cRimAmt; uniform float cLitAt;\nvoid main() {")
+      .replace("void main() {", "uniform vec3 cShadow; uniform vec3 cLit; uniform vec3 cRim; uniform float cRimAmt; uniform float cLitAt; uniform float cGrad;\nvoid main() {")
       .replace(
         "#include <opaque_fragment>",
         /* glsl */ `{
@@ -121,16 +152,22 @@ function comicMat(base: { color: string; map: THREE.Texture | null; side: THREE.
           float lit = smoothstep(cLitAt - w, cLitAt + w, lev);
           vec3 nv = normalize(normal);
           vec3 vd = normalize(vViewPosition);
-          float grad = mix(.9, 1.06, clamp(nv.y * .5 + .5, 0., 1.));
-          vec3 col = mix(fill * cShadow, fill * grad, lit);
-          float rim = smoothstep(.62, .82, 1. - abs(dot(nv, vd))) * smoothstep(-.3, .35, nv.y);
+          float grad = mix(1., mix(.9, 1.06, clamp(nv.y * .5 + .5, 0., 1.)), cGrad);
+          vec3 col = mix(fill * cShadow, fill * cLit * grad, lit);
+          // the rim is a band with a hard edge (one pixel of anti-aliasing), like the shadow line
+          float edge = 1. - abs(dot(nv, vd));
+          float we = fwidth(edge) * 1.2 + 1e-4;
+          float wy = fwidth(nv.y) * 1.2 + 1e-4;
+          // only where the surface curves away: flat ground and walls seen at a low angle are not an edge
+          vec3 dn = fwidth(nv);
+          float rim = smoothstep(.74 - we, .74 + we, edge) * smoothstep(.05 - wy, .05 + wy, nv.y) * step(1e-5, dn.x + dn.y + dn.z);
           col += cRim * rim * cRimAmt * (.35 + .65 * lit);
           outgoingLight = col;
         }
         #include <opaque_fragment>`,
       );
   };
-  m.customProgramCacheKey = () => 'comic';
+  m.customProgramCacheKey = () => "comic";
   return m;
 }
 
@@ -149,18 +186,33 @@ export function flatMat(color: string, opacity = 1): THREE.MeshBasicMaterial {
   return cached(`flat:${color}:${opacity}`, () => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, fog: true }));
 }
 
-/** Inverted hull: back faces pushed out along the normal, drawn in ink. Width in metres. */
+/** Unlit colour brighter than white by `gain`: a lamp that the post chain's bloom picks up (see PostOptions.bloom) and nothing else does. */
+export function lampMat(color: string, gain = 3): THREE.MeshBasicMaterial {
+  return cached(`lamp:${color}:${gain}`, () => {
+    const m = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
+    m.color.set(color).multiplyScalar(gain);
+    return m;
+  });
+}
+
+/** Inverted hull: back faces pushed out along the normal, drawn in ink. Width in metres. Takes the scene's fog, so far lines fade with their fills. */
 export function outlineMat(width = OUTLINE, color = INK, varied = false): THREE.ShaderMaterial {
   return cached(`outline:${width}:${color}:${varied}`, () => {
     const m = new THREE.ShaderMaterial({
-      uniforms: { width: { value: width }, color: { value: new THREE.Color(color) }, varied: { value: varied ? 1 : 0 } },
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { width: { value: width }, color: { value: new THREE.Color(color) }, varied: { value: varied ? 1 : 0 } }]),
       vertexShader: /* glsl */ `
+        #include <fog_pars_vertex>
         uniform float width; uniform float varied;
         void main() {
           // extrude in world units regardless of the object's scale
           vec3 n = normalize(normal);
-          vec4 world = modelMatrix * vec4(position, 1.0);
-          vec3 wn = normalize(mat3(modelMatrix) * n);
+          #ifdef USE_INSTANCING
+            vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
+            vec3 wn = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * n);
+          #else
+            vec4 world = modelMatrix * vec4(position, 1.0);
+            vec3 wn = normalize(mat3(modelMatrix) * n);
+          #endif
           // comic: a brush line, thicker on the side away from the key light and swelling along its length
           float vary = 1. + varied * (.55 * max(0., -dot(wn, normalize(vec3(.35, 1., .5)))) + .35 * sin(dot(world.xyz, vec3(9.1, 7.3, 8.7))) - .15);
           // comic: the width is a brush size on screen (OUTLINE ~ 6.5 px of a 1920 px frame), not metres,
@@ -168,15 +220,21 @@ export function outlineMat(width = OUTLINE, color = INK, varied = false): THREE.
           float metresPerPx = 2. * -(viewMatrix * world).z / (projectionMatrix[1][1] * 1920.);
           float w = varied > .5 ? (width / ${OUTLINE.toFixed(4)}) * 6.5 * metresPerPx : width;
           world.xyz += wn * w * vary;
-          gl_Position = projectionMatrix * viewMatrix * world;
+          vec4 mvPosition = viewMatrix * world;
+          gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
         }`,
       fragmentShader: /* glsl */ `
+        #include <common>
+        #include <fog_pars_fragment>
         uniform vec3 color;
         void main() {
           gl_FragColor = vec4(color, 1.0);
+          #include <fog_fragment>
           #include <colorspace_fragment>
         }`,
       side: THREE.BackSide,
+      fog: true,
     });
     return m;
   });

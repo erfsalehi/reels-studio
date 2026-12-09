@@ -3,13 +3,14 @@ import { join, relative } from "node:path";
 import { ToolError, UsageError } from "../../lib/errors";
 import { ffmpeg, run as runProgram } from "../../lib/ffmpeg";
 import { ROOT } from "../../lib/paths";
+import { measureMatteFile, subjectChecks, type MatteStats } from "../../lib/matte";
 import { checkFrames, formatQa } from "../../lib/qa";
 import { loadReelSpec, loadTiming } from "../../lib/spec";
 import { existingReel, needPositional, num, parse, show } from "../util";
 import { contactSheetArgs } from "./review";
 import { compositionId } from "../../three/shots";
 
-export const summary = "render a reel's three.js shots (reels/<slug>/three/) to PNG sequences, or review stills + a contact sheet";
+export const summary = "render a reel's three.js shots (reels/<slug>/three/) to PNG sequences, or review stills + a contact sheet and the subject-size gate";
 const usage =
   "reel three <slug> [--shots shot_01,shot_02] [--scale 1] [--gl angle]\n" +
   "       reel three <slug> --review --shots shot_01 [--frames 0,40,75] [--round N]";
@@ -72,24 +73,35 @@ export async function run(argv: string[]): Promise<number> {
   if (values.review) {
     if (values.frames !== undefined && !/^\d+(,\d+)*$/.test(values.frames)) throw new UsageError("--frames takes a comma list of 0-based shot-local frames");
     const round = num(values.round, "--round") ?? 1;
+    let pass = true;
     for (const shot of shots) {
       const n = beatOf(shot).frames;
       const frames = values.frames ? values.frames.split(",").map(Number) : [0, Math.floor(n / 2), n - 1];
       const reviewDir = join(dir, "renders", shot, "review");
       mkdirSync(reviewDir, { recursive: true });
       const files: string[] = [];
+      const mattes: { frame: number; stats: MatteStats }[] = [];
       for (const f of frames) {
         if (f >= n) throw new UsageError(`${shot} has ${n} frames (0..${n - 1}); ${f} is out of range`);
         const out = join(reviewDir, `r${round}_${String(f + 1).padStart(4, "0")}.png`);
         const r = await npx(["remotion", "still", entry, compositionId(shot), out, `--frame=${f}`, `--gl=${gl}`, "--scale=0.5", "--log=error"]);
         if (r.code !== 0) throw new ToolError(`remotion still exited with ${r.code}`);
         files.push(out);
+        // the same frame as a subject matte (src/three/matte.tsx), measured and thrown away
+        const matte = join(reviewDir, `.matte_${f}.png`);
+        const m = await npx(["remotion", "still", entry, compositionId(shot), matte, `--frame=${f}`, `--gl=${gl}`, "--scale=0.25", "--log=error", `--props=${JSON.stringify({ matte: true })}`]);
+        if (m.code !== 0) throw new ToolError(`remotion still (matte) exited with ${m.code}`);
+        mattes.push({ frame: f, stats: measureMatteFile(matte) });
+        rmSync(matte, { force: true });
       }
       const sheet = join(reviewDir, `r${round}_sheet.png`);
       await ffmpeg(contactSheetArgs(files, sheet));
       console.log(show(sheet));
+      const result = formatQa(subjectChecks(mattes));
+      for (const l of result.lines.slice(0, -1)) console.log(l);
+      pass &&= result.ok;
     }
-    return 0;
+    return pass ? 0 : 1;
   }
 
   let ok = true;

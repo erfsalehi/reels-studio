@@ -8,7 +8,6 @@ import {
   CameraAttached,
   CameraRig,
   DashedPath,
-  DuskLights,
   Flat,
   geo,
   Humanoid,
@@ -29,8 +28,14 @@ import {
   ease,
   HAND_POSES,
   mixHand,
-  Rain,
+  NightMatchLook,
+  ImpactBurst,
+  MotionTrail,
+  SpeedLines,
+  Stretch,
+  NIGHT_POST,
   setToonLook,
+  Subject,
   type Expression,
   type PostOptions,
   type HumanoidSpec,
@@ -47,8 +52,7 @@ const timing = timingJson as Timing;
 
 // ---------------------------------------------------------------- the comic look (lookdev: look-comic-*)
 setToonLook({ shading: "comic", outline: 1, ink: "#0E0B10" });
-/** Background-only depth of field and a light grade; no AO or bloom, to keep renders fast. */
-const POST: PostOptions = { ssaa: 1, ao: false, dof: { aperture: 14, maxBlur: 9, foreground: false }, bloom: false, grade: { vignette: 0.5, saturation: 1.12, contrast: 0.1 } };
+const POST = NIGHT_POST;
 const words = captionsJson as { text: string; start: number; end: number }[];
 const D = Math.PI / 180;
 
@@ -78,14 +82,8 @@ const SUB: HumanoidSpec = { ...player("#2A2D3A"), vest: "#FF4A2E", pants: "#1B1B
 const CAP_RED = player(RED, { beard: "#1E1612", armband: "#FFD23F", scale: 1.03, build: 1.1 });
 const CAP_BLUE = player(BLUE, { hairStyle: "slick", armband: "#FFD23F", skin: "#D9A27E", hair: "#2B1A10", scale: 1.04 });
 
-// ---------------------------------------------------------------- look: a floodlit night derby
-const Look: React.FC<{ focus: Vec3; radius?: number; rain?: boolean; frame?: number }> = ({ focus, radius = 14, rain = true, frame = 0 }) => (
-  <>
-    <Sky top="#070A1E" horizon="#26306A" ground="#070A1E" sunDir={[0, -1, 0]} sunSize={0.001} />
-    <DuskLights sunDir={[0.45, 1, 0.75]} sunColor="#FFF6E8" sunIntensity={2.4} sky="#9FB2FF" groundColor="#2F6B3A" fill={1.1} focus={focus} radius={radius} />
-    {rain ? <Rain frame={frame} center={[focus[0], 3.2, focus[2]]} size={[radius * 1.1, 7, radius * 1.1]} count={1600} opacity={0.2} /> : null}
-  </>
-);
+// ---------------------------------------------------------------- look: a floodlit night derby (src/three/stadium)
+const Look = NightMatchLook;
 type Cam = { position: Vec3; target: Vec3; fov: number; roll?: number };
 const Camera: React.FC<{ cam: Cam }> = ({ cam }) => <CameraRig position={cam.position} target={cam.target} fov={cam.fov} roll={cam.roll} />;
 
@@ -195,15 +193,28 @@ const Chasers: React.FC<{ a: number }> = ({ a }) => (
 );
 
 /** The whole play at action time `a`. */
-const Play: React.FC<{ a: number; extras?: boolean }> = ({ a, extras = true }) => {
+const Play: React.FC<{ a: number; extras?: boolean; rate?: number }> = ({ a, extras = true, rate = 1 }) => {
   const b = ballAt(a);
+  const before = ballAt(a - rate / 2);
+  const after = ballAt(a + rate / 2);
   return (
     <>
-      <Ball position={b} spin={ballSpin(a)} />
+      <MotionTrail points={[0, 1, 2, 3, 4].map((i) => ballAt(a - i * rate))} radius={0.15} opacity={0.4} />
+      <group position={b}>
+        <Stretch velocity={[after[0] - before[0], after[1] - before[1], after[2] - before[2]]} gain={0.9} max={1.6}>
+          <Ball position={[0, 0, 0]} spin={ballSpin(a)} />
+        </Stretch>
+      </group>
       <BlobShadow x={b[0]} z={b[2]} height={b[1]} />
-      <Striker a={a} />
-      <Keeper a={a} />
-      <Sub a={a} />
+      <Subject k={0}>
+        <Striker a={a} />
+      </Subject>
+      <Subject k={1}>
+        <Keeper a={a} />
+      </Subject>
+      <Subject k={2}>
+        <Sub a={a} />
+      </Subject>
       {extras ? <Chasers a={a} /> : null}
     </>
   );
@@ -229,26 +240,27 @@ const Shot01: React.FC = () => {
   const a = 4 + (f * 114) / (n - 1); // the ball reaches the line as b2 starts
   if (f < cut) {
     const bob = Math.sin((f / 8) * Math.PI) * 0.05;
-    const z = track(f, [[0, -26.5], [cut, -33.5]]);
-    const cam: Cam = { position: [track(f, [[0, -3.4], [cut, -2.6]]), 1.68 + bob, z], target: [track(f, [[0, -1.0], [cut, 0.6]]), 1.1 + bob * 0.5, GZ], fov: track(f, [[0, 54], [cut, 48]]), roll: Math.sin((f / 16) * Math.PI) * 1.2 };
+    const z = track(f, [[0, -31.4], [cut, -34.6]]);
+    const cam: Cam = { position: [track(f, [[0, -4.0], [cut, -3.2]]), 1.68 + bob, z], target: [track(f, [[0, -2.8], [cut, -0.9]]), 1.15 + bob * 0.5, GZ], fov: track(f, [[0, 54], [cut, 48]]), roll: Math.sin((f / 16) * Math.PI) * 1.2 };
     return (
       <ShotCanvas post={POST}>
         <Camera cam={cam} />
         <Look focus={[0, 0, -46]} radius={16} frame={f} />
         <Stadium frame={f} excite={track(f, [[0, 0.5], [cut, 0.8]])} />
-        <Play a={a} />
+        <Play a={a} rate={114 / (n - 1)} />
+        <SpeedLines frame={f} inner={0.8} opacity={0.4} count={36} />
       </ShotCanvas>
     );
   }
   // behind the net, low: the ball rolls toward us, the bib sprints in from screen left
   const g = f - cut;
-  const cam: Cam = { position: track3(g, [[0, [2.4, 0.85, -55.25]], [n - 1 - cut, [2.1, 0.8, -54.85]]]), target: [0.4, 0.55, -49.5], fov: 50 };
+  const cam: Cam = { position: track3(g, [[0, [-2.5, 0.7, -55.3]], [n - 1 - cut, [-2.1, 0.62, -55.0]]]), target: [1.7, 0.7, -52.3], fov: 54 };
   return (
     <ShotCanvas post={POST}>
       <Camera cam={cam} />
       <Look focus={[1, 0, -50]} radius={12} frame={f} />
       <Stadium frame={f} excite={1} />
-      <Play a={a} />
+      <Play a={a} rate={114 / (n - 1)} />
     </ShotCanvas>
   );
 };
@@ -261,16 +273,17 @@ const Shot02: React.FC = () => {
   if (f < CUT_02) {
     const a = 118 + f * 0.42;
     const cam: Cam = {
-      position: track3(f, [[0, [0.2, 0.55, -47.6]], [CUT_02, [0.5, 0.5, -48.6]]]),
-      target: [1.6, 0.55, GZ],
-      fov: 50,
+      position: track3(f, [[0, [-0.9, 0.5, -50.9]], [CUT_02, [-0.6, 0.42, -51.3]]]),
+      target: [1.9, 0.55, -52.5],
+      fov: 46,
     };
     return (
       <ShotCanvas post={POST}>
         <Camera cam={cam} />
         <Look focus={[1, 0, -51]} radius={9} frame={f} />
         <Stadium frame={131 + f} excite={1} />
-        <Play a={a} extras={false} />
+        <Play a={a} extras={false} rate={0.42} />
+        <SpeedLines frame={f} direction={8} count={26} opacity={0.5} center={[0.05, -0.1]} inner={0.5} />
       </ShotCanvas>
     );
   }
@@ -281,17 +294,20 @@ const Shot02: React.FC = () => {
   const s = subAt(a);
   const pulse = 0.85 + 0.15 * Math.sin(g * 0.3) + wobble(g, 0, 0.25, 6);
   const cam: Cam = {
-    position: track3(g, [[0, [5.4, 3.0, -46.0]], [m, [4.2, 2.4, -47.6]]]),
-    target: [1.4, 0.35, -52.2],
+    position: track3(g, [[0, [-1.2, 1.5, -50.5]], [m, [-0.6, 1.15, -51.1]]]),
+    target: [1.45, 0.4, -52.45],
     fov: 46,
   };
+  const hit = ballAt(A_CLEAR);
   return (
     <ShotCanvas post={POST}>
       <Camera cam={cam} />
       <Look focus={[1, 0, -51]} radius={9} frame={f} />
       <Stadium frame={131 + CUT_02} excite={1} />
-      <Play a={a} extras={false} />
+      <Play a={a} extras={false} rate={0} />
       <RingMarker x={s.p[0] - 0.2} z={s.p[2] + 0.05} radius={1.25} pulse={track(g, [[0, 0], [8, 1, ease.out]]) * pulse} />
+      <ImpactBurst frame={g} at={0} position={[hit[0] + 0.2, hit[1] + 0.05, hit[2]]} size={0.5} frames={12} />
+      <SpeedLines frame={g} amount={1 - g / 16} center={[0.0, -0.15]} inner={0.62} />
     </ShotCanvas>
   );
 };
@@ -315,7 +331,10 @@ const Shot03: React.FC = () => {
       <Camera cam={cam} />
       <Look focus={[0, 0, -30]} radius={10} frame={f} />
       <Stadium frame={300 + f} excite={1} />
-      <Referee frame={f} whistle={raise} arm={arm} blow={blow} />
+      <Subject>
+        <Referee frame={f} whistle={raise} arm={arm} blow={blow} />
+      </Subject>
+      <SpeedLines frame={f} amount={f < blowAt ? 0 : 1 - (f - blowAt) / 20} center={[0, 0.2]} inner={0.7} />
     </ShotCanvas>
   );
 };
@@ -330,21 +349,21 @@ const Shot04: React.FC = () => {
   const overhead = f < CUT_04B;
   const cam: Cam = overhead
     ? {
-        position: track3(f, [[0, [0.2, 33, -27.5]], [CUT_04A, [0.6, 31, -30.0]], [CUT_04B, [2.4, 24, -37.0]]]),
-        target: track3(f, [[0, [-0.8, 0, -43.0]], [CUT_04A, [-0.2, 0, -44.6]], [CUT_04B, [2.6, 0, -48.2]]]),
+        position: track3(f, [[0, [-1.2, 23, -31.5]], [CUT_04A, [0.6, 21, -35.0]], [CUT_04B, [2.6, 14, -42.0]]]),
+        target: track3(f, [[0, [-1.6, 0, -43.0]], [CUT_04A, [0.2, 0, -45.6]], [CUT_04B, [2.6, 0, -50.2]]]),
         fov: 50,
       }
-    : { position: track3(f - CUT_04B, [[0, [-4.8, 1.5, -47.2]], [n - CUT_04B, [-4.0, 1.35, -47.8]]]), target: [1.4, 0.5, -52.4], fov: 46 };
+    : { position: track3(f - CUT_04B, [[0, [-1.9, 1.05, -50.1]], [n - CUT_04B, [-1.5, 0.95, -50.5]]]), target: [1.5, 0.5, -52.4], fov: 46 };
   const showSub = f >= CUT_04A - 4;
   const s = subAt(a);
   return (
     <ShotCanvas post={POST}>
       <Camera cam={cam} />
-      <Look focus={[0, 0, -46]} radius={16} frame={f} rain={!overhead} />
+      <Look focus={[0, 0, -46]} radius={16} frame={f} rain={!overhead} haze={overhead ? false : undefined} />
       <Stadium frame={300 + f} excite={0.3} />
       <DashedPath points={ballPath(Math.min(a, A_CLEAR))} color="#FFD23F" width={overhead ? 0.38 : 0.12} dash={overhead ? 0.9 : 0.3} gap={overhead ? 0.55 : 0.2} />
       {showSub ? <DashedPath points={subPath(Math.min(a, 122))} color="#FF2E2E" width={overhead ? 0.38 : 0.12} dash={overhead ? 0.9 : 0.3} gap={overhead ? 0.55 : 0.2} /> : null}
-      <Play a={a} />
+      <Play a={a} rate={overhead ? 0.9 : 16 / (n - CUT_04B)} />
       {f >= CUT_04A ? <RingMarker x={s.p[0]} z={s.p[2]} radius={overhead ? 1.6 : 1.2} pulse={track(f, [[CUT_04A, 0], [CUT_04A + 8, 1, ease.out]])} width={overhead ? 0.22 : 0.12} /> : null}
     </ShotCanvas>
   );
@@ -366,13 +385,15 @@ const Shot05: React.FC = () => {
     armR: { root: [-35 * point, 0, -80 * point], mid: 5 },
     armL: { root: [-30, 0, 30 + 15 * Math.sin(f * 0.4)], mid: 60 },
   });
-  const cam: Cam = { position: [REF[0], REF[1], REF[2]], target: [REF[0] + 3, 1.52, REF[2] - track(f, [[0, 0.15], [n - 1, 0.05]])], fov: 50 };
+  const cam: Cam = { position: [REF[0], REF[1], REF[2]], target: [REF[0] + 3, 1.3, REF[2] - track(f, [[0, 0.15], [n - 1, 0.05]])], fov: 50 };
   return (
     <ShotCanvas post={POST}>
       <Camera cam={cam} />
       <Look focus={[1, 0, -40]} radius={10} frame={f} />
       <Stadium frame={500 + f} excite={0.9} />
-      <Humanoid spec={CAP_BLUE} position={[dist, 0, REF[2] + 0.1]} yaw={-90} pose={pose} expr={mouthAt(5, f)} hands={{ R: { pose: mixHand(HAND_POSES.relaxed, HAND_POSES.point, point) } }} />
+      <Subject>
+        <Humanoid spec={CAP_BLUE} position={[dist, 0, REF[2] + 0.1]} yaw={-90} pose={pose} expr={mouthAt(5, f)} hands={{ R: { pose: mixHand(HAND_POSES.relaxed, HAND_POSES.point, point) } }} />
+      </Subject>
     </ShotCanvas>
   );
 };
@@ -392,14 +413,16 @@ const Shot06: React.FC = () => {
     armR: { root: [-70, 0, -20 - 35 * wave], mid: 15 },
   });
   if (f < CUT_06) {
-    const dist = track(f, [[0, 2.2], [14, 1.65, ease.out], [CUT_06, 1.55]]);
-    const cam: Cam = { position: [REF[0], REF[1], REF[2]], target: [REF[0] - 3, 1.52, REF[2] + 0.1], fov: 50 };
+    const dist = track(f, [[0, 2.3], [14, 1.8, ease.out], [CUT_06, 1.7]]);
+    const cam: Cam = { position: [REF[0], REF[1], REF[2]], target: [REF[0] - 3, 1.25, REF[2] + 0.1], fov: 50 };
     return (
       <ShotCanvas post={POST}>
         <Camera cam={cam} />
         <Look focus={[-1, 0, -40]} radius={10} frame={f} />
         <Stadium frame={600 + f} excite={0.9} />
-        <Humanoid spec={CAP_RED} position={[-dist, 0, REF[2] - 0.1]} yaw={90} pose={redPose} expr={mouthAt(6, f)} hands={WAVE_HANDS} />
+        <Subject>
+          <Humanoid spec={CAP_RED} position={[-dist, 0, REF[2] - 0.1]} yaw={90} pose={redPose} expr={mouthAt(6, f)} hands={WAVE_HANDS} />
+        </Subject>
       </ShotCanvas>
     );
   }
@@ -412,8 +435,12 @@ const Shot06: React.FC = () => {
       <Camera cam={cam} />
       <Look focus={[0, 0, -41]} radius={10} frame={f} />
       <Stadium frame={600 + f} excite={0.9} />
-      <Humanoid spec={CAP_RED} position={[-1.05, 0, -40.6]} yaw={25} pose={redTwo} expr={mouthAt(6, f)} hands={WAVE_HANDS} />
-      <Humanoid spec={CAP_BLUE} position={[1.1, 0, -40.8]} yaw={-30} pose={bluePose} hands={{ L: { pose: HAND_POSES.open, twist: -60, bend: -25 }, R: { pose: HAND_POSES.open, twist: 60, bend: -25 } }} expr={{ mouth: 0.4 + 0.3 * Math.abs(Math.sin(f * 0.3)), brow: 25 }} />
+      <Subject k={0}>
+        <Humanoid spec={CAP_RED} position={[-1.05, 0, -40.6]} yaw={25} pose={redTwo} expr={mouthAt(6, f)} hands={WAVE_HANDS} />
+      </Subject>
+      <Subject k={1}>
+        <Humanoid spec={CAP_BLUE} position={[1.1, 0, -40.8]} yaw={-30} pose={bluePose} hands={{ L: { pose: HAND_POSES.open, twist: -60, bend: -25 }, R: { pose: HAND_POSES.open, twist: 60, bend: -25 } }} expr={{ mouth: 0.4 + 0.3 * Math.abs(Math.sin(f * 0.3)), brow: 25 }} />
+      </Subject>
     </ShotCanvas>
   );
 };
@@ -436,9 +463,9 @@ const Shot07: React.FC = () => {
         <Camera cam={camR} />
         <Look focus={[0, 0, -30]} radius={10} frame={f} />
         <Stadium frame={1000 + f} excite={0.6} />
-        <group>
+        <Subject>
           <Referee frame={f} ear={ear} yaw={-12 + nod} />
-        </group>
+        </Subject>
       </ShotCanvas>
     );
   }

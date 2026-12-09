@@ -20,7 +20,7 @@ export type HandPose = {
 
 export const HAND_POSES = {
   open: { curl: [0.04, 0.03, 0.05, 0.08], thumb: 0.05, spread: 1 },
-  relaxed: { curl: [0.25, 0.32, 0.38, 0.45], thumb: 0.25, spread: 0.35 },
+  relaxed: { curl: [0.25, 0.32, 0.38, 0.45], thumb: 0.38, spread: 0.35 },
   fist: { curl: [1, 1, 1, 1], thumb: 0.85, spread: 0 },
   /** Closed on a handle, thumb over the fingers. */
   grip: { curl: [0.92, 0.94, 0.96, 1], thumb: 1, spread: 0, thumbOver: true },
@@ -92,7 +92,7 @@ export const Hand: React.FC<{
   // the thumb sits on +X for a left hand seen from its back, -X for a right hand
   const s = side === "left" ? 1 : -1;
   // degrees: the root's fold, its swing away from the palm, then the two joints
-  const th = (pose as HandPose).thumbOver ? [-34, 20, -4, -8] : [-18 - 30 * pose.thumb, 52 - 34 * pose.thumb, -(10 + 40 * pose.thumb), -(12 + 45 * pose.thumb)];
+  const th = (pose as HandPose).thumbOver ? [-34, 20, -4, -8] : [-18 - 30 * pose.thumb, 40 - 22 * pose.thumb, -(10 + 40 * pose.thumb), -(12 + 45 * pose.thumb)];
   return (
     <group position={position} rotation={rotation ? (rotation.map((a) => a * D) as [number, number, number]) : undefined} scale={scale}>
       {/* palm: wider at the knuckles, a knuckle ridge on the back */}
@@ -107,12 +107,12 @@ export const Hand: React.FC<{
       ))}
       {/* thumb: out from the base of the palm, folding across it */}
       <group position={[s * 0.036, 0.018, -0.008]} rotation={[th[0] * D, 0, -s * th[1] * D]}>
-        <Toon geometry={geo.capsule(0.017, 0.03)} color={skin} position={[0, 0.022, 0]} outline={line} />
-        <group position={[0, 0.045, 0]} rotation={[th[2] * D, 0, s * 8 * D]}>
-          <Toon geometry={geo.capsule(0.0128, 0.022)} color={skin} position={[0, 0.017, 0]} outline={line} />
-          <group position={[0, 0.034, 0]} rotation={[th[3] * D, 0, 0]}>
-            <Toon geometry={geo.capsule(0.0118, 0.018)} color={skin} position={[0, 0.015, 0]} outline={line} />
-            <Toon geometry={geo.rbox(0.017, 0.017, 0.006, 0.003)} color={nail} position={[0, 0.02, 0.008]} outline={line * 0.5} />
+        <Toon geometry={geo.capsule(0.017, 0.026)} color={skin} position={[0, 0.02, 0]} outline={line} />
+        <group position={[0, 0.04, 0]} rotation={[th[2] * D, 0, s * 8 * D]}>
+          <Toon geometry={geo.capsule(0.0128, 0.019)} color={skin} position={[0, 0.0155, 0]} outline={line} />
+          <group position={[0, 0.031, 0]} rotation={[th[3] * D, 0, 0]}>
+            <Toon geometry={geo.capsule(0.0118, 0.015)} color={skin} position={[0, 0.0135, 0]} outline={line} />
+            <Toon geometry={geo.rbox(0.017, 0.016, 0.006, 0.003)} color={nail} position={[0, 0.018, 0.008]} outline={line * 0.5} />
           </group>
         </group>
       </group>

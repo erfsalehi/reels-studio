@@ -24,6 +24,10 @@ export const RULES = {
   defaultTailS: 0.8,
   /** After the pause of a voiced beat with hold_s: how early the next beat's picture starts before its first word. */
   holdLeadS: 0.2,
+  /** The key subject's height as a share of the frame, in most review frames of a shot (three route). */
+  subjectMinHeight: 1 / 3,
+  /** Share of the key subject's visible area that must lie inside the safe zone. */
+  subjectMinInside: 0.5,
   /** Delivery loudness. */
   lufs: -14,
   lufsTolerance: 1,

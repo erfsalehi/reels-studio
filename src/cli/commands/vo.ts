@@ -3,10 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RULES, scriptOf, ttsScriptOf, type ReelSpec, type Word } from "../../schema";
 import { modelDefaults } from "../../lib/env";
-import { ReelError } from "../../lib/errors";
+import { ReelError, UsageError } from "../../lib/errors";
 import { duration, ffmpeg, toWav48 } from "../../lib/ffmpeg";
 import { beatsGates, formatGate, gatesFailed, loadReelData, voGates } from "../../lib/gates";
 import { alignTextToTranscript } from "../../lib/align";
+import { estimateWordTimings, geminiKey, geminiSpeech, isGeminiTts } from "../../lib/gemini";
 import { OpenRouter, returnsWordTimings, type SpeechRequest } from "../../lib/openrouter";
 import { loadCaptions, loadReelSpec } from "../../lib/spec";
 import { readWav, spliceBeats, writeWav, type Retake } from "../../lib/splice";
@@ -15,7 +16,15 @@ import { beatTable, existingReel, logAsset, needPositional, parse, show, today }
 import { writeHolds, writeTiming } from "./timing";
 
 export const summary = "synthesise the voice-over from reel.yaml and derive captions + timing.json";
-const usage = "reel vo <slug> [--beats b1,b2] [--model M] [--voice V] [--dry-run]";
+const usage = "reel vo <slug> [--beats b1,b2] [--model M] [--voice V] [--provider openrouter|gemini] [--dry-run]";
+
+/** Which service makes the take: "auto" uses Google's API for a Gemini voice when GEMINI_API_KEY is set, OpenRouter otherwise. */
+export type VoiceProvider = "auto" | "openrouter" | "gemini";
+export function voiceProvider(flag: string | undefined, env: NodeJS.ProcessEnv = process.env): VoiceProvider {
+  const v = (flag ?? env.REEL_TTS_PROVIDER ?? "auto").toLowerCase();
+  if (v !== "auto" && v !== "openrouter" && v !== "gemini") throw new UsageError(`--provider (or REEL_TTS_PROVIDER) is "${v}"; use openrouter, gemini or auto`);
+  return v;
+}
 
 /** Silence between two speakers when beats have different voices. */
 export const SPEAKER_GAP_S = 0.15;
@@ -56,21 +65,44 @@ async function concatWithGaps(parts: string[], gap: number, out: string): Promis
   await ffmpeg([...inputs, "-filter_complex", graph, "-map", "[out]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", out]);
 }
 
+/** Who makes the take and who times it, for this model with the keys that are set. */
+export function voicePlan(api: OpenRouter, model: string, sttModel: string, provider: VoiceProvider = "auto"): { tts: "gemini" | "openrouter"; timing: string } {
+  if (provider === "gemini") {
+    if (!isGeminiTts(model)) throw new ReelError(`--provider gemini needs a Gemini voice model (google/gemini-…-tts); this one is ${model}`);
+    if (!geminiKey()) throw new ReelError("GEMINI_API_KEY is not set. Add it to .env in the repo root (see .env.example); get one at https://aistudio.google.com/apikey");
+  }
+  const tts = provider !== "openrouter" && isGeminiTts(model) && geminiKey() ? "gemini" : "openrouter";
+  if (tts === "openrouter") return { tts, timing: returnsWordTimings(model) ? "" : sttModel };
+  return { tts, timing: api.hasKey() ? sttModel : "the pauses in the audio (estimate)" };
+}
+
 /**
  * One TTS call to a 48 kHz WAV at `out`, with its word timings. Models that return timings (ElevenLabs) give
  * them in the same call; the rest (Gemini) are transcribed with word timestamps by `sttModel`, and those
  * times are aligned letter by letter onto the exact text sent, so the words kept are the script's own.
+ * With GEMINI_API_KEY set, a Gemini voice is made on Google's own API; if there is then no OpenRouter key
+ * to transcribe with, the words are timed from the pauses in the audio.
  */
-export async function synthesise(api: OpenRouter, req: SpeechRequest, out: string, sttModel: string): Promise<Word[]> {
-  if (returnsWordTimings(req.model)) {
+export async function synthesise(api: OpenRouter, req: SpeechRequest, out: string, sttModel: string, provider: VoiceProvider = "auto"): Promise<Word[]> {
+  const plan = voicePlan(api, req.model, sttModel, provider);
+  if (plan.tts === "gemini") {
+    const res = await geminiSpeech(req, geminiKey()!, api.request.bind(api));
+    await toWav48(res.audioBytes, out, res.pcm);
+    api.logCost("tts", `${req.model} (Gemini API)`, show(out), null);
+    if (!api.hasKey()) {
+      const audio = readWav(out);
+      return estimateWordTimings(req.input, audio.samples, audio.rate);
+    }
+  } else if (returnsWordTimings(req.model)) {
     const res = await api.speechWithTimestamps(req);
     await toWav48(res.audioBytes, out, res.pcm);
     api.logCost("tts", req.model, show(out), null);
     return res.words;
+  } else {
+    const res = await api.speech(req);
+    await toWav48(res.audioBytes, out, res.pcm);
+    api.logCost("tts", req.model, show(out), null);
   }
-  const res = await api.speech(req);
-  await toWav48(res.audioBytes, out, res.pcm);
-  api.logCost("tts", req.model, show(out), null);
   const heard = await api.transcribeWords(new Uint8Array(readFileSync(out)), "wav", sttModel);
   api.logCost("stt", sttModel, show(out), heard.cost);
   return alignTextToTranscript(req.input, heard.words);
@@ -79,7 +111,7 @@ export async function synthesise(api: OpenRouter, req: SpeechRequest, out: strin
 export async function run(argv: string[], client?: OpenRouter): Promise<number> {
   const { values, positionals } = parse(
     argv,
-    { beats: { type: "string" }, model: { type: "string" }, voice: { type: "string" }, "dry-run": { type: "boolean" } },
+    { beats: { type: "string" }, model: { type: "string" }, voice: { type: "string" }, provider: { type: "string" }, "dry-run": { type: "boolean" } },
     usage,
   );
   needPositional(positionals, 1, usage);
@@ -124,7 +156,9 @@ ${voiced}`);
     const api = client ?? new OpenRouter();
     const stt = d.sttModel;
     const runs = voiceRuns(spec, voice, spec.voice.instructions);
-    const how = returnsWordTimings(model) ? "" : ` (timed by ${stt})`;
+    const provider = voiceProvider(values.provider);
+    const plan = voicePlan(api, model, stt, provider);
+    const how = `${plan.tts === "gemini" ? " on the Gemini API" : ""}${plan.timing ? ` (timed by ${plan.timing})` : ""}`;
     mkdirSync(audioDir, { recursive: true });
     if (values.beats) {
       if (!existsSync(wav) || !existsSync(voWords)) throw new ReelError("--beats needs an existing voice-over: run `reel vo` without it first");
@@ -148,7 +182,7 @@ ${voiced}`);
         for (const [k, r] of groups.flatMap((beats) => voiceRuns({ beats }, voice, spec.voice.instructions)).entries()) {
           console.log(`[vo] ${model}, voice ${r.voice}: ${r.beats.map((b) => b.id).join(", ")} again${how}`);
           const part = join(tmp, `part_${k}.wav`);
-          const timed = await synthesise(api, { input: ttsScriptOf({ beats: r.beats }), model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt);
+          const timed = await synthesise(api, { input: ttsScriptOf({ beats: r.beats }), model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt, provider);
           const audio = readWav(part);
           if (audio.rate !== old.rate) throw new ReelError(`the new take is ${audio.rate} Hz, the old one ${old.rate} Hz`);
           const first = voicedBeats.indexOf(r.beats[0]);
@@ -162,7 +196,7 @@ ${voiced}`);
       }
     } else if (runs.length === 1) {
       console.log(`[vo] ${model}, voice ${runs[0].voice}, ${words} words${how}`);
-      const timed = await synthesise(api, { input: voiced, model, voice: runs[0].voice, instructions: runs[0].instructions, speed: spec.voice.speed }, wav, stt);
+      const timed = await synthesise(api, { input: voiced, model, voice: runs[0].voice, instructions: runs[0].instructions, speed: spec.voice.speed }, wav, stt, provider);
       writeFileSync(voWords, `${JSON.stringify(timed, null, 1)}\n`, "utf-8");
     } else {
       // One call per run of same-voice beats, joined with a short breath between speakers.
@@ -175,7 +209,7 @@ ${voiced}`);
           const input = ttsScriptOf({ beats: r.beats });
           console.log(`[vo] ${model}, voice ${r.voice}: ${r.beats.map((b) => b.id).join(", ")}${how}`);
           const part = join(tmp, `part_${k}.wav`);
-          const timed = await synthesise(api, { input, model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt);
+          const timed = await synthesise(api, { input, model, voice: r.voice, instructions: r.instructions, speed: spec.voice.speed }, part, stt, provider);
           const len = await duration(part);
           for (const w of timed) all.push({ ...w, start: round3(w.start + offset), end: round3(w.end + offset) });
           parts.push(part);
@@ -190,7 +224,7 @@ ${voiced}`);
     }
     writeHolds(dir, spec);
     const voices = [...new Set(runs.map((r) => r.voice))].map((v) => `"${v}"`).join(", ");
-    logAsset(dir, ["audio/vo.wav", `OpenRouter TTS ${model}, voice ${voices}${returnsWordTimings(model) ? "" : `, timed by ${stt}`}`, "generated", `narration${values.beats ? ` (beats ${values.beats} re-recorded)` : ""}, ${today()}`]);
+    logAsset(dir, ["audio/vo.wav", `${plan.tts === "gemini" ? "Gemini API" : "OpenRouter"} TTS ${model}, voice ${voices}${plan.timing ? `, timed by ${plan.timing}` : ""}`, "generated", `narration${values.beats ? ` (beats ${values.beats} re-recorded)` : ""}, ${today()}`]);
     console.log(`[vo] ${show(wav)} (${(await duration(wav)).toFixed(1)}s)`);
   }
 

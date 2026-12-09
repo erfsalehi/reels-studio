@@ -15,6 +15,8 @@ export const ease = {
   smooth: (t: number) => t * t * (3 - 2 * t),
   /** Overshoot then settle: pops and arrivals. */
   back: (t: number, s = 1.7) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2,
+  /** Wind up first: pulls back by `back` of the move over its first quarter, then goes: a kick, a throw, a jump. */
+  anticipate: (t: number, back = 0.14) => (t < 0.25 ? -back * Math.sin((t / 0.25) * Math.PI) : 1 - (1 - (t - 0.25) / 0.75) ** 3),
 } satisfies Record<string, Ease | ((t: number, s?: number) => number)>;
 
 export const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -48,6 +50,30 @@ export function track3(frame: number, keys: Key<Vec3>[]): Vec3 {
 /** Decaying wobble that starts at `at`: 0 before, `amount` peak, settles over ~`decay` frames. */
 export const wobble = (frame: number, at: number, amount: number, decay = 6, speed = 0.45) =>
   frame < at ? 0 : amount * Math.exp(-(frame - at) / decay) * Math.sin((frame - at) * speed * Math.PI);
+
+/**
+ * Squash (k < 1) or stretch (k > 1) along Y that keeps the volume: the scale for a thing that is hitting
+ * the ground or leaving it.
+ */
+export const squash = (k: number): Vec3 => [1 / Math.sqrt(k), k, 1 / Math.sqrt(k)];
+
+/** The scale of something that lands at `at`: flattened by `amount`, then springing back through a small stretch. 1 before. */
+export const landSquash = (frame: number, at: number, amount = 0.3, decay = 4.5): Vec3 =>
+  frame < at ? [1, 1, 1] : squash(1 - amount * Math.exp(-(frame - at) / decay) * Math.cos((frame - at) * 0.85));
+
+/** A decaying shake from frame `at`, `amp` metres at its start: add it to a camera position (or a prop) when something lands or hits. */
+export const shake = (f: number, at: number, amp: number): Vec3 =>
+  f < at ? [0, 0, 0] : [Math.sin((f - at) * 2.9) * amp * Math.exp(-(f - at) / 4), Math.cos((f - at) * 3.7) * amp * Math.exp(-(f - at) / 4), 0];
+
+/** Velocity (metres per frame) of a frame-pure position function, for Stretch (fx.tsx). */
+export const velocityOf = (at: (frame: number) => Vec3, frame: number): Vec3 => {
+  const a = at(frame - 0.5);
+  const b = at(frame + 0.5);
+  return [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+};
+
+/** Where a frame-pure position function was over the last `n` steps of `step` frames, newest first, for MotionTrail (fx.tsx). */
+export const trailOf = (at: (frame: number) => Vec3, frame: number, n = 5, step = 1): Vec3[] => Array.from({ length: n + 1 }, (_, i) => at(frame - i * step));
 
 /** Deterministic PRNG (mulberry32) for scattering props: same seed, same layout, every frame. */
 export function rng(seed: number): () => number {

@@ -69,15 +69,19 @@
   ],
   "overlays": [
     {
-      "type": "text",
-      "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۲",
+      "type": "scorebug",
       "from": 0,
       "frames": 226,
-      "y": 300,
-      "fontSize": 58,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "animate": "none"
+      "home": {
+        "name": "پرسپولیس",
+        "score": 0
+      },
+      "away": {
+        "name": "استقلال",
+        "score": 0
+      },
+      "clock": "۹۰+۲",
+      "y": 270
     },
     {
       "type": "text",
@@ -92,124 +96,83 @@
       "animate": "slam"
     },
     {
-      "type": "text",
-      "text": "بازپخش",
+      "type": "chip",
       "from": 388,
       "frames": 242,
-      "y": 290,
-      "fontSize": 58,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#FF4A4A",
-      "animate": "pop"
+      "text": "بازپخش",
+      "dot": "#FF3B3B",
+      "y": 300
     },
     {
-      "type": "text",
-      "text": "۱ · شوت",
+      "type": "steps",
       "from": 438,
       "frames": 192,
       "y": 400,
-      "fontSize": 70,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#FFD23F",
-      "animate": "pop"
+      "items": [
+        {
+          "text": "شوت",
+          "at": 0
+        },
+        {
+          "text": "ورود ذخیره",
+          "at": 37,
+          "color": "#FF5A5A"
+        },
+        {
+          "text": "دفع روی خط",
+          "at": 143,
+          "color": "#F4F1EA"
+        }
+      ]
     },
     {
-      "type": "text",
-      "text": "۲ · ورود ذخیره",
-      "from": 475,
-      "frames": 155,
-      "y": 510,
-      "fontSize": 70,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#FF4A4A",
-      "animate": "pop"
-    },
-    {
-      "type": "text",
-      "text": "۳ · دفع روی خط",
-      "from": 581,
-      "frames": 49,
-      "y": 620,
-      "fontSize": 70,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "animate": "pop"
-    },
-    {
-      "type": "text",
-      "text": "پرسپولیس ۰ – ۰ استقلال · ۹۰+۳",
+      "type": "scorebug",
       "from": 630,
       "frames": 205,
-      "y": 300,
-      "fontSize": 58,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "animate": "none"
+      "home": {
+        "name": "پرسپولیس",
+        "score": 0
+      },
+      "away": {
+        "name": "استقلال",
+        "score": 0
+      },
+      "clock": "۹۰+۳",
+      "y": 270
     },
     {
-      "type": "text",
-      "text": "VAR",
+      "type": "chip",
       "from": 835,
       "frames": 137,
-      "y": 360,
-      "fontSize": 84,
-      "font": "Montserrat",
+      "text": "VAR",
+      "font": "Bangers",
+      "direction": "ltr",
       "color": "#3BE7FF",
-      "animate": "pop"
+      "fontSize": 64,
+      "y": 360
     },
     {
-      "type": "text",
-      "text": "تصمیمت چیه؟",
+      "type": "choices",
       "from": 972,
       "frames": 292,
-      "y": 380,
-      "fontSize": 110,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#FFD23F",
-      "animate": "slam"
-    },
-    {
-      "type": "text",
-      "text": "A · گل برای استقلال (۰–۱)",
-      "from": 989,
-      "frames": 275,
-      "y": 620,
-      "fontSize": 62,
-      "width": 860,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#7FD8FF",
-      "animate": "pop"
-    },
-    {
-      "type": "text",
-      "text": "B · پنالتی برای استقلال + قرمز برای ذخیره",
-      "from": 997,
-      "frames": 267,
-      "y": 830,
-      "fontSize": 62,
-      "width": 860,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#FF9C9C",
-      "animate": "pop"
-    },
-    {
-      "type": "text",
-      "text": "C · ضربه آزاد غیرمستقیم + کارت زرد",
-      "from": 1016,
-      "frames": 248,
-      "y": 1040,
-      "fontSize": 62,
-      "width": 860,
-      "font": "Vazirmatn",
-      "direction": "rtl",
-      "color": "#B9F29A",
-      "animate": "pop"
+      "question": "تصمیمت چیه؟",
+      "options": [
+        {
+          "key": "A",
+          "text": "گل برای استقلال (۰–۱)",
+          "at": 17
+        },
+        {
+          "key": "B",
+          "text": "پنالتی برای استقلال + قرمز برای ذخیره",
+          "at": 25
+        },
+        {
+          "key": "C",
+          "text": "ضربه آزاد غیرمستقیم + کارت زرد",
+          "at": 44
+        }
+      ]
     }
   ],
   "sfx": [

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { geo, INK, Toon } from "./toon";
 import { rng } from "./motion";
+import { foldColor } from "./heroBody";
 
 /**
  * Comic-book head for Humanoid's "hero" proportions: a sculpted skull with a jaw and a square chin,
@@ -49,7 +50,7 @@ const skull = (x: number, y: number, z: number): [number, number, number] => {
 /** Hairline height (unit-sphere y) around the head. */
 const HAIRLINE: [number, number][] = [[0, 0.5], [30, 0.47], [62, 0.38], [76, 0.12], [86, -0.04], [94, 0.22], [112, 0.12], [150, -0.4], [180, -0.48]];
 /** Beard line: the beard grows below it. */
-const BEARD: [number, number][] = [[0, -0.62], [22, -0.52], [45, -0.26], [65, -0.02], [80, 0.06], [92, 0.1], [110, -0.3], [130, -1.2], [180, -1.2]];
+const BEARD: [number, number][] = [[0, -0.62], [22, -0.56], [45, -0.44], [62, -0.3], [76, -0.12], [86, 0.02], [92, 0.1], [102, -0.05], [116, -0.5], [130, -1.2], [180, -1.2]];
 
 type ShellKind = "skin" | "hair" | "beard";
 const shells = new Map<string, THREE.BufferGeometry>();
@@ -180,14 +181,20 @@ export const HeroFace: React.FC<HeroFaceProps> = ({ R, skin, hair, eyes = "#4B2E
             <Toon geometry={geo.sphere(0.019, 12)} color="#C8505C" outline={0} position={[0, -0.03 * sy * 0.55, 0.006]} scale={[1.3, 0.55, 0.6]} />
           </>
         ) : (
-          // a closed mouth: a frown when angry, a slight smile otherwise
-          <Toon
-            geometry={geo.torus(0.036, 0.0042, Math.PI * 0.42)}
-            color={INK}
-            outline={0}
-            position={[0, angry ? -0.034 : 0.022, 0]}
-            rotation={[0, 0, angry ? Math.PI / 2 - Math.PI * 0.21 : (3 * Math.PI) / 2 - Math.PI * 0.21]}
-          />
+          // a closed mouth: an inked line that turns down when angry and up otherwise, weighted at the corners, over a lower-lip shadow
+          <>
+            <Toon
+              geometry={geo.torus(0.05, 0.0046, Math.PI * 0.36)}
+              color={INK}
+              outline={0}
+              position={[0, angry ? -0.046 : 0.038, 0]}
+              rotation={[0, 0, (angry ? Math.PI / 2 : (3 * Math.PI) / 2) - Math.PI * 0.18]}
+            />
+            {[-1, 1].map((sx) => (
+              <Toon key={sx} geometry={geo.sphere(0.0062, 10)} color={INK} outline={0} position={[sx * 0.0268, -0.004, -0.001]} scale={[1.2, 0.9, 0.6]} />
+            ))}
+            {beard ? null : <Toon geometry={geo.capsule(0.003, 0.014)} color={foldColor(skin)} outline={0} position={[0, angry ? -0.02 : -0.027, 0.001]} rotation={[0, 0, Math.PI / 2]} />}
+          </>
         )}
       </group>
       {/* ears */}
@@ -200,6 +207,20 @@ export const HeroFace: React.FC<HeroFaceProps> = ({ R, skin, hair, eyes = "#4B2E
     </group>
   );
 };
+
+let lock: THREE.BufferGeometry | undefined;
+/** One tuft of hair: a blunt root swelling a third of the way up and drawn out to a point, along +Y, centred. */
+function lockGeo(): THREE.BufferGeometry {
+  if (!lock) {
+    const pts: THREE.Vector2[] = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      pts.push(new THREE.Vector2(Math.max(1e-4, 0.031 * Math.sin(Math.PI * t ** 0.62) ** 0.9), (t - 0.5) * 0.1));
+    }
+    lock = new THREE.LatheGeometry(pts, 12);
+  }
+  return lock;
+}
 
 const UP = new THREE.Vector3(0, 1, 0);
 const orient = (dir: THREE.Vector3): [number, number, number] => {
@@ -221,7 +242,7 @@ export const HeroHair: React.FC<{ R: number; color: string; style: "short" | "sl
       const c = Math.sqrt(Math.max(0, 1 - y * y));
       const n3 = new THREE.Vector3(c * Math.sin(th), y, c * Math.cos(th));
       const [X, Y, Z] = skull(n3.x, n3.y, n3.z);
-      const off = (front ? 0.13 : 0.08) + 0.1 * Math.max(0, y);
+      const off = (front ? 0.1 : 0.06) + 0.1 * Math.max(0, y);
       const p: [number, number, number] = [(X + n3.x * off) * R, (Y + n3.y * off) * R + R, (Z + n3.z * off) * R];
       const dir = front ? n3.clone().multiplyScalar(0.4).add(new THREE.Vector3(0.35, 1, 0.45)) : n3.clone().multiplyScalar(0.5).add(new THREE.Vector3(0.2, 0.35, -0.9));
       out.push({ p, rot: orient(dir), s: (front ? 1 : 0.8) * (0.85 + r() * 0.3) });
@@ -235,7 +256,7 @@ export const HeroHair: React.FC<{ R: number; color: string; style: "short" | "sl
         style === "curly" ? (
           <Toon key={i} geometry={geo.sphere(0.028, 12)} color={color} position={t.p} scale={t.s} outline={0.005} />
         ) : (
-          <Toon key={i} geometry={geo.cone(0.03, 0.07, 7)} color={color} position={t.p} rotation={t.rot} scale={[t.s, t.s, t.s * 0.55]} outline={0.005} />
+          <Toon key={i} geometry={lockGeo()} color={color} position={t.p} rotation={t.rot} scale={[t.s * 1.15, t.s, t.s * 0.7]} outline={0.005} />
         ),
       )}
     </group>

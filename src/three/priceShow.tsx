@@ -165,8 +165,7 @@ export const Street: React.FC<{ mood: Mood }> = ({ mood }) => (
 );
 
 // ---------------------------------------------------------------- motion and effects
-export const shake = (f: number, at: number, amp: number): Vec3 =>
-  f < at ? [0, 0, 0] : [Math.sin((f - at) * 2.9) * amp * Math.exp(-(f - at) / 4), Math.cos((f - at) * 3.7) * amp * Math.exp(-(f - at) / 4), 0];
+export { shake } from "./motion"; // moved to the shared motion maths
 export const plus = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 /** The buyer: the same man in every episode, the viewer's stand-in. */
 export const BUYER: HumanoidSpec = {

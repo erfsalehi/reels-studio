@@ -175,11 +175,120 @@ const TagOverlay = z.object({
   exitFrames: z.number().int().min(0).optional(),
 });
 
-export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay, TagOverlay]);
+/*
+ * Broadcast graphics (scorebug, chip, steps, choices): a sports package drawn in the comic look,
+ * flat colour, ink outlines and hard offset shadows. They share these fields. Timing is in global
+ * frames; frames inside an overlay (`at`) are counted from its `from`.
+ */
+const graphicBase = {
+  from: z.number().int().min(0),
+  frames,
+  /** A font the compositor has loaded (default Vazirmatn; a Latin label such as "VAR" suits Bangers). */
+  font: z.string().optional(),
+  /** Reading direction (default rtl). Sets which side things start from and whether numbers use Persian digits. */
+  direction: z.enum(["ltr", "rtl"]).optional(),
+  /** Frames at the end of `frames` used to pop the graphic out (default 0 = cut). */
+  exitFrames: z.number().int().min(0).optional(),
+};
+const localFrame = z.number().int().min(0);
+
+const ScoreTeam = z.object({
+  name: z.string().min(1),
+  /** Team slab colour (default red for home, blue for away). */
+  color: z.string().optional(),
+  /** A number is written in Persian digits when the direction is rtl. */
+  score: z.union([z.number().int().min(0), z.string().min(1)]),
+});
+
+/** Match score bug: home and away team slabs, the score, and an optional clock tab. */
+const ScoreBugOverlay = z.object({
+  type: z.literal("scorebug"),
+  ...graphicBase,
+  home: ScoreTeam,
+  away: ScoreTeam,
+  /** Match clock as shown, e.g. "۹۰+۲" or "88'". */
+  clock: z.string().optional(),
+  /** Centre x and top y in px (default: centred at the top of the safe zone). */
+  x: z.number().optional(),
+  y: z.number().optional(),
+  /** Team-name size in px (default 46); the whole bug shrinks if it would leave the safe width. */
+  fontSize: z.number().positive().optional(),
+});
+
+/** A badge ("بازپخش", "VAR", "LIVE") with an optional pulsing record dot. */
+const ChipOverlay = z.object({
+  type: z.literal("chip"),
+  ...graphicBase,
+  text: z.string().min(1),
+  /** Where the chip sits: x is its centre (or its left/right edge with `anchor`), y its vertical centre. */
+  x: z.number().optional(),
+  y: z.number().optional(),
+  anchor: z.enum(["left", "center", "right"]).optional(),
+  /** Fill (default ink #0E0B10) and text colour (default white, or ink on a light fill). */
+  color: z.string().optional(),
+  textColor: z.string().optional(),
+  /** Colour of a pulsing record dot before the text (none when absent). */
+  dot: z.string().optional(),
+  fontSize: z.number().positive().optional(),
+});
+
+/** A numbered list whose items pop in one after another and stay ("۱ · شوت", "۲ · …"). */
+const StepsOverlay = z.object({
+  type: z.literal("steps"),
+  ...graphicBase,
+  items: z
+    .array(
+      z.object({
+        text: z.string().min(1),
+        /** Frame (from the overlay's `from`) the item pops in. */
+        at: localFrame.default(0),
+        /** Number badge colour (default yellow #FFD23F). */
+        color: z.string().optional(),
+      }),
+    )
+    .min(1),
+  /** Top of the first row in px (default 400). Rows start on the reading side of the safe zone. */
+  y: z.number().optional(),
+  align: z.enum(["start", "center"]).optional(),
+  fontSize: z.number().positive().optional(),
+});
+
+/** Vote card: a question and answer cards (letter badge + wrapping text) that enter one by one. */
+const ChoicesOverlay = z.object({
+  type: z.literal("choices"),
+  ...graphicBase,
+  question: z.string().optional(),
+  options: z
+    .array(
+      z.object({
+        /** The letter on the badge: "A", "B", "C". */
+        key: z.string().min(1).max(3),
+        text: z.string().min(1),
+        at: localFrame.default(0),
+        /** Badge colour (default: yellow, cyan, pink, green in turn). */
+        color: z.string().optional(),
+      }),
+    )
+    .min(1)
+    .max(5),
+  /** Top of the question and bottom of the last card in px (defaults 290 and 1160, clear of the caption band). */
+  top: z.number().optional(),
+  bottom: z.number().optional(),
+  /** Option text size in px (default 58); shrinks, never below 56 unless nothing else fits, to fit the block. */
+  fontSize: z.number().positive().optional(),
+  /** Font for the letter badges (default Bangers). */
+  keyFont: z.string().optional(),
+});
+
+export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay, TagOverlay, ScoreBugOverlay, ChipOverlay, StepsOverlay, ChoicesOverlay]);
 export type Overlay = z.infer<typeof Overlay>;
 export type BidOverlay = z.infer<typeof BidOverlay>;
 export type TextOverlay = z.infer<typeof TextOverlay>;
 export type TagOverlay = z.infer<typeof TagOverlay>;
+export type ScoreBugOverlay = z.infer<typeof ScoreBugOverlay>;
+export type ChipOverlay = z.infer<typeof ChipOverlay>;
+export type StepsOverlay = z.infer<typeof StepsOverlay>;
+export type ChoicesOverlay = z.infer<typeof ChoicesOverlay>;
 
 /** A sound effect. `src` is a file in the reel folder, or `builtin:<name>` for one from @remotion/sfx. */
 export const Sfx = z.object({

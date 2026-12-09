@@ -5,33 +5,52 @@ import { ThreeCanvas } from "@remotion/three";
 import { HEIGHT, WIDTH } from "../schema/constants";
 import type { Vec3 } from "./motion";
 import { Post, type PostOptions } from "./post";
+import { MOODS, setComicMood, type ComicMood } from "./toon";
+import { Matte, matteMode } from "./matte";
 
 /**
  * The frame of a three.js shot: a 1080x1920 canvas with tone mapping off (`flat`), so a toon colour
  * renders as the hex that was picked, the same rule as reelkit's Standard view transform.
  * `post` runs the shot through src/three/post (AO, depth of field, bloom, grade, 2x supersampling);
- * leave it out for the plain render.
+ * leave it out for the plain render. Rendered with the input prop `matte: true` (the subject-size gate of
+ * `reel three --review`) the canvas shows only the shot's <Subject> meshes, white on black.
  */
 export const ShotCanvas: React.FC<{ children: React.ReactNode; shadows?: boolean; fog?: { color: string; near: number; far: number }; post?: PostOptions }> = ({
   children,
   shadows = true,
   fog,
   post,
-}) => (
-  <ThreeCanvas
-    width={WIDTH}
-    height={HEIGHT}
-    flat
-    shadows={shadows ? "percentage" : false}
-    gl={{ antialias: true, preserveDrawingBuffer: true }}
-    dpr={1}
-    camera={{ fov: 38, near: 0.1, far: 600, position: [0, 1.6, 6] }}
-  >
-    {fog ? <fog attach="fog" args={[fog.color, fog.near, fog.far]} /> : null}
-    {children}
-    {post ? <Post {...post} /> : null}
-  </ThreeCanvas>
-);
+}) => {
+  setComicMood(); // back to daylight; a <Mood> inside the shot sets its own
+  return (
+    <ThreeCanvas
+      width={WIDTH}
+      height={HEIGHT}
+      flat
+      shadows={shadows ? "percentage" : false}
+      gl={{ antialias: true, preserveDrawingBuffer: true }}
+      dpr={1}
+      camera={{ fov: 38, near: 0.1, far: 600, position: [0, 1.6, 6] }}
+    >
+      {fog ? <fog attach="fog" args={[fog.color, fog.near, fog.far]} /> : null}
+      {children}
+      {matteMode() ? <Matte /> : post ? <Post {...post} /> : null}
+    </ThreeCanvas>
+  );
+};
+
+/**
+ * The mood of a comic-look shot, put inside its ShotCanvas: how the light colours the two tones
+ * (a preset from MOODS, optionally with changes), and `haze`, a fade toward a colour with distance
+ * from the camera that pushes the background back and lets the subject stand out. Without a Mood a
+ * shot renders in "day".
+ *
+ *   <Mood mood="night" haze={{ color: "#0B1030", near: 14, far: 120 }} />
+ */
+export const Mood: React.FC<{ mood?: keyof typeof MOODS | (Partial<ComicMood> & { base?: keyof typeof MOODS }); haze?: { color: string; near: number; far: number } }> = ({ mood = "day", haze }) => {
+  setComicMood(typeof mood === "string" ? MOODS[mood] : { ...MOODS[mood.base ?? "day"], ...mood });
+  return haze ? <fog attach="fog" args={[haze.color, haze.near, haze.far]} /> : null;
+};
 
 /** Camera placed per frame from position + look-at target. fov is vertical, in degrees. */
 export const CameraRig: React.FC<{ position: Vec3; target: Vec3; fov?: number; roll?: number }> = ({ position, target, fov = 38, roll = 0 }) => {

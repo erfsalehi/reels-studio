@@ -73,6 +73,17 @@ in reel.yaml) return the audio and the word timings in one call and need no alig
 differ between the two families. Whisper (`scripts/transcribe.py`) remains only for timing a recorded
 human voice.
 
+With `GEMINI_API_KEY` in `.env`, a Gemini voice is made on Google's own API instead
+(`src/lib/gemini.ts`: `generateContent` on `gemini-3.8-flash-tts`, the script sent word for word and
+`voice.instructions` as `speech_metadata.style`). The word timings still come from the Scribe transcript
+when `OPENROUTER_API_KEY` is also set. With the Gemini key alone they are estimated from the audio: the
+longest pauses become the breaks between phrases and each word gets a share of its phrase in proportion
+to its letters, which is good to a few tenths of a second. The free tier allows only a few requests a
+minute, and a reel with several voices makes one request per run of same-voice beats. Both routes stay
+available: with both keys set the Gemini API is used by default, and `reel vo --provider openrouter`
+(or `REEL_TTS_PROVIDER=openrouter` in `.env`) sends the voice through OpenRouter instead;
+`--provider gemini` insists on Google's API and fails if its key is missing.
+
 To fix one line and keep the rest of an approved take, `reel vo <slug> --beats b1,b6` re-records only
 those beats and splices them in at the pauses (`src/lib/splice.ts`). When a name comes out wrong, mark it
 in the beat's `tts` (a sukun where a vowel must not be dropped or added: «پِرایْد») and say how it sounds in

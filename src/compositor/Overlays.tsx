@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { SAFE, type BidOverlay, type Overlay, type TagOverlay } from "../schema";
 import { getFont } from "./fonts";
+import { Chip, Choices, ScoreBug, Steps } from "./Graphics";
 import { Tag } from "./Layers";
 import { TextOverlay } from "./TextOverlay";
 
@@ -97,7 +98,21 @@ export const Overlays: React.FC<{ overlays: Overlay[] }> = ({ overlays }) => (
   <>
     {overlays.map((o, i) => (
       <Sequence key={i} from={o.from} durationInFrames={o.frames} name={`overlay ${i + 1} (${o.type})`} layout="none">
-        {o.type === "bid" ? <BidCounter o={o} /> : o.type === "tag" ? <TagPop o={o} /> : <TextOverlay o={o} />}
+        {o.type === "bid" ? (
+          <BidCounter o={o} />
+        ) : o.type === "tag" ? (
+          <TagPop o={o} />
+        ) : o.type === "scorebug" ? (
+          <ScoreBug o={o} />
+        ) : o.type === "chip" ? (
+          <Chip o={o} />
+        ) : o.type === "steps" ? (
+          <Steps o={o} />
+        ) : o.type === "choices" ? (
+          <Choices o={o} />
+        ) : (
+          <TextOverlay o={o} />
+        )}
       </Sequence>
     ))}
   </>

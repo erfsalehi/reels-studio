@@ -88,6 +88,26 @@ horizontal motion blur). A transition on the first shot is ignored.
   (where the tip lands, e.g. the top of a prop in a rendered shot), `color` (default `#D8402F`),
   `fontSize` (default 64), `exitFrames`. Use it to point at something in a `frames` shot.
 
+Broadcast graphics, drawn in the comic look (flat colour, ink outline, hard offset shadow). They share
+`font` (default Vazirmatn), `direction` (default `rtl`; numbers are then written in Persian digits) and
+`exitFrames`. Each shrinks to stay inside the safe width. Use these instead of a `text` overlay for a
+score, a badge, a list or a vote.
+
+- `scorebug`: `home` and `away` (`{ name, score, color }`, default red and blue), optional `clock`
+  ("۹۰+۲") on a tab under the score; `x` (centre), `y` (top; default the top of the safe zone),
+  `fontSize` (default 46). In `rtl` the home team is on the right. It drops in from above.
+- `chip`: a pill badge ("بازپخش", "VAR", "LIVE"); `text`, `x`/`y` with `anchor` (`left`, `center`,
+  `right`), `color` (default ink), `textColor`, `dot` (colour of a pulsing record dot), `fontSize`
+  (default 48). A Latin label suits `font: "Bangers"` with `direction: "ltr"`.
+- `steps`: a numbered list; `items` (`{ text, at, color }`, `at` = frames after `from` when the row
+  pops in), `y` (top of the first row, default 400), `align` (`start` = the reading side, or
+  `center`), `fontSize` (default 54).
+- `choices`: the vote card; `question`, `options` (`{ key, text, at, color }`, 1–5 of them, `key` is
+  the letter on the badge), `top`/`bottom` (default 290 and 1160, clear of the caption band),
+  `fontSize` (default 58; all cards share one size and shrink together so each fits in two lines),
+  `keyFont` (default Bangers). Cards slide in from the reading side; once all have landed the badges
+  pulse in turn.
+
 ### Captions
 
 `captions` is the word list (`{ text, start, end }` in seconds on the global timeline). Styles:
