@@ -9,7 +9,8 @@ next one.
 Handle ideas: `@davar.toei` · `@soot.e.akhar` (سوت آخر) · `@darbi.davar`
 
 All 36 rulings below were checked against the **IFAB Laws of the Game 2026/27** on theifab.com
-(2026-12-06). The Laws change every 1 July: re-check any episode that airs after July 2027.
+(2026-12-06), and re-checked line by line against the Law text, the two new protocols (throw-in and
+goal-kick countdown; off-field treatment) and IFAB's own FAQ answers on 2026-12-10. The Laws change every 1 July: re-check any episode that airs after July 2027.
 
 ---
 
@@ -21,13 +22,22 @@ All 36 rulings below were checked against the **IFAB Laws of the Game 2026/27** 
 | 4–7 s | **Hook** | Scoreboard bug «پرسپولیس ۱ – ۱ استقلال · ۹۰+۴», crowd roar, your hand on the whistle. Caption: «دربی. دقیقه‌ی نود. همه چشم‌شون به توئه.» |
 | 7–30 s | **The incident** | Toon 3D on the reusable stadium set. Slow-motion at the key touch. Replay with dashed ball path, numbered steps (۱، ۲، ۳), red circle on the culprit. |
 | 30–38 s | **Pressure** | Players surrounding you, the VAR voice in your ear (waveform), both benches shouting. Watch shows ۹۰+۵. |
-| 38–45 s | **Vote card** | «تصمیمت چیه؟» Three coloured options, each with the scoreline it produces. «کامنت کن A، B یا C — جواب، قسمت بعد.» |
+| 38–45 s | **Vote card** | Three coloured options, each with the scoreline it produces. The spoken close is fixed: one short question for the episode, then «کامنت کن A، B یا C. جواب، قسمت بعد.» |
 
 Rules for writers:
 
 - Every option must be something a smart fan would actually pick. One option is "what TV
   pundits would say", one is the literal Law, one is the "common sense" answer.
-- The **wrong** options must look reasonable; the twist is the point.
+- The **wrong** options must look reasonable; the twist is the point. No filler: an option that
+  only restates another one ("offside" next to "indirect free kick"), or that nobody would argue
+  for, is replaced. Good wrong answers come from the old Law, from a previous episode's ruling
+  applied where it doesn't fit, or from what one of the captains is shouting.
+- **Answer key:** over the 36 episodes each letter is correct 12 times and never more than twice
+  in a row (see the key under "The 36 episodes"). A new episode takes the letter the key gives it;
+  reorder the options to fit, don't change the ruling.
+- **The close is always the same**, so it becomes the channel's signature: one short question
+  that is the episode's own, then «کامنت کن A، B یا C. جواب، قسمت بعد.» (the wording episodes 1
+  and 2 were produced with).
 - The verdict always shows the Law number (credibility card, like the reference reel's "LAW 5").
 - Rotate which team benefits. Track it: by episode 36 each club should be "robbed" about equally,
   or one fan base will decide the channel is biased.
@@ -64,7 +74,10 @@ The full direction lines are in [`reel.yaml`](reel.yaml); change a voice there, 
 ## The 36 episodes
 
 Format: **situation** → options → ✅ correct decision → Law → twist.
-"قرمز" = پرسپولیس, "آبی" = استقلال. The option order is shuffled so A is not always right.
+"قرمز" = پرسپولیس, "آبی" = استقلال.
+
+Answer key, episodes 1–36 (A 12 · B 12 · C 12, no letter more than twice in a row):
+`BACA BBCB CAAC · BACA ABCC ABBA · CBAC BCAB ACBC`
 
 **Full scripts:** [`episodes/01-nimkat-roo-khat.md`](episodes/01-nimkat-roo-khat.md) … `episodes/36-masdoom-ajool.md`.
 Each has the Law paraphrase checked against the IFAB Laws of the Game 2026/27, a real case where
@@ -93,7 +106,7 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۴. هوادار خورد ولی رفت تو
 همون هوادار، ولی فقط توپ رو لمس می‌کنه و توپ باز هم وارد دروازه می‌شه.
-- A: گل قبوله · B: گل مردوده، توپ دوستانه · C: گل مردوده، تکرار ضربه
+- A: گل قبوله · B: گل مردوده، توپ دوستانه · C: گل مردوده، ضربه آزاد غیرمستقیم برای پرسپولیس
 - ✅ **A.** Same rule as ep. 2: ball going in, interference didn't stop a defender, interference not by the attacking team → goal.
 - Law 3.7
 
@@ -112,8 +125,8 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۷. سوت از سکو
 یه هوادار تو سکوها با سوت می‌زنه. مدافع‌های پرسپولیس فکر می‌کنن تو سوت زدی و وایمیستن. مهاجم استقلال ادامه می‌ده و گل می‌زنه.
-- A: گل قبوله، سوت داور نبوده · B: گل مردوده، توپ دوستانه · C: گل مردوده، ضربه آزاد برای پرسپولیس
-- ✅ **B.** A spectator's whistle that interferes with play → stop, restart with a dropped ball.
+- A: گل قبوله، سوت داور نبوده · B: گل مردوده، ضربه آزاد غیرمستقیم برای پرسپولیس · C: گل مردوده، توپ دوستانه
+- ✅ **C.** A spectator's whistle that interferes with play → stop, restart with a dropped ball.
 - Law 5 (outside interference)
 
 ### ۸. اوت به گل
@@ -124,14 +137,14 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۹. دروازه‌بان پرتاب‌کن
 دروازه‌بان استقلال توپ رو با دست از محوطه‌ی خودش پرت می‌کنه؛ توپ تا آن‌سر زمین می‌ره و از روی دروازه‌بان پرسپولیس وارد گل می‌شه.
-- A: گل · B: ضربه دروازه برای پرسپولیس · C: کرنر برای استقلال
-- ✅ **B.** If the goalkeeper throws the ball directly into the opponents' goal, a goal kick is awarded.
+- A: گل · B: هند حساب می‌شه، ضربه آزاد برای پرسپولیس · C: ضربه دروازه برای پرسپولیس
+- ✅ **C.** If the goalkeeper throws the ball directly into the opponents' goal, a goal kick is awarded.
 - Law 10.1
 - Twist: had he **kicked** it out of his hands (drop-kick), it's a goal.
 
 ### ۱۰. دروازه‌بان دست‌لرزان
 دروازه‌بان پرسپولیس می‌خواد توپ رو با دست بده به مدافع، توپ از دستش لیز می‌خوره و می‌ره تو دروازه‌ی خودش.
-- A: گل برای استقلال · B: کرنر برای استقلال · C: توپ دوستانه
+- A: گل برای استقلال · B: کرنر برای استقلال · C: گل نیست، ضربه دروازه برای پرسپولیس
 - ✅ **A.** The throw rule only covers the **opponents'** goal; the ball wholly crossed his own line, so it's a goal.
 - Law 10.1
 
@@ -159,7 +172,7 @@ The summaries below are the outline; where they differ, the episode file wins.
 - A: گل قبوله · B: تکرار پنالتی · C: ضربه آزاد غیرمستقیم برای پرسپولیس
 - ✅ **A.** The kick only has to go forward; the kicker can't touch it again until someone else does. A team-mate who stayed outside the area until the kick can run in and score.
 - Law 14.1
-- Twist: tapped **sideways or backwards** → indirect free kick, goal or not.
+- Twist: tapped **backwards** → indirect free kick, goal or not.
 
 ### ۱۵. فریب آخر
 پنالتی‌زن پرسپولیس دویدنش رو کامل می‌کنه، کنار توپ می‌ایسته، دروازه‌بان شیرجه می‌زنه، بعد آروم توپ رو می‌زنه گوشه‌ی دیگه.
@@ -169,14 +182,14 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۱۶. پنالتی در وقت اضافه
 ۹۰+۸، سوت پایان باید زده بشه ولی پنالتی برای استقلاله. توپ به تیرک می‌خوره، برمی‌گرده به کمر دروازه‌بان و می‌ره تو گل.
-- A: گل · B: نه، بازی تموم شده بود · C: تکرار پنالتی
+- A: گل، و سوت پایان · B: گل نیست؛ بعد از تیرک، ضربه تموم شده · C: گل، ولی بازی با ضربه‌ی شروع ادامه داره
 - ✅ **A.** Time is extended until the penalty is completed. A rebound off the post and the goalkeeper is still part of the kick.
 - Law 14.1
 - Twist: if the rebound had gone back to the kicker and he scored → no goal; once any player other than the defending goalkeeper plays it, the kick is over and so is the match.
 
 ### ۱۷. گل با جوراب
 کفش مهاجم پرسپولیس تو یه درگیری اتفاقی از پاش درمیاد. یه ثانیه بعد با همون پای بی‌کفش گل می‌زنه.
-- A: گل قبوله · B: گل مردوده، ضربه آزاد غیرمستقیم · C: گل مردوده، کارت زرد
+- A: گل قبوله، بدون کارت · B: گل مردوده، ضربه آزاد غیرمستقیم برای استقلال · C: گل قبوله + کارت زرد برای بازی بدون کفش
 - ✅ **A.** A boot lost accidentally must be replaced by the next stoppage; if the player scores before that, the goal is awarded.
 - Law 4
 
@@ -189,8 +202,8 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۱۹. پای سرمربی
 وینگر پرسپولیس کنار خط با توپ می‌دوه. سرمربی استقلال از کادر فنی پاش رو دراز می‌کنه و وینگر رو زمین می‌زنه.
-- A: اوت برای پرسپولیس · B: ضربه آزاد مستقیم برای پرسپولیس + اخراج سرمربی · C: فقط اخطار به سرمربی
-- ✅ **B.** A team official interfering with an opponent → direct free kick (on the boundary line nearest the spot if it happened off the field). Entering/interfering with an opposing player is a sending-off for team officials.
+- A: توپ دوستانه + اخراج سرمربی · B: اوت برای پرسپولیس + کارت زرد سرمربی · C: ضربه آزاد مستقیم برای پرسپولیس + اخراج سرمربی
+- ✅ **C.** A team official interfering with an opponent → direct free kick (on the boundary line nearest the spot if it happened off the field). Entering/interfering with an opposing player is a sending-off for team officials.
 - Law 3.7, Law 12.4 (team officials), Law 12.5
 
 ### ۲۰. دعوای خودی‌ها
@@ -201,8 +214,8 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۲۱. خطا بیرون از زمین
 مهاجم پرسپولیس و مدافع استقلال در رقابت سرعت، هر دو از خط دروازه بیرون می‌رن (پشت محوطه‌ی جریمه). مدافع اونجا، بیرون از زمین، مهاجم رو زمین می‌زنه.
-- A: هیچی، بیرون از زمین بوده · B: ضربه آزاد روی خط · C: پنالتی برای پرسپولیس
-- ✅ **C.** An offence by a player against an opponent off the field while the ball is in play → free kick on the nearest boundary line; for a direct free kick offence inside the offender's penalty area that becomes a **penalty**.
+- A: پنالتی برای پرسپولیس · B: فقط کارت برای مدافع؛ بازی با توپ دوستانه شروع می‌شه · C: هیچی؛ بیرون از زمین خطا حساب نیست
+- ✅ **A.** An offence by a player against an opponent off the field while the ball is in play → free kick on the nearest boundary line; for a direct free kick offence inside the offender's penalty area that becomes a **penalty**.
 - Law 12.5
 
 ### ۲۲. مدافع زرنگ
@@ -219,14 +232,14 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۲۴. مهاجم توی تور
 یه مهاجم استقلال بعد از یه برخورد، داخل دروازه (پشت خط) نشسته. هم‌تیمیش شوت می‌زنه و توپ از کنارش وارد گل می‌شه؛ دروازه‌بان هم دیدش رو از دست نداده.
-- A: گل قبوله · B: آفساید · C: ضربه آزاد غیرمستقیم برای پرسپولیس
+- A: گل قبوله · B: آفساید، گل مردود · C: گل قبوله + کارت زرد برای مهاجمِ توی دروازه
 - ✅ **A.** An attacker stationary inside the goal as the ball goes in → goal, unless he commits an offside offence (e.g. blocks the keeper's view) or a foul.
 - Law 11.4
 
 ### ۲۵. ترفند سر
 مدافع پرسپولیس توپ رو با پا بالا می‌زنه و با سر به دروازه‌بانش برمی‌گردونه. دروازه‌بان با دست می‌گیره.
-- A: ادامه‌ی بازی، با سر بوده · B: ضربه آزاد غیرمستقیم برای استقلال + کارت زرد مدافع · C: پنالتی
-- ✅ **B.** A deliberate trick to get round the back-pass rule → indirect free kick and a caution, whether or not the keeper handles it.
+- A: ادامه‌ی بازی؛ با سر آزاده · B: ضربه آزاد غیرمستقیم برای استقلال، بدون کارت · C: ضربه آزاد غیرمستقیم برای استقلال + کارت زرد مدافع
+- ✅ **C.** A deliberate trick to get round the back-pass rule → indirect free kick and a caution, whether or not the keeper handles it.
 - Law 12.2, Law 12.4
 
 ### ۲۶. توپ ترکید
@@ -238,15 +251,15 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۲۷. دوازده نفر
 پرسپولیس گل می‌زنه. قبل از شروع مجدد، داور چهارم می‌گه یه ذخیره بدون اینکه بازیکن تعویضی بیرون بره وارد شده — و پاس گل رو همون داده.
-- A: گل قبوله · B: گل مردوده، ضربه آزاد مستقیم برای استقلال · C: گل مردوده، توپ دوستانه
-- ✅ **B.** Extra person of the scoring team who interfered → goal disallowed, direct free kick from the extra person's position.
+- A: گل مردوده، ضربه آزاد مستقیم برای استقلال · B: گل مردوده، توپ دوستانه · C: گل قبوله؛ اشتباه از داور چهارم بوده
+- ✅ **A.** Extra person of the scoring team who interfered → goal disallowed, direct free kick from the extra person's position.
 - Law 3.9
 - Twist: if the extra man just stood there and did nothing → goal stands. If you only find out **after the kick-off** → the goal can't be cancelled; report it to the federation.
 
 ### ۲۸. ضربه دروازه و باد
 باد شدید آزادی. ضربه دروازه‌ی دروازه‌بان استقلال تو هوا برمی‌گرده و بدون لمس کسی می‌ره تو دروازه‌ی خودش.
-- A: گل برای پرسپولیس · B: کرنر برای پرسپولیس · C: تکرار ضربه دروازه
-- ✅ **B.** If a goal kick enters the kicker's own goal directly → corner kick to the opponents.
+- A: گل برای پرسپولیس · B: تکرار ضربه دروازه · C: کرنر برای پرسپولیس
+- ✅ **C.** If a goal kick enters the kicker's own goal directly → corner kick to the opponents.
 - Law 16
 
 ### ۲۹. توپ دوستانه‌ی طلایی
@@ -257,14 +270,14 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۳۰. ده به یازده
 بازی به پنالتی کشیده. استقلال یه اخراجی داشته و ۱۰ نفره است، پرسپولیس ۱۱ نفر.
-- A: پرسپولیس با ۱۱ نفر می‌زنه · B: پرسپولیس باید یه نفر رو کنار بذاره · C: استقلال می‌تونه یه ذخیره بیاره
-- ✅ **B.** The team with more players must reduce to the same number and name who is excluded. (Yes — they get to drop their worst penalty taker.)
+- A: یازده به ده؛ هر یازده نفر پرسپولیس می‌زنن · B: پرسپولیس یه نفر رو کنار می‌ذاره؛ داور انتخاب می‌کنه کی · C: پرسپولیس یه نفر رو کنار می‌ذاره؛ خودش انتخاب می‌کنه کی
+- ✅ **C.** The team with more players must reduce to the same number and name who is excluded. (Yes — they get to drop their worst penalty taker.)
 - Law 10.3
 
 ### ۳۱. دروازه‌بان مصدوم در پنالتی‌ها
 وسط پنالتی‌ها، دروازه‌بان پرسپولیس مصدوم می‌شه. همه‌ی تعویض‌ها انجام شده.
-- A: پرسپولیس باید با یه بازیکن زمین بره تو دروازه · B: بازیکنی که برای برابر شدن کنار گذاشته شده می‌تونه بیاد · C: هر دو، بسته به شرایط
-- ✅ **C.** An injured keeper may be replaced by a player excluded to equalise numbers (or by a named substitute if subs remain). If neither exists, any eligible player may change places with the goalkeeper.
+- A: شماره‌ی ۱۸ که کنار گذاشته شده می‌تونه بیاد تو دروازه · B: فقط یکی از بازیکن‌های داخل زمین می‌تونه بره تو دروازه · C: دروازه‌بان ذخیره از نیمکت میاد؛ مصدومیت دروازه‌بان استثناست
+- ✅ **A.** An injured keeper may be replaced by a player excluded to equalise numbers, or by a named substitute if subs remain (here all five are used, so no bench keeper). If neither exists, any eligible player may change places with the goalkeeper.
 - Law 10.3
 
 ### ۳۲. اخراج در گرم‌کردن
@@ -281,8 +294,8 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۳۴. کرنر نامرئی
 کرنرزن پرسپولیس فقط نوک پاش رو به توپ می‌زنه و دور می‌شه. هم‌تیمیش توپ رو برمی‌داره و دریبل‌زنان تا دروازه می‌ره و گل می‌زنه؛ استقلالی‌ها فکر می‌کردن کرنر هنوز زده نشده.
-- A: گل · B: تکرار کرنر · C: ضربه آزاد غیرمستقیم برای استقلال
-- ✅ **A.** The ball is in play when it is kicked and clearly moves. If it really moved, it's live — a trick, but a legal one.
+- A: تکرار کرنر؛ کرنر زده نشده بود · B: ضربه آزاد غیرمستقیم برای استقلال · C: گل قبوله
+- ✅ **C.** The ball is in play when it is kicked and clearly moves. If it really moved, it's live — a trick, but a legal one.
 - Law 17
 
 ### ۳۵. پنج ثانیه
@@ -293,8 +306,8 @@ The summaries below are the outline; where they differ, the episode file wins.
 
 ### ۳۶. مصدوم عجول
 مهاجم پرسپولیس کف زمین می‌افته، بازی برای درمان قطع می‌شه. بعد از شروع مجدد، فوراً می‌خواد برگرده تو زمین چون حمله‌ی خطرناکی در جریانه.
-- A: با اجازه‌ی داور فوراً برمی‌گرده · B: باید یک دقیقه بعد از شروع مجدد صبر کنه · C: تا توقف بعدی نمی‌تونه برگرده
-- ✅ **B.** A player whose injury stopped or delayed play must leave and may only come back one minute after play restarts (with permission, from the touchline while the ball is in play).
+- A: تا توقف بعدی نمی‌تونه برگرده · B: با اجازه‌ی داور فوراً برمی‌گرده · C: باید یک دقیقه بعد از شروع مجدد صبر کنه
+- ✅ **C.** A player whose injury stopped or delayed play must leave and may only come back one minute after play restarts (with permission, from the touchline while the ball is in play).
 - Law 5
 
 ---

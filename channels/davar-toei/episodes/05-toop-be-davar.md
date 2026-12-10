@@ -33,7 +33,7 @@ SCREEN: Red players celebrating at the corner flag; blue players surrounding you
 
 ### b5 · vote (≈8 s)
 TEXT: «A · گل قبوله، داور جزو زمینه» «B · گل مردود، توپ دوستانه» «C · گل مردود، ضربه دروازه»
-VO: «تو زدی، یا اون زد؟ تصمیمت چیه؟»
+VO: «تو زدی، یا اون زد؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens ep 06)
 

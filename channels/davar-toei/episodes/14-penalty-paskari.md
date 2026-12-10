@@ -9,7 +9,7 @@
 ## Facts
 
 - **Law 14.1:** the penalty kicker must kick the ball **forward** (a backheel is fine if the ball moves forward) and can't touch it again until another player has. Team-mates must stay outside the penalty area, behind the penalty mark, until the ball is kicked.
-- **Law 14.2:** kicked backwards → indirect free kick to the defending team, whether or not a goal is scored.
+- **Law 14.2:** kicked backwards → indirect free kick to the defending team, whether or not a goal is scored. (A kick that goes exactly sideways is also not "forward", but the Law lists only *backwards* for the automatic free kick; sideways is an ordinary kicker offence: retake if it goes in, indirect free kick if it doesn't. Keep "sideways" out of the narration.)
 - **Real cases (fact cards):** Johan Cruyff and Jesper Olsen, Ajax v Helmond Sport, 5 Dec 1982. Lionel Messi and Luis Suárez, Barcelona 6–1 Celta Vigo, Feb 2016.
 
 ## Script
@@ -32,9 +32,9 @@ VO (کاپیتان آبی): «کجای قانون نوشته باید شوت ب�
 
 ### b5 · vote (≈8 s)
 TEXT: «A · گل، ۲–۳» «B · تکرار پنالتی» «C · ضربه آزاد غیرمستقیم برای پرسپولیس»
-VO: «پنالتی دو نفره. قبوله؟»
+VO: «پنالتی دو نفره. قبوله؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens ep 15)
 
-VO: «{A%} درصدتون گفتید گل؛ درسته. پنالتی فقط باید رو به جلو زده بشه. یوهان کرایف سال ۱۹۸۲ همین کار رو کرد، مسی و سوارز سال ۲۰۱۶. ولی اگه توپ رو به عقب یا کاملاً کناری بزنی؟ ضربه آزاد غیرمستقیم برای حریف.»
+VO: «{A%} درصدتون گفتید گل؛ درسته. پنالتی فقط باید رو به جلو زده بشه. یوهان کرایف سال ۱۹۸۲ همین کار رو کرد، مسی و سوارز سال ۲۰۱۶. ولی اگه توپ رو به عقب بزنی؟ ضربه آزاد غیرمستقیم برای حریف، گل بشه یا نشه.»
 TEXT: «جواب درست: A · قانون ۱۴.۱» + fact cards «آژاکس ۱۹۸۲» «بارسلونا ۲۰۱۶»

@@ -32,7 +32,7 @@ SCREEN: The extra ball being kicked off by a ball boy.
 
 ### b5 · vote (≈8 s)
 TEXT: «A · پنالتی برای استقلال» «B · توپ دوستانه» «C · گل برای استقلال»
-VO: «توپ دوم، شوت گل، دقیقه‌ی ۶۱. A، B یا C؟»
+VO: «توپ دوم، شوت گل. تصمیمت؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens ep 07)
 

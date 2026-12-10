@@ -20,7 +20,7 @@ VO (گزارشگر): «دروازه‌بان پرسپولیس توپ رو گرف
 
 ### b2 · the countdown (≈7 s)
 SCREEN: Your hand rises; fingers fold one by one: ۵… ۴… ۳… ۲… ۱. On-screen timer counts up to ۹.
-VO: «سه ثانیه. پنج. دستت رو بالا می‌بری. هفت. هشت. نه.»
+VO: «سه ثانیه. دستت رو بالا می‌بری. پنج. هفت. هشت. نه.»
 
 ### b3 · release (≈3 s)
 SCREEN: He finally kicks it long. Blue players are already screaming at you.
@@ -32,7 +32,7 @@ VO (VAR): «زمان کنترل: نه ثانیه. تصمیم با خودته.»
 
 ### b5 · vote (≈8 s)
 TEXT: «A · ضربه آزاد غیرمستقیم برای استقلال تو محوطه» «B · کارت زرد و ادامه» «C · کرنر برای استقلال»
-VO: «دقیقه‌ی آخر، نه ثانیه. چی می‌دی؟»
+VO: «دقیقه‌ی آخر، نه ثانیه. چی می‌دی؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens ep 13)
 

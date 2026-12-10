@@ -100,7 +100,7 @@ beats:
     route: three
     cast: [ref]
   - id: b6
-    vo: "تصمیمت چیه؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    vo: "تصمیمت چیه؟ کامنت کن A، B یا C. جواب، قسمت بعد."   # the question is the episode's own; the rest is the fixed channel close
     on_screen: "Vote card; the three options slide in"
     emphasis: ["تصمیمت"]
     route: three

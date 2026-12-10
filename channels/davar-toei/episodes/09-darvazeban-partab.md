@@ -12,6 +12,7 @@
 - **Law 10.1:** if the goalkeeper throws the ball directly into the opponents' goal, a goal kick is awarded.
 - **History (fact card):** this was added in 2019/20. Before that a goalkeeper's throw that went straight in counted.
 - A goalkeeper who **kicks** the ball (drop-kick, punt) can score directly.
+- **Why option B is wrong (for the pinned comment):** Law 12.1 does say it is a handball offence to score in the opponents' goal directly from the hand/arm, "including by the goalkeeper". But a goalkeeper handling inside their own penalty area commits no handball offence, and Law 10.1 names the restart for this exact case: goal kick. No free kick.
 
 ## Script
 
@@ -32,10 +33,10 @@ VO (کاپیتان آبی): «دروازه‌بانه، تو محوطه‌اش �
 VO (کاپیتان قرمز): «با دست گل زده! این دیگه والیباله!»
 
 ### b5 · vote (≈8 s)
-TEXT: «A · گل، ۱–۱» «B · ضربه دروازه برای پرسپولیس» «C · کرنر برای استقلال»
-VO: «دقیقه‌ی ۹۰+۳. گل تساوی، با دست دروازه‌بان. قبوله؟»
+TEXT: «A · گل، ۱–۱» «B · هند حساب می‌شه، ضربه آزاد برای پرسپولیس» «C · ضربه دروازه برای پرسپولیس»
+VO: «گل تساوی، با دست دروازه‌بان. قبوله؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens ep 10)
 
-VO: «{B%} درصدتون گفتید ضربه دروازه. درسته. اگه دروازه‌بان توپ رو با دست مستقیم بندازه تو دروازه‌ی حریف، ضربه دروازه است. این قانون از ۲۰۱۹ اومده؛ قبلش گل حساب می‌شد. ولی اگه همون توپ رو با پا شوت کنه، گله.»
-TEXT: «جواب درست: B · قانون ۱۰.۱ (از ۲۰۱۹)»
+VO: «{C%} درصدتون گفتید ضربه دروازه. درسته. اگه دروازه‌بان توپ رو با دست مستقیم بندازه تو دروازه‌ی حریف، ضربه دروازه است. این قانون از ۲۰۱۹ اومده؛ قبلش گل حساب می‌شد. ولی اگه همون توپ رو با پا شوت کنه، گله.»
+TEXT: «جواب درست: C · قانون ۱۰.۱ (از ۲۰۱۹)»

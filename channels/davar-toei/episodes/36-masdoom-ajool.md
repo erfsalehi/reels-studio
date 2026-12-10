@@ -8,7 +8,7 @@
 
 ## Facts
 
-- **Law 5.3:** an injured player may not be treated on the field. If an injury stops play or delays the restart, the player must leave and may only come back **one minute after play has restarted**; if the ball is in play, re-entry is from the touchline (with the referee's permission). There are exceptions: e.g. a goalkeeper, players who collided with each other, or when the opponent who injured them is cautioned or sent off.
+- **Law 5.3:** an injured player may not be treated on the field. If an injury stops play or delays the restart, the player must leave and may only come back **one minute after play has restarted**; if the ball is in play, re-entry is from the touchline (with the referee's permission). Exceptions (Off-field treatment and assessment protocol): an injured goalkeeper, a goalkeeper and an outfield player who collided, players **of the same team** who collided, a severe injury (head, cardiac), an injury from a physical offence for which the opponent is cautioned or sent off, and the player who will take an awarded penalty.
 - **Law 3.8 / 12.4:** re-entering without permission → caution; if they interfere, direct free kick.
 
 ## Script
@@ -30,10 +30,10 @@ VO (سرمربی قرمز): «داور! اجازه بده بیاد! حمله‌�
 VO (کاپیتان آبی): «تا یه ثانیه پیش رو زمین بود!»
 
 ### b5 · vote (≈8 s)
-TEXT: «A · با اجازه‌ی داور فوراً برمی‌گرده» «B · باید یک دقیقه بعد از شروع مجدد صبر کنه» «C · تا توقف بعدی نمی‌تونه برگرده»
-VO: «آخرین حمله، بهترین مهاجم بیرون زمین. چقدر باید صبر کنه؟»
+TEXT: «A · تا توقف بعدی نمی‌تونه برگرده» «B · با اجازه‌ی داور فوراً برمی‌گرده» «C · باید یک دقیقه بعد از شروع مجدد صبر کنه»
+VO: «آخرین حمله، بهترین مهاجم بیرون زمین. چقدر باید صبر کنه؟ کامنت کن A، B یا C. جواب، قسمت بعد.»
 
 ## Verdict (opens the season finale)
 
-VO: «{B%} درصدتون گفتید یک دقیقه؛ درسته. بازیکنی که مصدومیتش بازی رو متوقف کرده، باید بیرون بره و فقط یک دقیقه بعد از شروع مجدد می‌تونه برگرده، با اجازه‌ی داور. استثنا هم داره: مثل دروازه‌بان، یا وقتی حریفی که مصدومش کرده کارت گرفته.»
-TEXT: «جواب درست: B · قانون ۵»
+VO: «{C%} درصدتون گفتید یک دقیقه؛ درسته. بازیکنی که مصدومیتش بازی رو متوقف کرده، باید بیرون بره و فقط یک دقیقه بعد از شروع مجدد می‌تونه برگرده، با اجازه‌ی داور. استثنا هم داره: مثل دروازه‌بان، یا وقتی حریفی که مصدومش کرده کارت گرفته.»
+TEXT: «جواب درست: C · قانون ۵»
