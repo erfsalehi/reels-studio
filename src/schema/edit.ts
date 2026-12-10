@@ -296,6 +296,8 @@ export const Sfx = z.object({
   /** Global frame the sound starts on. */
   at: z.number().int().min(0),
   volume: z.number().min(0).max(2).optional(),
+  /** Left out of the render when its file is not there: a sound only the generated set (`reel sfx`) has. */
+  optional: z.boolean().optional(),
 });
 export type Sfx = z.infer<typeof Sfx>;
 

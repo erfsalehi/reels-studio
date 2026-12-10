@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { EditProps, ReelSpec, StylePack, Timing } from "../../schema";
 import { editGates, formatGate, gatesFailed, loadReelData } from "../../lib/gates";
-import { resolveEdit } from "../../lib/edit";
+import { pickSfx, resolveEdit } from "../../lib/edit";
 import { ToolError } from "../../lib/errors";
 import { ffmpeg, loudnessChain, probe, run as runProgram } from "../../lib/ffmpeg";
 import { ROOT } from "../../lib/paths";
@@ -70,7 +70,12 @@ export async function run(argv: string[]): Promise<number> {
     if (existsSync(stylePackPath(spec.style))) style = loadStylePack(spec.style);
   }
   if (existsSync(join(dir, "timing.json"))) timing = loadTiming(dir);
-  const props = resolveEdit({ edit: loadEditFile(dir), dir, spec, style, timing });
+  const editFile = loadEditFile(dir);
+  const props = resolveEdit({ edit: editFile, dir, spec, style, timing });
+  if (editFile.sfx?.length) {
+    const c = pickSfx(editFile.sfx, (p) => existsSync(join(dir, p)));
+    console.log(`[render] sound effects: ${c.generated} generated (ElevenLabs), ${c.current} current${c.skipped.length ? `, ${c.skipped.length} optional left out (${[...new Set(c.skipped)].join(", ")})` : ""}`);
+  }
 
   const outDir = join(dir, "out");
   mkdirSync(outDir, { recursive: true });

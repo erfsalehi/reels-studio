@@ -17,6 +17,7 @@ const COMMANDS: Record<string, () => Promise<Command>> = {
   image: () => import("./commands/image"),
   frames: () => import("./commands/frames"),
   music: () => import("./commands/music"),
+  sfx: () => import("./commands/sfx"),
   voices: () => import("./commands/voices"),
   render: () => import("./commands/render"),
   qa: () => import("./commands/qa"),

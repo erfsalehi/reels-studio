@@ -212,6 +212,20 @@ describe("edit gates", () => {
     assert.doesNotMatch(detail(r, "edit.text-size"), /fine/);
     assert.equal(gatesFailed(r), false);
   });
+  test("a sound may exist only as its generated version, and an optional one may be absent", () => {
+    const edit = (sfx: unknown[]) => ok(EditFile.parse({ shots: [{ type: "color", color: "#000000", frames: 30 }], sfx }));
+    const sfx = [
+      { src: "audio/sfx/hit.wav", at: 0 },
+      { src: "audio/sfx/crowd.wav", at: 0, optional: true },
+    ];
+    // hit.wav only in eleven/, crowd.wav nowhere: nothing is missing
+    assert.equal(status(editGates(reelData({ edit: edit(sfx), files: probeOf(["audio/sfx/eleven/hit.wav"]) })), "edit.media"), "pass");
+    // a sound that is neither optional nor present in any version still fails
+    const r = editGates(reelData({ edit: edit(sfx), files: probeOf([]) }));
+    assert.equal(status(r, "edit.media"), "fail");
+    assert.match(detail(r, "edit.media"), /sfx: audio\/sfx\/hit\.wav/);
+    assert.doesNotMatch(detail(r, "edit.media"), /crowd/);
+  });
   test("emphasis words never spoken warn", () => {
     const d = reelData({ edit: edit({ shots: [{ type: "color", color: "#000", frames: 5 }], captions: wordsFor("hello world"), emphasis: ["World!", "moon"] }) });
     const r = editGates(d);

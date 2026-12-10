@@ -112,7 +112,10 @@ Per shot, up to 4 rounds:
 1. Run the cheap numeric checks first (`reelkit` safe-zone check; frame range matches timing).
 2. `reel review <slug> --blend … --scene shot_XX --round N` → one sheet.
 3. Spawn the `reel-critic` agent with the sheet path, the beat text, and the style pack's
-   `critic` lines. Give it nothing else, especially not your opinion.
+   `critic` lines. On the three route also pass the `NOTE picture` / `WARN` lines that
+   `reel three --review` prints (measured colour count, biggest single colour, edge density,
+   contrast): they never fail the gate, but the critic must explain or count every `WARN`.
+   Give it nothing else, especially not your opinion.
 4. PASS → next shot. FAIL → apply its top 3 fixes only, then repeat.
 
 Shots are independent, so run the critics for different shots in parallel.
@@ -127,6 +130,12 @@ keep working on the edit.
 ## 9 · Edit
 
 1. Music: `reel music <slug>` (or a licensed file in `audio/`). Ask for "no vocals".
+   Sound effects: list them in `audio/sfx/jobs.json` as `[{ "out": "audio/sfx/hit.wav", "text": "…",
+   "seconds": 1 }]` and run `reel sfx <slug>`. With `ELEVENLABS_API_KEY` set it generates each one
+   into `audio/sfx/eleven/`, and the render plays that version in place of `audio/sfx/hit.wav`.
+   Without the key it makes nothing and the reel keeps the sounds it has. Describe the source, the
+   action and the space in English ("one hard football kick, close, dry"); ask for "no music, no
+   voices". `"loop": true` for a bed such as a crowd.
 2. Write `edit.json` (`docs/COMPOSITOR.md`): one shot per beat or cut, linked with `"beat"`;
    transitions where a cut needs softening; `sfx` on impacts and whooshes; `overlays` for every
    piece of on-screen text.

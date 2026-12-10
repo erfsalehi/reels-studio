@@ -36,6 +36,7 @@ All run from the repo root as `node reel.mjs <command>` (TypeScript, no build st
 | `vo <slug>` | Voice-over + word timings → `audio/`, `timing.json` (`--dry-run` shows the budget first; `--beats b1,b6` re-records only those; `--provider openrouter\|gemini` picks the voice service) |
 | `frames <slug>` | Generate images from `frames/jobs.json` (prompts assembled from style + cast) |
 | `music <slug>` | Music bed from `music.prompt` |
+| `sfx <slug>` | Sound effects from `audio/sfx/jobs.json`: generated with ElevenLabs when `ELEVENLABS_API_KEY` is set, else the reel keeps its current sounds (`--text "…" -o file.wav` for one) |
 | `blender <slug> <script.py>` | Run a script in headless Blender with `reelkit` importable |
 | `review <slug> --blend ... --scene shot_01` | Review frames + one contact sheet with safe-zone guides |
 | `shots <slug> --blend ...` | Render every shot scene to `renders/<shot>/0001.png…` and check the frames |

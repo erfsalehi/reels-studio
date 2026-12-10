@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   DEFAULT_CAPTION,
@@ -8,6 +9,7 @@ import {
   type EditFile,
   type Overlay,
   type ReelSpec,
+  type Sfx,
   type Shot,
   type ShotOnDisk,
   type StylePack,
@@ -27,6 +29,52 @@ export interface ResolveInput {
   timing?: Timing;
   /** Injectable for tests. */
   readCaptions?: (file: string) => Word[];
+  /** Whether a reel-relative file exists. Injectable for tests. */
+  exists?: (path: string) => boolean;
+}
+
+/** Folder beside a sound that holds its generated version, written by `reel sfx`. */
+export const GENERATED_SFX_DIR = "eleven";
+/** `audio/sfx/hit.wav` -> `audio/sfx/eleven/hit.wav`. */
+export function generatedSfx(src: string): string {
+  const p = src.split("\\").join("/");
+  const i = p.lastIndexOf("/");
+  return i < 0 ? `${GENERATED_SFX_DIR}/${p}` : `${p.slice(0, i)}/${GENERATED_SFX_DIR}/${p.slice(i + 1)}`;
+}
+
+export interface SfxChoice {
+  sfx: Sfx[];
+  /** How many play their generated version, how many the file the edit names. */
+  generated: number;
+  current: number;
+  /** Optional sounds left out because neither version exists. */
+  skipped: string[];
+}
+
+/**
+ * Which file each sound plays. A generated version (made by `reel sfx` when ELEVENLABS_API_KEY is set)
+ * wins over the file the edit names; without one the edit's own file plays, so a reel sounds the way it
+ * did before; an `optional` sound with neither is left out.
+ */
+export function pickSfx(sfx: readonly Sfx[], exists: (path: string) => boolean): SfxChoice {
+  const out: SfxChoice = { sfx: [], generated: 0, current: 0, skipped: [] };
+  for (const s of sfx) {
+    if (!s.src.startsWith("builtin:")) {
+      const gen = generatedSfx(s.src);
+      if (exists(gen)) {
+        out.sfx.push({ ...s, src: gen });
+        out.generated++;
+        continue;
+      }
+      if (s.optional && !exists(s.src)) {
+        out.skipped.push(s.src);
+        continue;
+      }
+    }
+    out.sfx.push(s);
+    out.current++;
+  }
+  return out;
 }
 
 const beatIds = (shot: ShotOnDisk): string[] => (shot.beat === undefined ? [] : Array.isArray(shot.beat) ? shot.beat : [shot.beat]);
@@ -75,7 +123,7 @@ export function onScreenTextOverlays(spec: ReelSpec, timing: Timing, font?: stri
 }
 
 /** edit.json (+ reel.yaml, style pack, timing.json) -> the props the Remotion composition gets. */
-export function resolveEdit({ edit, dir, spec, style, timing, readCaptions = loadCaptions }: ResolveInput): EditProps {
+export function resolveEdit({ edit, dir, spec, style, timing, readCaptions = loadCaptions, exists = (p) => existsSync(join(dir, p)) }: ResolveInput): EditProps {
   const shots = edit.shots.map((shot) => ({ ...shot, frames: shotFrames(shot, timing) }) as Shot);
   const captions = typeof edit.captions === "string" ? readCaptions(join(dir, edit.captions)) : edit.captions;
 
@@ -97,6 +145,7 @@ export function resolveEdit({ edit, dir, spec, style, timing, readCaptions = loa
   }
 
   const props: Record<string, unknown> = { ...edit, shots, caption };
+  if (edit.sfx) props.sfx = pickSfx(edit.sfx, exists).sfx;
   if (captions !== undefined) props.captions = captions;
   if (emphasis.length) props.emphasis = emphasis;
   if (overlays.length) props.overlays = overlays;

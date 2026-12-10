@@ -12,7 +12,7 @@ import {
 } from "../schema";
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
-import { shotFrames } from "./edit";
+import { generatedSfx, shotFrames } from "./edit";
 import { formatIssues, stylePackPath } from "./spec";
 import { checkSilentBeats, computeTiming, scriptWords } from "./timing";
 
@@ -317,8 +317,10 @@ export function editGates(d: ReelData): GateResult[] {
     }
   }
 
+  // a sound may exist only as its generated version, and an optional one may not exist at all
+  const optionalSfx = new Set((edit.sfx ?? []).filter((s) => s.optional).map((s) => s.src));
   const missing = editMedia(edit)
-    .filter((m) => !d.files.exists(m.path))
+    .filter((m) => !d.files.exists(m.path) && !(m.what === "sfx" && (optionalSfx.has(m.path) || d.files.exists(generatedSfx(m.path)))))
     .map((m) => `${m.what}: ${m.path}`);
   edit.shots.forEach((shot, i) => {
     if (shot.type !== "frames") return;
