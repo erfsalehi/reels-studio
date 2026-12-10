@@ -1,0 +1,154 @@
+# داور تویی: the channel's reel template. Start an episode with
+#   node reel.mjs new davar-toei-NN --template channels/davar-toei/reel.yaml --title "داور تویی · قسمت N · …"
+# then fill in the hook, the episode cast and the beats from channels/davar-toei/episodes/NN-*.md.
+# Reference episode: reels/davar-toei-01 (route three, comic toon look).
+#
+# Voice cast (Gemini TTS; set on 2026-12-06 from episode 1). Every beat that a cast member speaks
+# names the voice and pastes the direction below. Consecutive beats with the same voice and
+# direction are one TTS call. Persian lines go in `vo`, vowel-marked in `tts`.
+#   host / "you"     Charon   (the default below: titles, replay narration, the vote close)
+#   commentator      Fenrir   "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
+#   blue captain     Orus     "An angry Persian football captain shouting in the referee's face, insistent and loud, fast."
+#   red captain      Algenib  "A gruff Persian football captain arguing with the referee, dismissive and loud, waving it away, fast."
+#   VAR              Schedar  "A calm Persian VAR official speaking over the referee's earpiece radio: flat, measured, matter-of-fact."
+# Coaches and other players have no fixed voice yet: pick one with `node reel.mjs voices`, then add it here.
+version: 2
+title: "داور تویی · قسمت ۲ · ذخیره‌ای که دیر رسید"
+slug: davar-toei-02
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 42
+  min_s: 30
+  max_s: 50                    # the channel runs 35-50 s
+
+hook: "Frozen on the goal line from episode 1: the bib player on the grass with the ball, «جواب درست: B» slams in and the referee's red card goes up"                       # referee POV, the incident already moving in frame 1, score bug on screen
+payoff: "Same substitute, but this time the ball still goes in: goal, penalty, or no goal? Three options to vote on"                     # the question and the three options
+cta: "کامنت کن A، B یا C"
+palette: ["#2F8F3A", "#D62828", "#1E5BD8", "#FFD23F", "#14141F"]   # pitch green, red club, blue club, card/caption yellow, ink
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon                # the host ("you"); speaking beats override it
+  instructions: "Read in Persian (Farsi) as the host of a punchy football-quiz show, talking straight to the viewer: confident, warm, brisk pace, no long pauses."
+
+music:
+  mode: generated
+  prompt: "tense stadium drama underscore, driving low percussion and pulsing synth, building suspense, 120 bpm, no vocals, no crowd chants"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1300
+  font_size: 92
+
+# The persistent cast. Add the episode's own players (striker, keeper, substitute…) below them.
+# Fictional players only: no real names, crests or sponsors. Team colours are the only club identity.
+cast:
+  - id: cap_red
+    name: "کاپیتان قرمز"
+    description: "red-kit captain: red shirt, white shorts, red socks, yellow armband, beard"
+    humanoid: true
+  - id: cap_blue
+    name: "کاپیتان آبی"
+    description: "blue-kit captain: royal-blue shirt, white shorts, blue socks, yellow armband, slick hair"
+    humanoid: true
+  - id: ref
+    name: "the referee (you)"
+    description: "referee in an all-black kit with yellow sleeve trim, black shorts and socks, short dark hair, silver whistle on a lanyard"
+    humanoid: true
+
+  - id: striker
+    name: "مهاجم آبی"
+    description: "blue-kit striker: royal-blue shirt, white shorts, blue socks, short dark hair"
+    humanoid: true
+  - id: keeper
+    name: "دروازه‌بان قرمز"
+    description: "red club goalkeeper in a lime-green long-sleeved top, black shorts and socks, white gloves"
+    humanoid: true
+  - id: sub
+    name: "ذخیره‌ی قرمز"
+    description: "red club substitute in a dark training top with a bright red-orange training bib over it, black shorts"
+    humanoid: true
+
+props: [football pitch with stripes and lines, goal with net, packed stands (red half and blue half), floodlights, whistle, ball]
+
+beats:
+  - id: b1
+    vo: "جواب قسمت قبل: B! ذخیره بی‌اجازه اومد تو و جلوی گل رو گرفت. پنالتی، و اخراج."
+    tts: "جَوابِ قِسمَتِ قَبل: B! ذَخیره بی‌اِجازه اومَد تو و جِلویِ گُل رو گِرِفت. پِنالتی، و اِخراج."
+    on_screen: "The goal-line clearance from episode 1, frozen with the red ring on the bib player; «جواب درست: B» slams in; cut to the referee holding a red card high"
+    emphasis: ["B!", "پنالتی،", "اخراج."]
+    route: three
+    camera: "close three-quarter on the frozen clearance, slow push; cut to a low medium shot of the referee, card up"
+    cast: [sub, ref]
+    cuts: 1
+  - id: b2
+    vo: "باورتون نمی‌شه. دو دقیقه بعد. همون ذخیره. دوباره."
+    tts: "باوَرِتون نِمی‌شه. دو دَقیقه بَعد. هَمون ذَخیره. دوباره."
+    on_screen: "Referee POV running in behind the play again: another blue shot loops over the keeper; the same red-bib substitute sprints in from the touchline"
+    emphasis: ["دوباره."]
+    route: three
+    camera: "POV run close behind the blue striker, slight bob, pushing toward the goal; cut to low behind the net as the bib sprints in"
+    cast: [striker, keeper, sub]
+    cuts: 1
+  - id: b3
+    vo: "فقط نوک پاش خورد… و توپ… رفت تو!"
+    tts: "فَقَط نوکِ پاش خورْد… و توپ… رَفت تو!"
+    voice: Fenrir
+    instructions: "A Persian football TV commentator live at a packed derby: rising excitement, fast, shouting the goal call, then shocked disbelief."
+    on_screen: "Slow motion on the goal line: his toe only brushes the ball, it wobbles and still rolls over the line; cut behind the net as it hits the netting and the striker's arms go up"
+    emphasis: ["رفت", "تو!"]
+    route: three
+    camera: "low in front of the slide, ball in the foreground; cut to low behind the net"
+    cast: [sub, striker]
+    cuts: 1
+  - id: b4a
+    vo: "آقای داور! خودتون گفتید ورود ذخیره خطاست! گل مردوده!"
+    tts: "آقایِ داوَر! خودِتون گُفتید وُرودِ ذَخیره خَطاست! گُل مَردوده!"
+    voice: Algenib
+    instructions: "A gruff Persian football captain arguing with the referee, dismissive and loud, waving it away, fast."
+    on_screen: "The red captain in your face, jabbing a finger toward the goal; cut to the substitute on the grass by the post, hands up, innocent"
+    emphasis: ["مردوده!"]
+    route: three
+    camera: "tight POV, he leans in; cut to a low medium shot of the substitute"
+    cast: [cap_red, sub]
+    cuts: 1
+  - id: b4b
+    vo: "توپ رفته تو، تموم!"
+    tts: "توپ رَفته تو، تَموم!"
+    voice: Orus
+    instructions: "An angry Persian football captain shouting in the referee's face, insistent and loud, fast."
+    on_screen: "The blue captain shoulders in from the other side, both arms out"
+    emphasis: ["تموم!"]
+    route: three
+    camera: "whip to the blue captain, push-in"
+    cast: [cap_blue]
+  - id: b5
+    vo: "توپ داشت می‌رفت تو. ذخیره بهش خورد. ولی باز هم رفت تو."
+    tts: "توپ داشت می‌رَفت تو. ذَخیره بِهِش خورْد. وَلی باز هَم رَفت تو."
+    on_screen: "Top-down replay of the box with the dashed ball path; steps pop in: «۱ شوت» → «۲ نوک پای ذخیره» → «۳ توپ توی گل»"
+    emphasis: ["باز", "هم"]
+    route: three
+    camera: "overhead, slow drift down toward the goal; cut to a low angle on the line as the ball crosses it"
+    cast: [striker, keeper, sub]
+    cuts: 1
+  - id: b6
+    vo: "این دفعه چی؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "این دَفعه چی؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "Vote card; the three options slide in one by one"
+    emphasis: ["چی؟", "A،", "B", "C."]
+    route: three
+    camera: "static card over slowly drifting club-colour glows"
+    cuts: 2
+    hold_s: 2.5
+
+# Score bug, title, replay steps and vote options go in edit.json overlays (RTL, Vazirmatn).
+on_screen_text: []
+
+notes: >-
+  Vote options (edit.json, b6): «A · گل قبوله (۰–۱)» «B · پنالتی برای استقلال» «C · گل مردود، ضربه آزاد مستقیم برای استقلال».
+  Correct answer A (Law 3.7) is revealed at the start of ep 03. The recap in b1 shows no vote percentages:
+  there is no vote data for episode 1 in the repo. Score bug: پرسپولیس ۰ – ۰ استقلال · ۹۰+۴.

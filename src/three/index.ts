@@ -14,6 +14,7 @@ export * from "./post";
 export * from "./Hand";
 export * from "./matte";
 export * from "./fx";
+export * from "./derby";
 export * from "./sedan";
 export * from "./eggs";
 export * from "./heroWear";

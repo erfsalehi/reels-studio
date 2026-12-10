@@ -11,3 +11,6 @@
 | lookdev/comic_ref.png | OpenRouter bytedance-seed/seedream-5-5 (generated) | generated for this reel | 2026-12-06 |
 | lookdev/comic_pov.png | OpenRouter bytedance-seed/seedream-5-5 (generated) | generated for this reel | 2026-12-06 |
 | audio/vo.wav | OpenRouter TTS google/gemini-3.8-flash-tts, voice "Fenrir", "Charon", "Orus", "Algenib", "Schedar", timed by elevenlabs/scribe-v2 | generated | narration, 2026-12-06 |
+| audio/vo.wav | Gemini API TTS google/gemini-3.8-flash-tts, voice "Fenrir", "Charon", "Orus", "Algenib", "Schedar", timed by the pauses in the audio (estimate) | generated | narration, 2026-12-09 |
+| audio/vo.wav | Gemini API TTS google/gemini-3.8-flash-tts, voice "Fenrir", "Charon", "Orus", "Algenib", "Schedar", timed by elevenlabs/scribe-v2 | generated | narration, 2026-12-09 |
+| audio/music.wav | OpenRouter music google/lyria-3-pro-preview | generated | music bed, 2026-12-09 |

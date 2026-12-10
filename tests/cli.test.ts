@@ -154,6 +154,7 @@ describe("reel vo / reel timing", () => {
     assert.ok(vo.every((r) => r.status === "pass"), JSON.stringify(vo));
   });
 
+  // --provider openrouter: this is the OpenRouter route, whatever keys the machine's own .env holds
   test("a model without timings (Gemini) is synthesised as plain speech, then timed by a transcription aligned to the text sent", async () => {
     const dir = createReel("gemini-voiced");
     writeFileSync(join(dir, "reel.yaml"), stringify({ ...spec, slug: "gemini-voiced", voice: { source: "tts", voice: "Kore", instructions: "calm" } }));
@@ -176,7 +177,7 @@ describe("reel vo / reel timing", () => {
       ];
       return new Response(JSON.stringify({ text: "x", words: heard, usage: { cost: 0.001 } }), { headers: { "content-type": "application/json" } });
     });
-    assert.equal(await quiet(() => runVo(["gemini-voiced", "--model", "google/gemini-3.8-flash-tts"], client)), 0);
+    assert.equal(await quiet(() => runVo(["gemini-voiced", "--model", "google/gemini-3.8-flash-tts", "--provider", "openrouter"], client)), 0);
     assert.equal(bodies.speech.voice, "Kore");
     assert.equal(bodies.speech.timestamp_granularities, undefined);
     assert.equal(bodies.speech.response_format, "pcm");

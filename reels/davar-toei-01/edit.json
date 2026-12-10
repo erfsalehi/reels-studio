@@ -71,7 +71,7 @@
     {
       "type": "scorebug",
       "from": 0,
-      "frames": 226,
+      "frames": 257,
       "home": {
         "name": "پرسپولیس",
         "score": 0
@@ -86,8 +86,8 @@
     {
       "type": "text",
       "text": "داور تویی · قسمت ۱",
-      "from": 337,
-      "frames": 51,
+      "from": 361,
+      "frames": 48,
       "y": 420,
       "fontSize": 120,
       "font": "Vazirmatn",
@@ -97,16 +97,16 @@
     },
     {
       "type": "chip",
-      "from": 388,
-      "frames": 242,
+      "from": 409,
+      "frames": 250,
       "text": "بازپخش",
       "dot": "#FF3B3B",
       "y": 300
     },
     {
       "type": "steps",
-      "from": 438,
-      "frames": 192,
+      "from": 461,
+      "frames": 198,
       "y": 400,
       "items": [
         {
@@ -115,20 +115,20 @@
         },
         {
           "text": "ورود ذخیره",
-          "at": 37,
+          "at": 38,
           "color": "#FF5A5A"
         },
         {
           "text": "دفع روی خط",
-          "at": 143,
+          "at": 147,
           "color": "#F4F1EA"
         }
       ]
     },
     {
       "type": "scorebug",
-      "from": 630,
-      "frames": 205,
+      "from": 659,
+      "frames": 184,
       "home": {
         "name": "پرسپولیس",
         "score": 0
@@ -142,8 +142,8 @@
     },
     {
       "type": "chip",
-      "from": 835,
-      "frames": 137,
+      "from": 843,
+      "frames": 117,
       "text": "VAR",
       "font": "Bangers",
       "direction": "ltr",
@@ -153,8 +153,8 @@
     },
     {
       "type": "choices",
-      "from": 972,
-      "frames": 292,
+      "from": 960,
+      "frames": 299,
       "question": "تصمیمت چیه؟",
       "options": [
         {
@@ -165,12 +165,12 @@
         {
           "key": "B",
           "text": "پنالتی برای استقلال + قرمز برای ذخیره",
-          "at": 25
+          "at": 26
         },
         {
           "key": "C",
           "text": "ضربه آزاد غیرمستقیم + کارت زرد",
-          "at": 44
+          "at": 45
         }
       ]
     }
@@ -178,42 +178,42 @@
   "sfx": [
     {
       "src": "audio/sfx/scratch.wav",
-      "at": 132,
+      "at": 159,
       "volume": 0.6
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 217,
+      "at": 247,
       "volume": 0.5
     },
     {
       "src": "audio/sfx/whistle.wav",
-      "at": 314,
+      "at": 339,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/boom.wav",
-      "at": 349,
+      "at": 373,
       "volume": 0.7
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 373,
+      "at": 394,
       "volume": 0.5
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 621,
+      "at": 650,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/whoosh.wav",
-      "at": 688,
+      "at": 717,
       "volume": 0.45
     },
     {
       "src": "audio/sfx/sting.wav",
-      "at": 972,
+      "at": 960,
       "volume": 0.6
     }
   ],

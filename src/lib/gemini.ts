@@ -118,12 +118,17 @@ export function estimateWordTimings(text: string, samples: Int16Array, rate: num
     for (let i = a; i < b; i++) if (loud[i]) sounding.push(i);
     const weights = words.map((w) => letterCount(w) + 1);
     const total = weights.reduce((x, y) => x + y, 0);
+    // word k takes the sounding windows [cut(k), cut(k + 1)): the cuts only move forward, so words never overlap
     let done = 0;
+    let at = 0;
     words.forEach((w, k) => {
-      const i0 = Math.min(sounding.length - 1, Math.floor((done / total) * sounding.length));
       done += weights[k];
-      const i1 = Math.min(sounding.length - 1, Math.max(i0, Math.ceil((done / total) * sounding.length) - 1));
+      const left = words.length - 1 - k;
+      const next = Math.max(at + 1, Math.min(sounding.length - left, Math.round((done / total) * sounding.length)));
+      const i1 = Math.min(sounding.length, next) - 1;
+      const i0 = Math.min(at, i1);
       out.push({ text: w, start: sec(sounding[i0]), end: sec(sounding[i1] + 1) });
+      at = next;
     });
   });
   return out;

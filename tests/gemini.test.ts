@@ -67,7 +67,10 @@ test("estimateWordTimings puts each phrase between the pauses and shares it out 
   // longer words get more time, and words never overlap or run backwards
   assert.ok(words[0].end - words[0].start > words[1].end - words[1].start);
   assert.ok(words[2].end - words[2].start > words[3].end - words[3].start);
-  for (let i = 1; i < words.length; i++) assert.ok(words[i].start >= words[i - 1].end - 0.011, `word ${i} starts before the last one ends`);
+  for (let i = 1; i < words.length; i++) assert.ok(words[i].start >= words[i - 1].end, `word ${i} starts before the last one ends`);
+  // many short words in little audio still come out in order, none overlapping
+  const crowded = estimateWordTimings(Array.from({ length: 40 }, (_, i) => `w${i}`).join(" "), tone(1, [[0.1, 0.9]]), 1000);
+  for (let i = 1; i < crowded.length; i++) assert.ok(crowded[i].start >= crowded[i - 1].end && crowded[i].end > crowded[i].start, `crowded word ${i}`);
 });
 
 test("estimateWordTimings copes with no usable pause, vowel marks and silence", () => {

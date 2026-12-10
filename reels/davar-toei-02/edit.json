@@ -1,0 +1,231 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "b1"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "b2",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "b3"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "b4a",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "b4b",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "b5",
+      "transition": {
+        "type": "zoom",
+        "frames": 8
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "b6",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 46,
+      "volume": 0.7
+    },
+    {
+      "src": "audio/sfx/whistle.wav",
+      "at": 166,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/scratch.wav",
+      "at": 220,
+      "volume": 0.6
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 292,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 437,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 466,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 604,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 668,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 790,
+      "volume": 0.6
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "y": 1300,
+    "fontSize": 88
+  },
+  "overlays": [
+    {
+      "type": "chip",
+      "from": 0,
+      "frames": 166,
+      "text": "جواب قسمت قبل",
+      "y": 300
+    },
+    {
+      "type": "text",
+      "text": "جواب درست: B",
+      "from": 46,
+      "frames": 120,
+      "y": 450,
+      "fontSize": 120,
+      "font": "Vazirmatn",
+      "color": "#FFD23F",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "chip",
+      "from": 170,
+      "frames": 50,
+      "text": "قانون ۳.۷ و ۱۲.۴",
+      "color": "#FFD23F",
+      "y": 300
+    },
+    {
+      "type": "scorebug",
+      "from": 220,
+      "frames": 448,
+      "home": {
+        "name": "پرسپولیس",
+        "score": 0
+      },
+      "away": {
+        "name": "استقلال",
+        "score": 0
+      },
+      "clock": "۹۰+۴",
+      "y": 270
+    },
+    {
+      "type": "text",
+      "text": "داور تویی · قسمت ۲",
+      "from": 222,
+      "frames": 44,
+      "y": 430,
+      "fontSize": 110,
+      "font": "Vazirmatn",
+      "color": "#FFD23F",
+      "direction": "rtl",
+      "animate": "slam"
+    },
+    {
+      "type": "chip",
+      "from": 668,
+      "frames": 122,
+      "text": "بازپخش",
+      "dot": "#FF3B3B",
+      "y": 300
+    },
+    {
+      "type": "steps",
+      "from": 668,
+      "frames": 122,
+      "y": 400,
+      "items": [
+        {
+          "text": "شوت",
+          "at": 4
+        },
+        {
+          "text": "نوک پای ذخیره",
+          "at": 50,
+          "color": "#FF5A5A"
+        },
+        {
+          "text": "توپ توی گل",
+          "at": 96,
+          "color": "#F4F1EA"
+        }
+      ]
+    },
+    {
+      "type": "choices",
+      "from": 790,
+      "frames": 214,
+      "question": "این دفعه چی؟",
+      "options": [
+        {
+          "key": "A",
+          "text": "گل قبوله (۰–۱)",
+          "at": 20
+        },
+        {
+          "key": "B",
+          "text": "پنالتی برای استقلال",
+          "at": 28
+        },
+        {
+          "key": "C",
+          "text": "گل مردود، ضربه آزاد مستقیم برای استقلال",
+          "at": 36
+        }
+      ]
+    }
+  ]
+}
