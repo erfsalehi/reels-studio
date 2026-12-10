@@ -17,6 +17,8 @@ export const ease = {
   back: (t: number, s = 1.7) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2,
   /** Wind up first: pulls back by `back` of the move over its first quarter, then goes: a kick, a throw, a jump. */
   anticipate: (t: number, back = 0.14) => (t < 0.25 ? -back * Math.sin((t / 0.25) * Math.PI) : 1 - (1 - (t - 0.25) / 0.75) ** 3),
+  /** Snaps open, then a long settle: a burst, a shockwave, anything released by a hit. */
+  expoOut: (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t)),
 } satisfies Record<string, Ease | ((t: number, s?: number) => number)>;
 
 export const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -64,6 +66,60 @@ export const landSquash = (frame: number, at: number, amount = 0.3, decay = 4.5)
 /** A decaying shake from frame `at`, `amp` metres at its start: add it to a camera position (or a prop) when something lands or hits. */
 export const shake = (f: number, at: number, amp: number): Vec3 =>
   f < at ? [0, 0, 0] : [Math.sin((f - at) * 2.9) * amp * Math.exp(-(f - at) / 4), Math.cos((f - at) * 3.7) * amp * Math.exp(-(f - at) / 4), 0];
+
+/**
+ * The five beats of a big moment (a hit, a landing, a reveal), as curves of the frame. A hit that
+ * only pops in reads as cheap; what sells it is the contrast between build-up, a breath of stillness and
+ * the release. `at` is the frame of impact.
+ *
+ *   1 anticipation  energy gathers at the one who acts (wind-up, lean, a pull inward)   `lead` frames, first 60%
+ *   2 telegraph     where it will land becomes readable (a line, a look, a shadow)      `lead` frames, last 40%
+ *   3 hold, impact  `hold` frames of stillness, then `punch` frames at full strength    1-3 frames each
+ *   4 payload       the thing itself, snapping open and easing off                      `payload` frames
+ *   5 aftermath     settling: dust, drift, light fading; never a pop to zero        `cool` frames
+ *
+ * Each beat is 0..1 progress through its own window (0 before, 1 after), except `hold` and `impact`,
+ * which are 1 only while they last. `energy` is one curve for everything that should move together
+ * (bloom, shake, a glow, a reaction): it builds to about 0.55, dips in the hold, peaks at 1 on impact,
+ * falls fast through the payload and slowly through the aftermath.
+ *
+ * The timing grammar is from threejs-game-skills' VFX guide (https://github.com/majidmanzarpour/threejs-game-skills,
+ * MIT); the curves here are our own, written as pure functions of the frame.
+ */
+export type Beats = { anticipation: number; telegraph: number; hold: number; impact: number; payload: number; aftermath: number; energy: number };
+export function beats(frame: number, at: number, o: { lead?: number; hold?: number; punch?: number; payload?: number; cool?: number } = {}): Beats {
+  const { lead = 12, hold = 2, punch = 2, payload = 14, cool = 16 } = o;
+  const start = at - hold - lead;
+  const tele = start + lead * 0.6;
+  const holdAt = at - hold;
+  const anticipation = progress(frame, start, tele, ease.in);
+  const telegraph = progress(frame, tele, holdAt, ease.out);
+  const pay = progress(frame, at, at + payload, ease.expoOut);
+  const after = progress(frame, at + payload, at + payload + cool, ease.smooth);
+  let energy: number;
+  if (frame < start) energy = 0;
+  else if (frame < holdAt) energy = 0.55 * progress(frame, start, holdAt, ease.in);
+  else if (frame < at) energy = 0.12;
+  else if (frame < at + punch) energy = 1;
+  else if (frame < at + payload) energy = lerp(0.85, 0.3, progress(frame, at + punch, at + payload, ease.out));
+  else energy = 0.3 * (1 - after);
+  return {
+    anticipation,
+    telegraph,
+    hold: frame >= holdAt && frame < at ? 1 : 0,
+    impact: frame >= at && frame < at + punch ? 1 : 0,
+    payload: frame < at ? 0 : pay,
+    aftermath: frame < at + payload ? 0 : after,
+    energy,
+  };
+}
+
+/**
+ * Hit-stop: the frame to draw the action at, so that it freezes for `frames` on contact and then carries
+ * on. Feed the result to whatever places the things in the shot; everything after `at` runs `frames`
+ * late, so cut points measured from the action move with it.
+ */
+export const hitstop = (frame: number, at: number, frames = 3): number => (frame < at ? frame : frame < at + frames ? at : frame - frames);
 
 /** Velocity (metres per frame) of a frame-pure position function, for Stretch (fx.tsx). */
 export const velocityOf = (at: (frame: number) => Vec3, frame: number): Vec3 => {

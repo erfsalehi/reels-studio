@@ -4,13 +4,14 @@ import { ToolError, UsageError } from "../../lib/errors";
 import { ffmpeg, run as runProgram } from "../../lib/ffmpeg";
 import { ROOT } from "../../lib/paths";
 import { measureMatteFile, subjectChecks, type MatteStats } from "../../lib/matte";
+import { measurePictureFile, pictureNotes, type PictureStats } from "../../lib/picture";
 import { checkFrames, formatQa } from "../../lib/qa";
 import { loadReelSpec, loadTiming } from "../../lib/spec";
 import { existingReel, needPositional, num, parse, show } from "../util";
 import { contactSheetArgs } from "./review";
 import { compositionId } from "../../three/shots";
 
-export const summary = "render a reel's three.js shots (reels/<slug>/three/) to PNG sequences, or review stills + a contact sheet and the subject-size gate";
+export const summary = "render a reel's three.js shots (reels/<slug>/three/) to PNG sequences, or review stills + a contact sheet, the subject-size gate and measured picture numbers";
 const usage =
   "reel three <slug> [--shots shot_01,shot_02] [--scale 1] [--gl angle]\n" +
   "       reel three <slug> --review --shots shot_01 [--frames 0,40,75] [--round N]";
@@ -81,12 +82,14 @@ export async function run(argv: string[]): Promise<number> {
       mkdirSync(reviewDir, { recursive: true });
       const files: string[] = [];
       const mattes: { frame: number; stats: MatteStats }[] = [];
+      const pictures: { frame: number; stats: PictureStats }[] = [];
       for (const f of frames) {
         if (f >= n) throw new UsageError(`${shot} has ${n} frames (0..${n - 1}); ${f} is out of range`);
         const out = join(reviewDir, `r${round}_${String(f + 1).padStart(4, "0")}.png`);
         const r = await npx(["remotion", "still", entry, compositionId(shot), out, `--frame=${f}`, `--gl=${gl}`, "--scale=0.5", "--log=error"]);
         if (r.code !== 0) throw new ToolError(`remotion still exited with ${r.code}`);
         files.push(out);
+        pictures.push({ frame: f, stats: measurePictureFile(out) });
         // the same frame as a subject matte (src/three/matte.tsx), measured and thrown away
         const matte = join(reviewDir, `.matte_${f}.png`);
         const m = await npx(["remotion", "still", entry, compositionId(shot), matte, `--frame=${f}`, `--gl=${gl}`, "--scale=0.25", "--log=error", `--props=${JSON.stringify({ matte: true })}`]);
@@ -99,6 +102,8 @@ export async function run(argv: string[]): Promise<number> {
       console.log(show(sheet));
       const result = formatQa(subjectChecks(mattes));
       for (const l of result.lines.slice(0, -1)) console.log(l);
+      // measured, never a gate: hand these lines to the critic with the sheet
+      for (const l of pictureNotes(pictures)) console.log(l);
       pass &&= result.ok;
     }
     return pass ? 0 : 1;

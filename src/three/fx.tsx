@@ -10,7 +10,15 @@ import { flatMat, geo, INK } from "./toon";
  * They pair with the helpers in motion.ts (velocityOf, trailOf, squash, landSquash, shake, ease.anticipate).
  *
  * Other effects already in the kit: Dust, Sparkle, RewindStreaks (priceShow.tsx), Puff (riddle.tsx),
- * Spark, Arc, SmokePuffs (crime.tsx), Glow (sedan.tsx), Rain (night.tsx).
+ * Spark, Arc, SmokePuffs (crime.tsx), Glow (sedan.tsx), Rain (night.tsx). The lens side of a hit
+ * (shockwave, flash, impact frame) is in post.tsx (impactAt); the timing of a big moment is beats() in motion.ts.
+ *
+ * Rules for a big moment, from the VFX guide of threejs-game-skills (MIT), adapted to this look:
+ * - Shape before glow: the effect must read as a clear silhouette with bloom off. Glow never stands in for a shape.
+ * - Five beats, not a pop: build-up, a readable tell, a frame or two of stillness, the hit, then a settle (beats()).
+ * - A different shape for a different event: a burst for a blow, shards for a break, a ring for a landing.
+ *   Not the same star on everything.
+ * - Same frame, same picture: positions come from the frame and a seed (rng), never from Math.random or a running state.
  */
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -248,5 +256,130 @@ export const ImpactBurst: React.FC<{ frame: number; at: number; position: Vec3; 
         <mesh geometry={starGeo(points, seed + 1, 0.38)} material={flatMat(core)} scale={0.52} position={[0, 0, 0.02]} rotation={[0, 0, 0.3]} />
       </group>
     </Billboard>
+  );
+};
+
+let shardG: THREE.BufferGeometry | undefined;
+let chunkG: THREE.BufferGeometry | undefined;
+/**
+ * A flat-faced sliver (glass, a splinter, a spark) and a rugged lump (earth, rock), each about 1 across.
+ * Shapes adapted from createShardGeometry / createDebrisChunkGeometry in threejs-game-skills' VFX kit
+ * (MIT; notice in LICENSE-threejs-game-skills.txt).
+ */
+const shardGeo = () => {
+  if (!shardG) {
+    const g = new THREE.OctahedronGeometry(0.5, 0);
+    g.scale(0.38, 1, 0.22);
+    shardG = g.toNonIndexed();
+    shardG.computeVertexNormals();
+  }
+  return shardG;
+};
+const chunkGeo = () => {
+  if (!chunkG) {
+    const g = new THREE.DodecahedronGeometry(0.45, 0);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+      const n = 0.78 + 0.34 * Math.abs(Math.sin(x * 7.3 + y * 11.1 + z * 5.7));
+      pos.setXYZ(i, x * n * 1.15, y * n * 0.62, z * n * 0.95);
+    }
+    chunkG = g.toNonIndexed();
+    chunkG.computeVertexNormals();
+  }
+  return chunkG;
+};
+
+const inkHull = new Map<string, THREE.MeshBasicMaterial>();
+const hullMat = (color: string) => {
+  if (!inkHull.has(color)) inkHull.set(color, new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, fog: true }));
+  return inkHull.get(color)!;
+};
+
+/**
+ * Bits thrown up by a hit at frame `at`: earth, splinters, glass. Each piece leaves
+ * `position` inside a cone of `spread` degrees around `direction`, tumbles, falls under gravity and comes
+ * to rest on the ground at `floor`, then shrinks away over the last third of `frames`. Flat colours with
+ * an ink hull, so they sit in the comic look. Where every piece is comes from the frame alone.
+ * `speed` is metres per second, `size` the length of a piece in metres.
+ */
+export const Shards: React.FC<{
+  frame: number;
+  at: number;
+  position: Vec3;
+  direction?: Vec3;
+  spread?: number;
+  count?: number;
+  speed?: number;
+  size?: number;
+  colors?: string[];
+  kind?: "shard" | "chunk";
+  frames?: number;
+  gravity?: number;
+  floor?: number;
+  ink?: string;
+  seed?: number;
+}> = ({ frame, at, position, direction = [0, 1, 0], spread = 55, count = 14, speed = 4.5, size = 0.12, colors = ["#FFD23F", "#FFFFFF"], kind = "shard", frames = 26, gravity = 9.8, floor = 0, ink = INK, seed = 5 }) => {
+  const meshes = useMemo(() => {
+    const g = kind === "chunk" ? chunkGeo() : shardGeo();
+    const fill = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: "#FFFFFF" }), count);
+    const hull = new THREE.InstancedMesh(g, hullMat(ink), count);
+    fill.frustumCulled = hull.frustumCulled = false;
+    const c = new THREE.Color();
+    const r = rng(seed * 31 + 7);
+    for (let i = 0; i < count; i++) fill.setColorAt(i, c.set(colors[Math.floor(r() * colors.length) % colors.length]));
+    if (fill.instanceColor) fill.instanceColor.needsUpdate = true;
+    return { fill, hull };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind, count, ink, seed, colors.join()]);
+  const tmp = useMemo(() => new THREE.Object3D(), []);
+  const t = frame - at;
+  const live = t >= 0 && t < frames;
+  useLayoutEffect(() => {
+    if (!live) return;
+    const r = rng(seed * 7919 + 13);
+    const axis = new THREE.Vector3(...direction).normalize();
+    const side = new THREE.Vector3().crossVectors(axis, Math.abs(axis.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0)).normalize();
+    const up2 = new THREE.Vector3().crossVectors(side, axis);
+    const s = t / 30; // seconds since the hit
+    const fade = clamp01((frames - t) / (frames * 0.33));
+    for (let i = 0; i < count; i++) {
+      // an even cone: the angle from the axis grows with sqrt so pieces don't bunch in the middle
+      const off = ((spread * Math.PI) / 180) * Math.sqrt(r());
+      const around = r() * Math.PI * 2;
+      const v0 = speed * (0.45 + 0.75 * r());
+      const d = axis
+        .clone()
+        .multiplyScalar(Math.cos(off))
+        .addScaledVector(side, Math.sin(off) * Math.cos(around))
+        .addScaledVector(up2, Math.sin(off) * Math.sin(around));
+      const k = size * (0.55 + 0.9 * r());
+      const spin = (r() * 2 - 1) * 14;
+      const tilt = r() * Math.PI;
+      let y = position[1] + d.y * v0 * s - 0.5 * gravity * s * s;
+      // time of landing, to stop the slide and the tumble there
+      const land = (d.y * v0 + Math.sqrt(Math.max(0, (d.y * v0) ** 2 + 2 * gravity * Math.max(0, position[1] - floor)))) / gravity;
+      const sm = Math.min(s, land);
+      if (s >= land) y = floor + k * 0.2;
+      tmp.position.set(position[0] + d.x * v0 * sm, y, position[2] + d.z * v0 * sm);
+      tmp.rotation.set(tilt + spin * sm, spin * 0.7 * sm, tilt * 0.5);
+      tmp.scale.setScalar(k * fade);
+      tmp.updateMatrix();
+      meshes.fill.setMatrixAt(i, tmp.matrix);
+      tmp.scale.setScalar(k * fade * 1.16);
+      tmp.updateMatrix();
+      meshes.hull.setMatrixAt(i, tmp.matrix);
+    }
+    meshes.fill.instanceMatrix.needsUpdate = true;
+    meshes.hull.instanceMatrix.needsUpdate = true;
+  });
+  if (!live) return null;
+  return (
+    <>
+      <primitive object={meshes.hull} />
+      <primitive object={meshes.fill} />
+    </>
   );
 };

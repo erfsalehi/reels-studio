@@ -51,6 +51,7 @@ critic:
   - "Characters stay on-model between frames: same proportions, eye placement and colours."
   - "Key subjects sit inside the safe zone (x 90-990, y 250-1420) and fill at least a third of the frame height."
   - "Backgrounds stay simpler and lower-contrast than the characters so the subject always reads first."
+  - "A hit or a reveal reads as a drawn shape (burst, shards, speed lines, an inked impact frame), never as a glow alone."
 
 assets:
   - "Procedural primitives in Blender (spheres, rounded boxes, cylinders): the cheapest and the most on-model for this look."
@@ -65,4 +66,5 @@ motion:
   - "Hold key poses 4-8 frames so they read on a phone."
   - "Camera: slow linear push-in or a gentle orbit spanning the whole shot, so cuts do not stop dead."
   - "A short seeded shake on impacts; no constant handheld wobble in this look."
+  - "A big moment takes five beats: wind-up, a tell of where it lands, one or two frames of stillness, the hit at full strength for one to three frames, then a settle. On the three route: beats(), hitstop() and impactAt() in src/three."
   - "Something moves every 1.5 s; an idle bob or wobble keeps held characters alive."

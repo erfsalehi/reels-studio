@@ -5,18 +5,20 @@
  *   npx remotion still src/three/lookdev.tsx mood-night out.png --gl=angle --scale=0.5
  *
  * Ids: mood-day, mood-dusk, mood-night, mood-indoor; stadium-wide, stadium-close, stadium-top, stadium-lights;
- * fx-kick (30 frames: a shot with a burst, a smear and speed lines; --frame=N), fx-run (dashes streaming past a runner).
+ * fx-kick (30 frames: a shot with a burst, a smear and speed lines; --frame=N), fx-run (dashes streaming past a runner),
+ * fx-impact (48 frames: the same kick told in five beats, hit at frame 18: wind-up, two frames of stillness, the inked
+ * impact frame, shockwave and flying earth, then the settle; frames 10, 17, 18, 21 and 34 show one beat each).
  */
 import React from "react";
 import { Composition, registerRoot, useCurrentFrame } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "../schema/constants";
 import { Humanoid, type HumanoidSpec } from "./Humanoid";
-import { ease, idlePose, landSquash, layerPose, progress, runPose, shake, trailOf, velocityOf, type Vec3 } from "./motion";
-import { ImpactBurst, MotionTrail, SpeedLines, Stretch } from "./fx";
+import { beats, ease, hitstop, idlePose, landSquash, layerPose, progress, runPose, shake, trailOf, velocityOf, type Vec3 } from "./motion";
+import { ImpactBurst, MotionTrail, Shards, SpeedLines, Stretch } from "./fx";
 import { Ground, House, Tree } from "./props";
 import { CameraRig, DuskLights, Mood, ShotCanvas, Sky } from "./Stage";
 import { MOODS, setToonLook } from "./toon";
-import type { PostOptions } from "./post";
+import { impactAt, type PostOptions } from "./post";
 import { NIGHT_POST, NightMatchLook } from "./night";
 import { Ball, FLOODLIGHTS, PITCH, Stadium } from "./stadium";
 
@@ -121,6 +123,51 @@ const FxKick: React.FC = () => {
   );
 };
 
+/**
+ * The kick again, told in five beats (beats() in motion.ts), hit at frame 18: the leg winds up and the
+ * camera leans in (anticipation, telegraph), everything stops for two frames (hold), the picture goes to
+ * ink for two (impact) while a shockwave leaves the point of contact and earth flies, the ball travels (payload), and
+ * the shake and the lines die away (aftermath).
+ */
+const HIT = 18;
+const FxImpact: React.FC = () => {
+  setToonLook(LOOK);
+  const f = useCurrentFrame();
+  const b = beats(f, HIT, { lead: 14, hold: 2, punch: 2, payload: 14, cool: 14 });
+  const a = hitstop(f, HIT, 2); // the action freezes on contact, then carries on
+  const at: Vec3 = [0.25, 0.2, 0.55];
+  const ball = (t: number): Vec3 => (t < HIT ? at : [at[0] + (t - HIT) * 0.16, at[1] + (t - HIT) * 0.11 - (t - HIT) ** 2 * 0.0035, at[2] + (t - HIT) * 0.62]);
+  const swing = progress(a, HIT - 16, HIT + 2, ease.anticipate);
+  const s = SETTINGS.day;
+  const cam = shake(f, HIT, 0.07 * b.energy + 0.01);
+  const lean = 0.35 * b.anticipation - 0.2 * b.payload; // push in on the build-up, kick back on the hit
+  return (
+    <ShotCanvas post={{ ...POST, impact: impactAt(f, HIT, { at: [at[0], at[1] + 0.1, at[2]], payload: 14 }) }}>
+      <CameraRig position={[3.4 - lean + cam[0], 1.2 + cam[1], 4.4 - lean]} target={[0.6, 0.9, 1.2]} fov={38} />
+      <Sky top={s.sky[0]} horizon={s.sky[1]} ground={s.sky[2]} sunDir={[0, -1, 0]} sunSize={0.001} />
+      <DuskLights sunDir={s.sun} sunColor={s.sunColor} sunIntensity={s.sunI} sky={s.skyFill} groundColor={s.ground} fill={s.fill} focus={[0, 0.8, 0]} radius={7} />
+      <Mood mood="day" haze={s.haze} />
+      <Ground color={s.ground} />
+      <Tree position={[-2.6, 0, -3]} />
+      <House position={[4.5, 0, -12]} wall="#E8C9A0" roof="#B5533C" door="#5A3A28" />
+      <Humanoid
+        spec={MODEL}
+        pose={layerPose(idlePose(0), { legR: { root: [40 - 115 * swing, 0, 0], mid: 60 - 52 * swing }, legL: { root: [8, 0, 0], mid: 14 }, armL: { root: [-30 * swing, 0, 40], mid: 10 }, armR: { root: [30 * swing, 0, -35], mid: 15 }, spine: [10 - 22 * swing, 0, 0], hipsY: -0.05 * b.anticipation * (1 - b.payload) })}
+        expr={{ mouth: 0.6, brow: 14 }}
+      />
+      <MotionTrail points={trailOf(ball, a, 5)} radius={0.2} />
+      <group position={ball(a)}>
+        <Stretch velocity={velocityOf(ball, a)}>
+          <Ball position={[0, 0, 0]} spin={[a * 30, 0, 0]} />
+        </Stretch>
+      </group>
+      <Shards frame={f} at={HIT} position={[at[0], 0.06, at[2]]} direction={[0.25, 1, 0.5]} spread={50} count={16} speed={4.2} size={0.11} kind="chunk" colors={["#3E7A32", "#5A3A28", "#7A5236"]} />
+      <ImpactBurst frame={f} at={HIT} position={[at[0], 0.25, at[2] - 0.05]} size={0.6} />
+      <SpeedLines frame={f} amount={f < HIT ? 0 : b.energy} center={[0.1, -0.3]} inner={0.55} />
+    </ShotCanvas>
+  );
+};
+
 /** A sprint: dashes streaming across the lens against the run. */
 const FxRun: React.FC = () => {
   setToonLook(LOOK);
@@ -146,6 +193,7 @@ registerRoot(() => (
     ))}
     <Composition id="fx-kick" component={FxKick} durationInFrames={30} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="fx-run" component={FxRun} durationInFrames={30} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="fx-impact" component={FxImpact} durationInFrames={48} fps={FPS} width={WIDTH} height={HEIGHT} />
     {Object.keys(STADIUM_CAMS).map((v) => (
       <Composition key={v} id={`stadium-${v}`} component={() => <StadiumStill view={v} />} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
