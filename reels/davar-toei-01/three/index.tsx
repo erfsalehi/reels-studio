@@ -29,7 +29,11 @@ import {
   HAND_POSES,
   mixHand,
   NightMatchLook,
+  beats,
+  hitstop,
+  impactAt,
   ImpactBurst,
+  Shards,
   MotionTrail,
   SpeedLines,
   Stretch,
@@ -271,19 +275,27 @@ const Shot02: React.FC = () => {
   const { durationInFrames: n } = useVideoConfig();
   const CUT_02 = wordAt(2, "یه") - 4;
   if (f < CUT_02) {
-    const a = 118 + f * 0.42;
+    // the boot meets the ball on «نه!»: the slide is the wind-up, the play holds for three frames on the
+    // contact, then the ball and the turf fly
+    const HIT = wordAt(2, "نه");
+    const rate = 0.42;
+    const a = A_CLEAR + (hitstop(f, HIT, 3) - HIT) * rate;
+    const b = beats(f, HIT, { lead: HIT });
+    const hit = ballAt(A_CLEAR);
     const cam: Cam = {
       position: track3(f, [[0, [-0.9, 0.5, -50.9]], [CUT_02, [-0.6, 0.42, -51.3]]]),
       target: [1.9, 0.55, -52.5],
       fov: 46,
     };
     return (
-      <ShotCanvas post={POST}>
+      <ShotCanvas post={{ ...POST, impact: impactAt(f, HIT, { at: hit }) }}>
         <Camera cam={cam} />
         <Look focus={[1, 0, -51]} radius={9} frame={f} />
         <Stadium frame={131 + f} excite={1} />
-        <Play a={a} extras={false} rate={0.42} />
-        <SpeedLines frame={f} direction={8} count={26} opacity={0.5} center={[0.05, -0.1]} inner={0.5} />
+        <Play a={a} extras={false} rate={f >= HIT && f < HIT + 3 ? 0 : rate} />
+        <ImpactBurst frame={f} at={HIT} position={[hit[0] + 0.15, hit[1] + 0.05, hit[2] + 0.1]} size={0.42} frames={11} />
+        <Shards frame={f} at={HIT} position={[hit[0] + 0.3, 0.06, hit[2]]} direction={[-0.5, 1, 0.55]} spread={42} count={18} speed={3.6} size={0.07} kind="chunk" colors={["#2F9548", "#27833F", "#5B3A22"]} frames={34} seed={2} />
+        <SpeedLines frame={f} direction={8} count={26} opacity={0.5} amount={0.35 + 0.65 * Math.max(b.telegraph, b.energy)} center={[0.05, -0.1]} inner={0.5} />
       </ShotCanvas>
     );
   }
@@ -294,7 +306,7 @@ const Shot02: React.FC = () => {
   const s = subAt(a);
   const pulse = 0.85 + 0.15 * Math.sin(g * 0.3) + wobble(g, 0, 0.25, 6);
   const cam: Cam = {
-    position: track3(g, [[0, [-1.2, 1.5, -50.5]], [m, [-0.6, 1.15, -51.1]]]),
+    position: track3(g, [[0, [-0.6, 1.2, -51.05]], [m, [-0.3, 1.0, -51.35]]]),
     target: [1.45, 0.4, -52.45],
     fov: 46,
   };

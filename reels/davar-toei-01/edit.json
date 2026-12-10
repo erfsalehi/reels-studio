@@ -177,6 +177,29 @@
   ],
   "sfx": [
     {
+      "src": "audio/sfx/crowd.wav",
+      "at": 0,
+      "volume": 0.12,
+      "optional": true
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 130,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/kick.wav",
+      "at": 130,
+      "volume": 0.8,
+      "optional": true
+    },
+    {
+      "src": "audio/sfx/crowd_gasp.wav",
+      "at": 132,
+      "volume": 0.45,
+      "optional": true
+    },
+    {
       "src": "audio/sfx/scratch.wav",
       "at": 159,
       "volume": 0.6
@@ -205,6 +228,12 @@
       "src": "audio/sfx/whoosh.wav",
       "at": 650,
       "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/crowd.wav",
+      "at": 660,
+      "volume": 0.12,
+      "optional": true
     },
     {
       "src": "audio/sfx/whoosh.wav",

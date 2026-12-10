@@ -1,0 +1,10 @@
+[
+  { "out": "audio/sfx/whoosh.wav", "text": "a fast clean air whoosh for a quick camera whip, short, no music", "seconds": 0.6, "influence": 0.6 },
+  { "out": "audio/sfx/boom.wav", "text": "a deep cinematic impact slam with a short low boom tail, for a title hitting the screen, no music", "seconds": 1.5, "influence": 0.5 },
+  { "out": "audio/sfx/scratch.wav", "text": "a vinyl record scratch that stops abruptly, comedic freeze-frame moment, short", "seconds": 0.7, "influence": 0.6 },
+  { "out": "audio/sfx/whistle.wav", "text": "a football referee's whistle, one sharp loud blast heard in a stadium, no music, no voices", "seconds": 1, "influence": 0.6 },
+  { "out": "audio/sfx/sting.wav", "text": "a short tense suspense riser that ends in one clean hit, game-show decision moment, no melody, no voices", "seconds": 2.2, "influence": 0.5 },
+  { "out": "audio/sfx/kick.wav", "text": "one hard football kick, a boot striking a leather ball, close and punchy, dry, no music, no voices", "seconds": 0.8, "influence": 0.6 },
+  { "out": "audio/sfx/crowd_gasp.wav", "text": "a packed football stadium crowd gasps in shock and then erupts in uproar, wide, no commentary, no music", "seconds": 3, "influence": 0.5 },
+  { "out": "audio/sfx/crowd.wav", "text": "a large football stadium crowd during a tense derby, steady excited murmur with distant chanting, wide, no commentary, no music", "seconds": 22, "influence": 0.5, "loop": true }
+]
