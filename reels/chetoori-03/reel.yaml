@@ -1,0 +1,98 @@
+version: 2
+slug: chetoori-03
+title: "چطوری ساختنش؟ · یخچال خشتی"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 62, min_s: 32, max_s: 75}
+hook: قالب یخ زیر آفتاب جلوی چشم سام آب می‌شود.
+payoff: یخِ زمستان در دل تابستان و یک لیوان شربت.
+scene: ice
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+beats:
+  - id: melt
+    vo: تا بری یه لیوان بیاری، یخت آب شده! حالا چطوری وسط کویر، یخِ زمستون رو تا تابستون نگه می‌داری؟
+    on_screen: یخ زیر آفتاب و تغییر فصل
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,3,56,236],[0.31,9,47,226],[0.56,0,85,354],[0.82,-34,96,558],[1,-114,112,670]]
+    label: یخ توی کویر؟
+    cues: [[1,"tap"],[5,"drop"],[7,"puff"],[15,"sweep"]]
+  - id: night
+    vo: برگرد به یه شبِ یخبندون. یه لایه‌ی نازک آب توی حوضِ کم‌عمق می‌ریزی. تا صبح یخ می‌زنه.
+    on_screen: آسمان شب، ریختن آب و پیشروی بلورهای یخ
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-188,170,711],[0.27,-225,74,558],[0.58,-210,25,413],[0.84,-267,0,245],[1,-268,6,231]]
+    label: شب یخبندان
+    cues: [[1,"wind"],[7,"water"],[10,"drop"],[13,"ice"],[15,"chime"]]
+  - id: wall
+    vo: صبح که آفتاب می‌زنه چی؟ سمت جنوبِ حوض یه دیوار بلند می‌سازی تا سایه‌ش بیفته روی یخ.
+    on_screen: دیوار بلند و سایهٔ روی حوض
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-303,121,455],[0.29,-339,114,604],[0.65,-347,132,571],[0.87,-297,82,425],[1,-273,16,351]]
+    label: دیوار سایه‌انداز
+    cues: [[1,"plink"],[6,"build"],[9,"build"],[12,"wind"]]
+  - id: layers
+    vo: شبِ بعد، باز روش آب می‌ریزی. چند شب که بگذره، یه لایه‌ی کلفت یخ داری. حالا کجا قایمش کنی؟
+    on_screen: افزودن چند لایه یخ و جدا شدن قطعه‌ها
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-277,24,349],[0.27,-218,12,337],[0.61,-234,10,224],[0.84,-158,65,338],[1,-129,75,313]]
+    label: لایه به لایه
+    cues: [[2,"water"],[6,"ice"],[9,"ice"],[12,"ice"],[16,"pluck"]]
+  - id: pit
+    vo: اون طرفِ حوض یه چاله‌ی بزرگ می‌کنی. یخ‌ها رو تیکه‌تیکه می‌بُری و می‌چینی تهِ چاله.
+    on_screen: گودال در برش خاک و چیدن قالب‌های یخ
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-84,54,455],[0.35,145,-27,595],[0.6,92,-73,703],[0.82,160,-104,447],[1,164,-102,406]]
+    label: گودال یخ
+    cues: [[1,"sweep"],[4,"dust"],[7,"clack"],[9,"ice"],[11,"ice"],[13,"ice"]]
+  - id: dome
+    vo: حالا با خشت یه گنبدِ ضخیم روش می‌سازی. گرما دیرتر به یخ می‌رسه. ولی اگه یه کمش آب شد چی؟
+    on_screen: گنبد پلکانی و قطره‌های آب
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,151,-62,446],[0.26,145,86,702],[0.48,161,96,753],[0.68,151,73,650],[1,149,-151,270]]
+    label: گنبد خشتی
+    cues: [[1,"build"],[5,"build"],[9,"chime"],[15,"drop"],[18,"drop"]]
+  - id: drain
+    vo: یه راه برای بیرون رفتنِ آب، تهِ چاله می‌ذاری. حالا بزن بریم وسطِ تیر!
+    on_screen: آب از کف خارج می‌شود و تابستان برمی‌گردد
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,157,-173,300],[0.36,171,-211,242],[0.63,215,-193,424],[0.9,164,50,786],[1,150,62,826]]
+    label: خروج آب
+    cues: [[1,"drop"],[6,"water"],[9,"sweep"],[12,"plink"]]
+  - id: finish
+    vo: هنوز یخ داری! تبریک می‌گم، یه یخچالِ خشتی ساختی. فقط یه سؤال، شربتِ منو کی خورد؟
+    on_screen: مقطع یخچال در تابستان و گربه کنار لیوان خالی
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,151,-76,426],[0.33,156,52,836],[0.56,145,50,839],[0.79,4,50,267],[1,39,39,146]]
+    label: یخچال خشتی
+    cues: [[1,"ice"],[3,"finish"],[9,"sweep"],[13,"purr"],[15,"pluck"]]

@@ -1,0 +1,115 @@
+version: 2
+slug: silo-fa
+title: "رازِ زیرِ سیلو"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 76, min_s: 55, max_s: 100}
+hook: "کشاورز با دیدن مأمورهای مالیات به سمت سیلو می‌دود."
+payoff: "راز اتاق زیر گندم‌ها و نقب تا انبار."
+palette: ["#102133", "#FDBF59", "#66E3CC", "#F8EDCF"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Only narrate the supplied Persian words. Iranian Persian, native colloquial Tehran accent. A quick, continuous, witty animated story. Direct, expressive, curious male storyteller. Keep brisk, around 170 words per minute, a 70 second video. Very short, clean breaths at sentence boundaries. Dry amusement on the pigsty, warm triumphant punchline. No music, no title, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFD06C", y: 1256, font_size: 73}
+music: {mode: none}
+beats:
+  - id: raid
+    source_s: 0
+    vo: "اگه مأمورای مالیات بریزن تو مزرعه، توی سیلو قایم می‌شی. جای خوبیه، ولی با میله گندم‌ها رو می‌گردن!"
+    route: video
+    cuts: 2
+    on_screen: "ورود مأمورها و جست‌وجوی سیلو"
+  - id: floor
+    source_s: 6.43
+    vo: "پس تهِ سیلو، زیر شش متر گندم، اتاق می‌سازی. میله‌های دوازده فوتیشون بهت نمی‌رسه. این می‌شه کفِ کاذب."
+    route: video
+    cuts: 2
+    on_screen: "ساخت اتاق و روشن شدن خط کف کاذب"
+  - id: candle
+    source_s: 12.99
+    vo: "ولی زیر این‌همه گندم، هوا تموم می‌شه و شمع کم‌کم خاموش می‌شه."
+    route: video
+    cuts: 1
+    on_screen: "ضعیف شدن نور شمع"
+  - id: air
+    source_s: 17.45
+    vo: "پس توی هواکشِ سیلو یه لوله قایم می‌کنی. اینم لوله‌ی تنفست!"
+    route: video
+    cuts: 1
+    on_screen: "دنبال کردن لوله تا روی بام"
+  - id: empty
+    source_s: 21.43
+    vo: "مأمورا دریچه‌ی پایین رو باز می‌کنن تا سیلو خالی شه."
+    route: video
+    cuts: 1
+    on_screen: "تخلیهٔ گندم"
+  - id: cone
+    source_s: 24.7
+    vo: "روی اتاق یه مخروطِ فولادی می‌ذاری. گندم‌ها سُر می‌خورن سمتِ دریچه. اینم قیفِ تخلیه."
+    route: video
+    cuts: 2
+    on_screen: "نمای شیب فلزی کف"
+  - id: hollow
+    source_s: 30.38
+    vo: "میان تو، پا می‌کوبن روی قیف. صداش توخالیه!"
+    route: video
+    cuts: 1
+    on_screen: "صدای قدم‌ها روی فلز"
+  - id: sand
+    source_s: 33.67
+    vo: "پس زیرِ قیف رو با ماسه پُر می‌کنی تا مثل زمینِ سفت صدا بده. اینم لایه‌ی ماسه."
+    route: video
+    cuts: 2
+    on_screen: "پر شدن فضای بالای اتاق"
+  - id: smoke
+    source_s: 39.42
+    vo: "روی سقف دود راه می‌ندازن. دود از لوله می‌ریزه تو!"
+    route: video
+    cuts: 1
+    on_screen: "حرکت دود تا اتاق"
+  - id: pen
+    source_s: 43.26
+    vo: "پس لوله رو از زیرِ زمین می‌بری تا خوکدونی. هواکشت اونجاست! کی اونجا رو بو می‌کشه؟"
+    route: video
+    cuts: 2
+    on_screen: "حرکت افقی تا آغل"
+  - id: camp
+    source_s: 48.72
+    vo: "توی حیاط چادر می‌زنن تا از گرسنگی بمیری."
+    route: video
+    cuts: 1
+    on_screen: "چادرها و آتش"
+  - id: tunnel
+    source_s: 51.45
+    vo: "پس تا انبار یه تونل هجده متری می‌کَنی. اینم راهِ فرار!"
+    route: video
+    cuts: 1
+    on_screen: "حرکت از سیلو تا انبار"
+  - id: weight
+    source_s: 55.96
+    vo: "اون شش متر گندم هم حساب‌شده‌ست. اصطکاک باعث می‌شه دیوارها بیشترِ وزن رو تحمل کنن."
+    route: video
+    cuts: 2
+    on_screen: "نمای کامل سیلو و تماس گندم با دیوار"
+  - id: heap
+    source_s: 61.04
+    vo: "اگه کُپه‌ش کنی، کلِ وزن می‌افته روی سقفت."
+    route: video
+    cuts: 1
+    on_screen: "مقایسه با تودهٔ پهنِ گندم"
+  - id: room
+    source_s: 63.77
+    vo: "یه فانوسِ نفتی، یه بشکه شرابِ سیب و یه موش که بالای سرت گندم می‌جَوه!"
+    route: video
+    cuts: 1
+    on_screen: "فانوس، بشکه و موش بالای اتاق"
+  - id: vault
+    source_s: 67.88
+    hold_s: 0.18
+    vo: "تبریک می‌گم! مخفیگاهِ یه قاچاقچی رو ساختی!"
+    route: video
+    cuts: 1
+    on_screen: "نمای پایانی مزرعه و تونل"
+notes: "بازگویی فارسی یک داستان تخیلی از ویدیوی ارسالی کاربر. ابعاد و سازوکارها برگرفته از همان روایت‌اند. برای بازبینی داخلی."

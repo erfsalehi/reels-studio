@@ -13,7 +13,7 @@ that date; model rankings come from public leaderboards and were not tested on t
 | Look matching | `reel-critic` agent (dream-loop pattern) | Keep the pattern; judged on one contact sheet |
 | Voice + caption timing | Gemini TTS via OpenRouter, word timings from a Scribe v2 transcript aligned to the script | Replaced ElevenLabs v4 as the default (still available) |
 | Images | Seedream 5.5 via OpenRouter | Default changed; used for backgrounds, not look approval |
-| Music | Lyria 3 via OpenRouter | Keep for now; Google labels it legacy |
+| Music | [Lyria 4 directly through Gemini](LYRIA.md) | Available by request since 2026-12-17. Existing OpenRouter options remain available. |
 | Image → 3D | Hunyuan3D 2.1 (free HF Space) | Keep as the free option; behind current paid models |
 | Rigging | Rigify + automatic weights in Blender, through the MCP | Replaced UniRig on Replicate (2026‑12‑05) |
 | Edit | Remotion 4.0.548 | Keep |
@@ -99,10 +99,11 @@ in the beat's `tts` (a sukun where a vowel must not be dropped or added: «پِ�
 
 ## Music and sound effects
 
-Music: `google/lyria-3-clip-preview` (30 s, $0.04) and `google/lyria-3-pro-preview` through
-OpenRouter chat completions with audio output. Lyria 3.5 is current but is not on OpenRouter;
-ElevenLabs Music has the clearest written clearance for social video. Sound effects: the
-compositor plays built-in effects from `@remotion/sfx` (`"src": "builtin:<name>"`) or any file.
+[Lyria 4](LYRIA.md) uses the [Gemini API](https://ai.google.dev/gemini-api/docs/music-generation)
+with a paid key, an instrumental prompt and 48 kHz stereo WAV output. For Hala Chi use `--lyria`
+on the channel build. The local score remains available without a key. Other supported routes include
+the existing OpenRouter Lyria 3 options and licensed files. The compositor plays built-in effects
+from `@remotion/sfx` (`"src": "builtin:<name>"`) or local Foley.
 
 ## Hunyuan3D 2.1 (image → textured 3D asset)
 

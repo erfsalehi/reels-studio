@@ -1,0 +1,85 @@
+version: 2
+slug: ams-double-take-08
+title: Amsterdam Double Take · The bike lane that almost became stairs
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A bicycle wheel crosses the arch. A ghosted staircase rises under the wheel with the label PROPOSED.
+payoff: Putting the museum entrances in the side walls kept the route through the middle clear.
+cta: Do you ride through the passage or cycle around it?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: The bike lane through the Rijksmuseum almost became a staircase.
+    on_screen: A bicycle wheel crosses the arch. A ghosted staircase rises under the wheel with the label PROPOSED.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: When Amsterdam provided the land for the museum, it had a condition. People had to be able to get through to
+      the neighbourhoods south of it.
+    on_screen: A plan of the city folds around the building site. Preserve one gold line north to south as the museum rises.
+    route: three
+    cuts: 3
+  - id: beat3
+    vo: Even cars used the passage. In nineteen thirty-one, they were banned over concerns about vibrations damaging
+      the building.
+    on_screen: Match the same axis to a period car. Ripples travel up the piers before the car fades at the date.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: Then, around the year two thousand, a renovation plan put the museum entrance right in the middle. Exactly
+      where the bikes went.
+    on_screen: Overlay the unbuilt plan on the present floor. Stop the bright route at the first stair.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: After protests and a redesign, the entrances moved to the sides. The passage reopened in twenty thirteen.
+    on_screen: Split the stair graphic and reveal the doorways in the walls. Restore the uninterrupted gold line.
+    route: three
+    cuts: 2
+  - id: return
+    vo: Next time you ride through, look at those doors. Their position is part of the reason you can keep going
+      straight.
+    on_screen: Return to the moving wheel at the same height. Hold a wide view of the doors on both sides.
+    route: three
+    cuts: 2
+notes: The original land condition protected a public passage. It did not specifically require a cycle lane. The
+  central entrance was a proposal. Mark it as unbuilt, and keep the 1931 car ban separate from the 2013 reopening.
+location: Rijksmuseum passage
+district: Museumkwartier
+cover: Stairs in the bike lane?
+anchor: The museum entrances in the side walls
+caption: >-
+  The side doors of the Rijksmuseum tell you where the bike lane almost ended. Do you ride through the passage or
+  cycle around it?
+
+
+  #Amsterdam #Rijksmuseum #AmsterdamDoubleTake
+sources:
+  Amsterdam Bike City · The public passage and the redesign: https://bikecity.amsterdam.nl/en/rijksmuseum-passage-how-one-of-the-most-precious-bike-paths-in-town-nearly-was-lost/

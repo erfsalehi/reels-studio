@@ -1,0 +1,350 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "melt"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "night"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "wall"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "layers"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "pit"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "dome"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "drain"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_08",
+      "beat": "finish"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "یخ توی کویر؟",
+      "from": 0,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "none"
+    },
+    {
+      "type": "chip",
+      "text": "شب یخبندان",
+      "from": 267,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "دیوار سایه‌انداز",
+      "from": 478,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "لایه به لایه",
+      "from": 671,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "گودال یخ",
+      "from": 867,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "گنبد خشتی",
+      "from": 1054,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "خروج آب",
+      "from": 1249,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "text",
+      "text": "یخچال خشتی",
+      "from": 1375,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 95,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 7,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 38,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/puff.wav",
+      "at": 63,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 152,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 230,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 298,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 331,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 388,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 400,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/plink.wav",
+      "at": 436,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 493,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 515,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 557,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 640,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 682,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 697,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 728,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 782,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 832,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/dust.wav",
+      "at": 856,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 905,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 916,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 949,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 965,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 1004,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 1041,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 1099,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 1168,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 1189,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 1223,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1268,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1308,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/plink.wav",
+      "at": 1327,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/ice.wav",
+      "at": 1364,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/finish.wav",
+      "at": 1391,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1466,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/purr.wav",
+      "at": 1505,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 1517,
+      "volume": 0.34
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "music": "audio/score.wav",
+  "musicVolume": 0.19,
+  "musicDuck": 0.53,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFDA63",
+    "y": 1328,
+    "fontSize": 82,
+    "maxLines": 1,
+    "wordsPerGroup": 3
+  }
+}

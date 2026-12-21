@@ -1,0 +1,126 @@
+version: 2
+slug: chetoori-36
+title: "چطوری ساختنش؟ · دزدِ آب"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 58, min_s: 42, max_s: 72}
+hook: "نُقل با سبیل خیس از لب تشت برمی‌گردد. سه لیس چه ربطی به آب یک باغ دارد؟"
+payoff: "صبح مردی با یک ماهی گنده سراغ نُقل آمده. همان صاحب باغ انار!"
+palette: ["#14254b", "#15c4c0", "#ffae49", "#dd3733", "#ffe4a3"]
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. Warm, mischievous documentary storyteller eagerly confiding a secret to one friend. Hook instantly. Brisk natural pace, 160 Persian words per minute. Pronounce noghl as the name of the cat and mir-aab as the water keeper. Let the tea misunderstanding and the last reveal land. A half-beat after the final question, smile on the last three words. Keep the recording close to 54 seconds. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: generated, model: lyria-4, bpm: 102}
+cast:
+  - {id: sami, name: سام, humanoid: true, description: "معمار جوان با جلیقهٔ فیروزه‌ای و شال قرمز"}
+  - {id: noghl, name: نُقل, description: "گربهٔ نارنجی با سینه و سبیل سفید و قلادهٔ فیروزه‌ای"}
+  - {id: mirab, name: میراب, humanoid: true, description: "میراب با دستار شیری و جلیقهٔ نیلی"}
+  - {id: farmer, name: باغدار, humanoid: true, description: "همسایه با شال اناری و کلاه نمدی منقوش"}
+scene: fenjan
+logline: "سام دو فنجان تا نوبت آب باغش فاصله دارد. چرا فنجان دوم تمام نمی‌شود؟"
+props: ["ساعت آبی","تشت مسی","فنجان سوراخ‌دار","سنگ‌ریزه","انار","سینی ماهی"]
+notes: "قصه تخیلی است. شیوهٔ تقسیم نوبت آب و شمارش با سنگ‌ریزه از https://www.iranicaonline.org/articles/abyari-irrigation-in-iran/ . زمان و مقیاس برای نمایش سازوکار فشرده شده‌اند."
+beats:
+  - id: hook
+    vo: "این گربه هر شب از باغِ تو آب می‌دزده! اونم با سه تا لیس!"
+    on_screen: "نمای نزدیک نُقل با سبیل خیس و سه قطرهٔ آب روی لبهٔ تشت. چشمش به دوربین بیفتد."
+    route: three
+    cast: [noghl]
+    cuts: 3
+    view: [[0,49,100,128],[0.23,54,102,156],[0.52,33,91,209],[0.71,40,90,183],[1,28,84,144]]
+    label: "چطور؟"
+    label_word: 0
+    caption_ends: [2,4,7,9,11,14]
+    cues: [[0,"purr"],[8,"plink"],[12,"drop"]]
+  - id: turn
+    vo: "آبِ قنات اول می‌ره تو باغِ انارِ همسایه. نوبتِ تو که بشه، میراب آب رو برمی‌گردونه سمتِ باغِ تو."
+    on_screen: "حرکت از خروجی قنات و دوراهی روی درخت پربار، بعد تا باغ خشک. صاحب باغ انار کنار جوی بایستد."
+    route: three
+    cast: [farmer]
+    cuts: 3
+    view: [[0,0,133,216],[0.22,-14,44,299],[0.41,-113,-34,197],[0.57,-52,3,382],[0.72,0,10,258],[0.91,111,-26,246],[1,128,-29,229]]
+    label: "نوبتِ کیه؟"
+    label_word: 3
+    caption_ends: [2,5,8,11,13,16,19]
+    cues: [[0,"water"],[6,"pluck"],[12,"sweep"]]
+  - id: tea
+    vo: "نصفه‌شب می‌پرسی چقدر مونده؟ می‌گه دو تا فنجون! می‌گی عمو، من چایی نخواستم!"
+    on_screen: "در ایوان شبانهٔ میراب با عمامهٔ کرم، سام یک استکان چای خیالی می‌بیند و میراب به تشت اشاره می‌کند."
+    route: three
+    cast: [sami, mirab]
+    cuts: 3
+    view: [[0,0,181,383],[0.19,64,96,217],[0.39,-65,98,165],[0.59,-32,100,239],[0.78,49,107,208],[1,55,96,171]]
+    label: "دو تا فنجون؟"
+    label_word: 5
+    caption_ends: [2,4,7,9,11,13]
+    cues: [[0,"wind"],[7,"clack"],[11,"plink"]]
+  - id: sink
+    vo: "یه کاسه‌ی مسی می‌ذاره روی آب. تهش یه سوراخ ریزه. آب کم‌کم میاد تو، تا کاسه می‌ره زیرِ آب."
+    on_screen: "نمای برشی از کاسهٔ مسی و روزنهٔ کف. به موازات پرشدن، خط آب داخلی بالا بیاید و کاسه فرو برود."
+    route: three
+    cast: [mirab]
+    cuts: 3
+    view: [[0,-23,76,237],[0.24,2,70,173],[0.45,0,61,83],[0.58,0,58,78],[0.78,0,55,145],[1,0,54,167]]
+    label: "ساعتِ آبی"
+    label_word: 6
+    caption_ends: [3,6,9,11,14,16,19]
+    cues: [[0,"tap"],[8,"drop"],[12,"water"],[17,"clack"]]
+  - id: count
+    vo: "این شد یه فنجون! میراب یه سنگ‌ریزه می‌ذاره کنار، کاسه رو خالی می‌کنه و دوباره می‌ذاره روی آب."
+    on_screen: "یک سنگ فیروزه‌ای از این سمت به سمت دیگر می‌رود. میراب کاسه را بلند می‌کند و آبش را در تشت می‌ریزد."
+    route: three
+    cast: [mirab]
+    cuts: 3
+    view: [[0,0,50,175],[0.25,-48,68,227],[0.41,-57,41,134],[0.56,-24,67,211],[0.74,-11,94,216],[1,3,69,174]]
+    label: "یکی دیگه مونده"
+    label_word: 3
+    caption_ends: [2,4,7,9,11,14,16,18]
+    cues: [[2,"chime"],[7,"tap"],[11,"water"],[16,"drop"]]
+  - id: thief
+    vo: "ولی دومی هرچی صبر می‌کنی غرق نمی‌شه! ببین! تا میراب چُرت می‌زنه، نُقل از توی کاسه آب می‌خوره!"
+    on_screen: "چشم‌های میراب بسته می‌شود. نُقل از لبهٔ راست به کاسه نزدیک می‌شود و با زبان آب را لیس می‌زند."
+    route: three
+    cast: [mirab, noghl]
+    cuts: 3
+    view: [[0,0,66,156],[0.26,0,64,173],[0.47,-44,90,266],[0.585,-85,103,145],[0.74,-4,88,228],[0.88,33,88,155],[1,24,80,123]]
+    label: "گیرت آوردم!"
+    label_word: 12
+    caption_ends: [2,5,7,10,12,15,18]
+    cues: [[0,"tap"],[6,"pluck"],[10,"puff"],[15,"drop"]]
+  - id: extra
+    vo: "کاسه سبک می‌شه، دیرتر می‌ره زیر آب. یعنی تا این داره آب می‌خوره، درختای همسایه هم دارن آب می‌خورن!"
+    on_screen: "کاسه با هر لیس کمی بالا می‌آید. برش به شاخ و برگ انارها و ادامهٔ جریان آب همان جوی."
+    route: three
+    cast: [noghl]
+    cuts: 3
+    view: [[0,4,68,116],[0.19,0,64,105],[0.38,15,74,164],[0.57,26,88,151],[0.67,28,87,172],[0.68,-34,23,288],[0.83,-99,-10,224],[1,-124,-38,164]]
+    label: "وقتِ اضافه"
+    label_word: 0
+    caption_ends: [3,5,7,10,13,16,19]
+    cues: [[1,"plink"],[7,"purr"],[13,"water"]]
+  - id: release
+    vo: "بالاخره نُقل سیر می‌شه. تَق! کاسه رفت پایین. آب رسید به باغت!"
+    on_screen: "نُقل بلند می‌شود، کاسه به کف تشت می‌رسد و دریچهٔ جوی مسیر را تغییر می‌دهد. آب تا درخت تشنه پیش می‌رود."
+    route: three
+    cast: [noghl]
+    cuts: 3
+    view: [[0,28,88,195],[0.23,26,92,192],[0.38,0,55,166],[0.525,0,58,174],[0.53,0,36,255],[0.72,35,5,280],[0.9,122,-52,245],[1,120,-53,216]]
+    label: "نوبتِ تو شد"
+    label_word: 7
+    caption_ends: [2,4,7,9,12]
+    cues: [[0,"purr"],[4,"clack"],[8,"water"],[10,"chime"]]
+  - id: finish
+    vo: "صبح یکی با یه ماهیِ گنده اومده دنبالِ نُقل. حدس بزن کیه؟ صاحبِ باغِ انار!"
+    on_screen: "ماهی بزرگ روی سینی قلمکار از چپ به سمت نُقل می‌آید. دوربین بالا می‌رود و همان مرد باغ انار چشمک می‌زند."
+    route: three
+    cast: [noghl, farmer]
+    cuts: 3
+    view: [[0,-11,72,172],[0.23,1,73,137],[0.42,33,86,174],[0.62,56,94,139],[0.69,23,85,186],[0.78,-31,97,279],[0.862,-52,116,167],[1,0,92,266]]
+    label: "شریک جُرم!"
+    label_word: 11
+    caption_ends: [3,6,9,12,15]
+    cues: [[1,"sweep"],[4,"plink"],[10,"purr"],[12,"finish"]]

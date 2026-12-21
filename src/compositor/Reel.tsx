@@ -37,9 +37,12 @@ const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
       content = <Img src={reelFile(`${shot.src}/${String(n).padStart(shot.digits ?? 4, "0")}.png`)} style={fill} />;
       break;
     }
-    case "video":
-      content = <OffthreadVideo src={reelFile(shot.src)} trimBefore={shot.trimStartFrames ?? 0} muted style={fill} />;
+    case "video": {
+      const g = shot.grade;
+      const filter = g ? `brightness(${g.brightness}) saturate(${g.saturation}) contrast(${g.contrast})` : undefined;
+      content = <OffthreadVideo src={reelFile(shot.src)} trimBefore={shot.trimStartFrames ?? 0} muted style={{...fill, filter}} />;
       break;
+    }
     case "image":
       content = <Img src={reelFile(shot.src)} style={fill} />;
       break;

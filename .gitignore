@@ -44,6 +44,7 @@ reels/**/*.tiff
 reels/**/*.exr
 reels/**/*.hdr
 # audio
+reels/*/audio/lyria/
 reels/**/*.wav
 reels/**/*.mp3
 reels/**/*.m4a

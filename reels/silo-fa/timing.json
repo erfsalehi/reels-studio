@@ -1,0 +1,185 @@
+{
+  "fps": 30,
+  "total_frames": 2127,
+  "total_s": 70.9,
+  "vo_start_frame": 0,
+  "vo_end_s": 70.72,
+  "beats": [
+    {
+      "id": "raid",
+      "start_s": 0,
+      "end_s": 6.404,
+      "start_frame": 0,
+      "frames": 192,
+      "words": [
+        0,
+        18
+      ]
+    },
+    {
+      "id": "floor",
+      "start_s": 6.404,
+      "end_s": 13.153,
+      "start_frame": 192,
+      "frames": 203,
+      "words": [
+        18,
+        36
+      ]
+    },
+    {
+      "id": "candle",
+      "start_s": 13.153,
+      "end_s": 17.368,
+      "start_frame": 395,
+      "frames": 126,
+      "words": [
+        36,
+        48
+      ]
+    },
+    {
+      "id": "air",
+      "start_s": 17.368,
+      "end_s": 21.556,
+      "start_frame": 521,
+      "frames": 126,
+      "words": [
+        48,
+        59
+      ]
+    },
+    {
+      "id": "empty",
+      "start_s": 21.556,
+      "end_s": 24.638,
+      "start_frame": 647,
+      "frames": 92,
+      "words": [
+        59,
+        69
+      ]
+    },
+    {
+      "id": "cone",
+      "start_s": 24.638,
+      "end_s": 30.344,
+      "start_frame": 739,
+      "frames": 171,
+      "words": [
+        69,
+        83
+      ]
+    },
+    {
+      "id": "hollow",
+      "start_s": 30.344,
+      "end_s": 33.739,
+      "start_frame": 910,
+      "frames": 102,
+      "words": [
+        83,
+        91
+      ]
+    },
+    {
+      "id": "sand",
+      "start_s": 33.739,
+      "end_s": 39.257,
+      "start_frame": 1012,
+      "frames": 166,
+      "words": [
+        91,
+        108
+      ]
+    },
+    {
+      "id": "smoke",
+      "start_s": 39.257,
+      "end_s": 43.09,
+      "start_frame": 1178,
+      "frames": 115,
+      "words": [
+        108,
+        118
+      ]
+    },
+    {
+      "id": "pen",
+      "start_s": 43.09,
+      "end_s": 48.757,
+      "start_frame": 1293,
+      "frames": 170,
+      "words": [
+        118,
+        134
+      ]
+    },
+    {
+      "id": "camp",
+      "start_s": 48.757,
+      "end_s": 51.513,
+      "start_frame": 1463,
+      "frames": 82,
+      "words": [
+        134,
+        142
+      ]
+    },
+    {
+      "id": "tunnel",
+      "start_s": 51.513,
+      "end_s": 55.729,
+      "start_frame": 1545,
+      "frames": 127,
+      "words": [
+        142,
+        153
+      ]
+    },
+    {
+      "id": "weight",
+      "start_s": 55.729,
+      "end_s": 61.042,
+      "start_frame": 1672,
+      "frames": 159,
+      "words": [
+        153,
+        168
+      ]
+    },
+    {
+      "id": "heap",
+      "start_s": 61.042,
+      "end_s": 63.81,
+      "start_frame": 1831,
+      "frames": 83,
+      "words": [
+        168,
+        176
+      ]
+    },
+    {
+      "id": "room",
+      "start_s": 63.81,
+      "end_s": 67.872,
+      "start_frame": 1914,
+      "frames": 122,
+      "words": [
+        176,
+        191
+      ]
+    },
+    {
+      "id": "vault",
+      "start_s": 67.872,
+      "end_s": 70.9,
+      "start_frame": 2036,
+      "frames": 91,
+      "words": [
+        191,
+        198
+      ]
+    }
+  ]
+}

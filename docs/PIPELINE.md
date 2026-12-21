@@ -129,8 +129,13 @@ keep working on the edit.
 
 ## 9 · Edit
 
-1. Music: `reel music <slug>` (or a licensed file in `audio/`). Ask for "no vocals".
-   Sound effects: list them in `audio/sfx/jobs.json` as `[{ "out": "audio/sfx/hit.wav", "text": "…",
+1. Choose an instrumental bed after locking narration. For [Lyria 4](LYRIA.md), preview with
+   `reel music <slug> --model lyria-4 --dry-run`. Remove `--dry-run` for a paid generation on a cache miss.
+   Use `audio/lyria-bed.wav` in the edit. The [Hala Chi build](../channels/chetoori/channel.md) handles this
+   with `--lyria`. Existing local, licensed and OpenRouter music paths remain available.
+   Hala Chi uses [local Foley](LOCAL-FOLEY.md). Check `reel foley --list` and create `foley.cues` in the
+   script. Run `reel foley <slug> --audition` and check the synchronized mix before rendering.
+   For optional ElevenLabs generation in other channels, list effects in `audio/sfx/jobs.json` as `[{ "out": "audio/sfx/hit.wav", "text": "…",
    "seconds": 1 }]` and run `reel sfx <slug>`. With `ELEVENLABS_API_KEY` set it generates each one
    into `audio/sfx/eleven/`, and the render plays that version in place of `audio/sfx/hit.wav`.
    Without the key it makes nothing and the reel keeps the sounds it has. Describe the source, the

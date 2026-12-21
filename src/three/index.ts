@@ -20,3 +20,4 @@ export * from "./eggs";
 export * from "./heroWear";
 export * from "./crime";
 export * from "./court";
+export * from "./building";

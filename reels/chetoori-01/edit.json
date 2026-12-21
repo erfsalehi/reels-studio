@@ -1,0 +1,308 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "heat"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "window"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "build"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "gust"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "exit"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "pool"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "cool"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_08",
+      "beat": "finish"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "بدون برق؟",
+      "from": 0,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "none"
+    },
+    {
+      "type": "chip",
+      "text": "رو به باد",
+      "from": 487,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "ورود هوا",
+      "from": 689,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "راه خروج",
+      "from": 837,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "حوض زیر برج",
+      "from": 1007,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "خنک شدن با تبخیر",
+      "from": 1186,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "text",
+      "text": "بادگیر یزد",
+      "from": 1310,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 95,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 4,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 68,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 100,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 137,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 213,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/dust.wav",
+      "at": 256,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/puff.wav",
+      "at": 292,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 361,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 379,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 487,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 509,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 550,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 602,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 616,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 664,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 707,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 765,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 833,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 853,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 898,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/puff.wav",
+      "at": 968,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 1048,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1072,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 1113,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 1156,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 1177,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 1201,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 1243,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/finish.wav",
+      "at": 1304,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1363,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/purr.wav",
+      "at": 1409,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 1436,
+      "volume": 0.34
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "music": "audio/score.wav",
+  "musicVolume": 0.19,
+  "musicDuck": 0.53,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFDA63",
+    "y": 1328,
+    "fontSize": 82,
+    "maxLines": 1,
+    "wordsPerGroup": 3
+  }
+}

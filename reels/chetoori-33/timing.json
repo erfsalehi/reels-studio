@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 2019,
+  "total_s": 67.3,
+  "vo_start_frame": 0,
+  "vo_end_s": 66.5,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 6.275,
+      "start_frame": 0,
+      "frames": 188,
+      "words": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": "ride",
+      "start_s": 6.275,
+      "end_s": 13.87,
+      "start_frame": 188,
+      "frames": 228,
+      "words": [
+        20,
+        42
+      ]
+    },
+    {
+      "id": "swap",
+      "start_s": 13.87,
+      "end_s": 19.635,
+      "start_frame": 416,
+      "frames": 173,
+      "words": [
+        42,
+        62
+      ]
+    },
+    {
+      "id": "nap",
+      "start_s": 19.635,
+      "end_s": 26.415,
+      "start_frame": 589,
+      "frames": 203,
+      "words": [
+        62,
+        79
+      ]
+    },
+    {
+      "id": "pass",
+      "start_s": 26.415,
+      "end_s": 33.285,
+      "start_frame": 792,
+      "frames": 207,
+      "words": [
+        79,
+        101
+      ]
+    },
+    {
+      "id": "chain",
+      "start_s": 33.285,
+      "end_s": 41.41,
+      "start_frame": 999,
+      "frames": 243,
+      "words": [
+        101,
+        127
+      ]
+    },
+    {
+      "id": "night",
+      "start_s": 41.41,
+      "end_s": 49.33,
+      "start_frame": 1242,
+      "frames": 238,
+      "words": [
+        127,
+        152
+      ]
+    },
+    {
+      "id": "susa",
+      "start_s": 49.33,
+      "end_s": 56.175,
+      "start_frame": 1480,
+      "frames": 205,
+      "words": [
+        152,
+        169
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 56.175,
+      "end_s": 67.3,
+      "start_frame": 1685,
+      "frames": 334,
+      "words": [
+        169,
+        194
+      ]
+    }
+  ]
+}

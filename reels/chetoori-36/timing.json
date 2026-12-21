@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 1646,
+  "total_s": 54.867,
+  "vo_start_frame": 0,
+  "vo_end_s": 54.07,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 4.03,
+      "start_frame": 0,
+      "frames": 121,
+      "words": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "turn",
+      "start_s": 4.03,
+      "end_s": 10.295,
+      "start_frame": 121,
+      "frames": 188,
+      "words": [
+        14,
+        33
+      ]
+    },
+    {
+      "id": "tea",
+      "start_s": 10.295,
+      "end_s": 15.34,
+      "start_frame": 309,
+      "frames": 151,
+      "words": [
+        33,
+        46
+      ]
+    },
+    {
+      "id": "sink",
+      "start_s": 15.34,
+      "end_s": 22.39,
+      "start_frame": 460,
+      "frames": 212,
+      "words": [
+        46,
+        65
+      ]
+    },
+    {
+      "id": "count",
+      "start_s": 22.39,
+      "end_s": 28.47,
+      "start_frame": 672,
+      "frames": 182,
+      "words": [
+        65,
+        83
+      ]
+    },
+    {
+      "id": "thief",
+      "start_s": 28.47,
+      "end_s": 36.69,
+      "start_frame": 854,
+      "frames": 247,
+      "words": [
+        83,
+        101
+      ]
+    },
+    {
+      "id": "extra",
+      "start_s": 36.69,
+      "end_s": 43.3,
+      "start_frame": 1101,
+      "frames": 198,
+      "words": [
+        101,
+        120
+      ]
+    },
+    {
+      "id": "release",
+      "start_s": 43.3,
+      "end_s": 48.49,
+      "start_frame": 1299,
+      "frames": 156,
+      "words": [
+        120,
+        132
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 48.49,
+      "end_s": 54.87,
+      "start_frame": 1455,
+      "frames": 191,
+      "words": [
+        132,
+        147
+      ]
+    }
+  ]
+}

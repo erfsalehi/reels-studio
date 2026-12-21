@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 2284,
+  "total_s": 76.133,
+  "vo_start_frame": 0,
+  "vo_end_s": 75.32,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 8.37,
+      "start_frame": 0,
+      "frames": 251,
+      "words": [
+        0,
+        26
+      ]
+    },
+    {
+      "id": "cave",
+      "start_s": 8.37,
+      "end_s": 16.58,
+      "start_frame": 251,
+      "frames": 246,
+      "words": [
+        26,
+        50
+      ]
+    },
+    {
+      "id": "glass",
+      "start_s": 16.58,
+      "end_s": 25.5,
+      "start_frame": 497,
+      "frames": 268,
+      "words": [
+        50,
+        72
+      ]
+    },
+    {
+      "id": "gutter",
+      "start_s": 25.5,
+      "end_s": 33.27,
+      "start_frame": 765,
+      "frames": 233,
+      "words": [
+        72,
+        96
+      ]
+    },
+    {
+      "id": "pages",
+      "start_s": 33.27,
+      "end_s": 41.83,
+      "start_frame": 998,
+      "frames": 257,
+      "words": [
+        96,
+        117
+      ]
+    },
+    {
+      "id": "wheel",
+      "start_s": 41.83,
+      "end_s": 50.09,
+      "start_frame": 1255,
+      "frames": 248,
+      "words": [
+        117,
+        139
+      ]
+    },
+    {
+      "id": "lift",
+      "start_s": 50.09,
+      "end_s": 58.06,
+      "start_frame": 1503,
+      "frames": 239,
+      "words": [
+        139,
+        166
+      ]
+    },
+    {
+      "id": "stamp",
+      "start_s": 58.06,
+      "end_s": 66.11,
+      "start_frame": 1742,
+      "frames": 241,
+      "words": [
+        166,
+        186
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 66.11,
+      "end_s": 76.12,
+      "start_frame": 1983,
+      "frames": 301,
+      "words": [
+        186,
+        208
+      ]
+    }
+  ]
+}

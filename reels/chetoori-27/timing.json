@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 2238,
+  "total_s": 74.6,
+  "vo_start_frame": 0,
+  "vo_end_s": 73.8,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 9.83,
+      "start_frame": 0,
+      "frames": 295,
+      "words": [
+        0,
+        25
+      ]
+    },
+    {
+      "id": "footprints",
+      "start_s": 9.83,
+      "end_s": 16.62,
+      "start_frame": 295,
+      "frames": 204,
+      "words": [
+        25,
+        46
+      ]
+    },
+    {
+      "id": "dig",
+      "start_s": 16.62,
+      "end_s": 24.37,
+      "start_frame": 499,
+      "frames": 232,
+      "words": [
+        46,
+        68
+      ]
+    },
+    {
+      "id": "sun",
+      "start_s": 24.37,
+      "end_s": 32.37,
+      "start_frame": 731,
+      "frames": 240,
+      "words": [
+        68,
+        89
+      ]
+    },
+    {
+      "id": "spring",
+      "start_s": 32.37,
+      "end_s": 38.71,
+      "start_frame": 971,
+      "frames": 190,
+      "words": [
+        89,
+        111
+      ]
+    },
+    {
+      "id": "pipes",
+      "start_s": 38.71,
+      "end_s": 46.23,
+      "start_frame": 1161,
+      "frames": 226,
+      "words": [
+        111,
+        134
+      ]
+    },
+    {
+      "id": "soil",
+      "start_s": 46.23,
+      "end_s": 54.89,
+      "start_frame": 1387,
+      "frames": 260,
+      "words": [
+        134,
+        156
+      ]
+    },
+    {
+      "id": "flower",
+      "start_s": 54.89,
+      "end_s": 63.1,
+      "start_frame": 1647,
+      "frames": 246,
+      "words": [
+        156,
+        179
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 63.1,
+      "end_s": 74.6,
+      "start_frame": 1893,
+      "frames": 345,
+      "words": [
+        179,
+        201
+      ]
+    }
+  ]
+}

@@ -91,6 +91,11 @@ const shotUnion = <F extends z.ZodType>(framesSchema: F) =>
       type: z.literal("video"),
       src: z.string().min(1),
       trimStartFrames: z.number().int().min(0).optional(),
+      grade: z.object({
+        brightness: z.number().positive().default(1),
+        saturation: z.number().nonnegative().default(1),
+        contrast: z.number().positive().default(1),
+      }).optional(),
       ...shotBase(framesSchema),
     }),
     z.object({ type: z.literal("image"), src: z.string().min(1), ...shotBase(framesSchema) }),
@@ -280,7 +285,19 @@ const ChoicesOverlay = z.object({
   keyFont: z.string().optional(),
 });
 
-export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay, TagOverlay, ScoreBugOverlay, ChipOverlay, StepsOverlay, ChoicesOverlay]);
+/** An opaque replacement for type baked into supplied footage. Only the glyphs animate. */
+const TranslationOverlay = z.object({
+  type: z.literal("translation"),
+  ...graphicBase,
+  x: z.number(), y: z.number(),
+  width: z.number().positive(), height: z.number().positive(),
+  words: z.array(z.object({ text: z.string().min(1), at: localFrame })).min(1),
+  detail: z.string().min(1).optional(),
+  accent: z.string().optional(),
+  fontSize: z.number().positive(),
+});
+export type TranslationOverlay = z.infer<typeof TranslationOverlay>;
+export const Overlay = z.discriminatedUnion("type", [BidOverlay, TextOverlay, TagOverlay, ScoreBugOverlay, ChipOverlay, StepsOverlay, ChoicesOverlay, TranslationOverlay]);
 export type Overlay = z.infer<typeof Overlay>;
 export type BidOverlay = z.infer<typeof BidOverlay>;
 export type TextOverlay = z.infer<typeof TextOverlay>;

@@ -7,5 +7,10 @@ Config.setCodec("h264");
 Config.setPixelFormat("yuv420p");
 Config.setColorSpace("bt709");
 Config.setCrf(16);
-Config.setX264Preset("slow");
-Config.setConcurrency(4);
+const quiet = process.env.REEL_LOW_LOAD === "1";
+Config.setX264Preset(quiet ? "veryfast" : "slow");
+Config.setConcurrency(quiet ? 1 : 4);
+if (quiet) {
+  Config.setDisallowParallelEncoding(true);
+  Config.overrideFfmpegCommand(({ args }) => [...args.slice(0, -1), "-threads", "1", args.at(-1)!]);
+}

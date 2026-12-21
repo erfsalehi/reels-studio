@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "total_frames": 1527,
+  "total_s": 50.9,
+  "vo_start_frame": 0,
+  "vo_end_s": 50.09,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 3.905,
+      "start_frame": 0,
+      "frames": 117,
+      "words": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "beat2",
+      "start_s": 3.905,
+      "end_s": 11.68,
+      "start_frame": 117,
+      "frames": 233,
+      "words": [
+        10,
+        29
+      ]
+    },
+    {
+      "id": "beat3",
+      "start_s": 11.68,
+      "end_s": 17.6,
+      "start_frame": 350,
+      "frames": 178,
+      "words": [
+        29,
+        48
+      ]
+    },
+    {
+      "id": "beat4",
+      "start_s": 17.6,
+      "end_s": 21.88,
+      "start_frame": 528,
+      "frames": 128,
+      "words": [
+        48,
+        61
+      ]
+    },
+    {
+      "id": "beat5",
+      "start_s": 21.88,
+      "end_s": 29.665,
+      "start_frame": 656,
+      "frames": 234,
+      "words": [
+        61,
+        81
+      ]
+    },
+    {
+      "id": "beat6",
+      "start_s": 29.665,
+      "end_s": 40.985,
+      "start_frame": 890,
+      "frames": 340,
+      "words": [
+        81,
+        113
+      ]
+    },
+    {
+      "id": "return",
+      "start_s": 40.985,
+      "end_s": 50.89,
+      "start_frame": 1230,
+      "frames": 297,
+      "words": [
+        113,
+        140
+      ]
+    }
+  ]
+}

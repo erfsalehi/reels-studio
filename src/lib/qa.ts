@@ -36,7 +36,10 @@ export const AUDIO_RATE = 48000;
 /** Longest allowed frozen picture. */
 export const MAX_FREEZE_S = 2;
 
-const stderrOf = async (args: string[]) => (await run("ffmpeg", ["-hide_banner", "-nostats", ...args])).stderr;
+const stderrOf = async (args: string[]) => {
+  const quiet = process.env.REEL_LOW_LOAD === "1" ? ["-threads", "1", "-filter_threads", "1"] : [];
+  return (await run("ffmpeg", ["-hide_banner", "-nostats", ...quiet, ...args])).stderr;
+};
 
 export async function checkVideo(file: string, opts: VideoQaOptions = {}): Promise<QaCheck[]> {
   const minS = opts.minS ?? 15;

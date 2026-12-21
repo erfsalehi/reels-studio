@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 1430,
+  "total_s": 47.667,
+  "vo_start_frame": 0,
+  "vo_end_s": 46.26,
+  "beats": [
+    {
+      "id": "recap",
+      "start_s": 0,
+      "end_s": 4.42,
+      "start_frame": 0,
+      "frames": 133,
+      "words": [
+        0,
+        13
+      ]
+    },
+    {
+      "id": "hook",
+      "start_s": 4.42,
+      "end_s": 8.87,
+      "start_frame": 133,
+      "frames": 133,
+      "words": [
+        13,
+        25
+      ]
+    },
+    {
+      "id": "claim",
+      "start_s": 8.87,
+      "end_s": 12.08,
+      "start_frame": 266,
+      "frames": 96,
+      "words": [
+        25,
+        35
+      ]
+    },
+    {
+      "id": "title",
+      "start_s": 12.08,
+      "end_s": 15.81,
+      "start_frame": 362,
+      "frames": 112,
+      "words": [
+        35,
+        42
+      ]
+    },
+    {
+      "id": "clues",
+      "start_s": 15.81,
+      "end_s": 25.66,
+      "start_frame": 474,
+      "frames": 296,
+      "words": [
+        42,
+        68
+      ]
+    },
+    {
+      "id": "side1",
+      "start_s": 25.66,
+      "end_s": 31.445,
+      "start_frame": 770,
+      "frames": 173,
+      "words": [
+        68,
+        80
+      ]
+    },
+    {
+      "id": "side2",
+      "start_s": 31.445,
+      "end_s": 37.415,
+      "start_frame": 943,
+      "frames": 179,
+      "words": [
+        80,
+        93
+      ]
+    },
+    {
+      "id": "vote",
+      "start_s": 37.415,
+      "end_s": 47.66,
+      "start_frame": 1122,
+      "frames": 308,
+      "words": [
+        93,
+        113
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "total_frames": 1427,
+  "total_s": 47.567,
+  "vo_start_frame": 0,
+  "vo_end_s": 46.78,
+  "beats": [
+    {
+      "id": "drop",
+      "start_s": 0,
+      "end_s": 7.27,
+      "start_frame": 0,
+      "frames": 218,
+      "words": [
+        0,
+        18
+      ]
+    },
+    {
+      "id": "well",
+      "start_s": 7.27,
+      "end_s": 13.94,
+      "start_frame": 218,
+      "frames": 200,
+      "words": [
+        18,
+        41
+      ]
+    },
+    {
+      "id": "slope",
+      "start_s": 13.94,
+      "end_s": 20.03,
+      "start_frame": 418,
+      "frames": 183,
+      "words": [
+        41,
+        58
+      ]
+    },
+    {
+      "id": "dig",
+      "start_s": 20.03,
+      "end_s": 26.1,
+      "start_frame": 601,
+      "frames": 182,
+      "words": [
+        58,
+        77
+      ]
+    },
+    {
+      "id": "shafts",
+      "start_s": 26.1,
+      "end_s": 32.65,
+      "start_frame": 783,
+      "frames": 196,
+      "words": [
+        77,
+        102
+      ]
+    },
+    {
+      "id": "stream",
+      "start_s": 32.65,
+      "end_s": 39.37,
+      "start_frame": 979,
+      "frames": 202,
+      "words": [
+        102,
+        122
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 39.37,
+      "end_s": 47.58,
+      "start_frame": 1181,
+      "frames": 246,
+      "words": [
+        122,
+        142
+      ]
+    }
+  ]
+}

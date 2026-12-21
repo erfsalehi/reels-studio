@@ -1,0 +1,121 @@
+# مدیر ساختمون تویی · قسمت ۱ · آسانسورِ طبقه اول
+# Story, verified law sources and vote answer (B, opens episode 2): channels/modir-sakhtemoon/episodes/01-asansor-tabaghe-aval.md
+version: 2
+title: "مدیر ساختمون تویی · قسمت ۱ · آسانسور طبقه اول"
+slug: modir-sakhtemoon-01
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 44
+  min_s: 30
+  max_s: 52
+
+hook: "Floor 1 hallway of Yas Building: sparks puff from the out-of-order elevator panel while Mr. Jalali slaps bright red X tape over the call button"
+payoff: "The elevator motor costs 30 million tomans; floor 1 refuses to pay, and the viewer must rule A, B or C"
+cta: "کامنت کن A، B یا C"
+palette: ["#1D6A63", "#E8C69A", "#FFD23F", "#E84A3C", "#14101A"]
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Read in Persian (Farsi) as the witty, slightly exhausted manager of an Iranian apartment building hosting a comedic quiz show: dry humour, fast energetic social-media reel pace, sentences running into each other with minimal pauses, punchlines crisp."
+
+music:
+  mode: generated
+  prompt: "cheeky sitcom caper underscore, bouncy pizzicato strings, upright walking bass, light marimba, snappy brushed snare, mischievous neighbourhood comedy energy, 118 bpm, no vocals"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1355
+  font_size: 86
+
+cast:
+  - id: jalali
+    name: "آقای جلالی (واحد ۱)"
+    description: "retired floor-1 neighbour: warm beige knit vest over white collared shirt, dark slacks, grey curly hair, big grey moustache, spectacles, rolled-up charge bill"
+    humanoid: true
+  - id: mohandes
+    name: "مهندس فرهادی (واحد ۵)"
+    description: "confident floor-5 neighbour: navy suit jacket over light-blue shirt, charcoal trousers, short dark hair, neatly trimmed beard"
+    humanoid: true
+
+props: [five-floor Yas apartment facade, tiled lobby and manager desk, clipboard and green manager stamp, elevator doors and button panel, red X tape, giant building Telegram phone, numbered clue markers, repair invoice, building deed, minutes ledger, giant brass scales]
+
+beats:
+  - id: hook
+    vo: "آسانسور ساختمون یاس سوخت! سی میلیون خرجشه… ولی واحد یک دکمه‌ش رو خط زد!"
+    tts: "آسانسورِ ساختِمونِ یاس سوخْت! سی میلیون خَرجِشه… وَلی واحِدِ یِک دُکمه‌ش رو خَط زَد!"
+    on_screen: "Elevator hallway on floor 1: the out-of-order elevator panel pops sparks and puffs smoke, then Mr. Jalali slaps bright red X tape across the call button and crosses his arms smugly"
+    emphasis: ["سوخت!", "سی", "خط"]
+    route: three
+    camera: "medium-wide on the smoking elevator doors, snap push-in to Mr. Jalali taping the red X on the call button"
+    cast: [jalali]
+    cuts: 1
+  - id: claim
+    vo: "نصف شب گروه تلگرام ساختمون منفجر شد! واحد پنج می‌گه بده، آقای جلالی می‌گه عمراً!"
+    tts: "نِصفِ شَب گُروهِ تِلِگرامِ ساختِمون مُنفَجِر شُد! واحِدِ پَنج می‌گه بِده، آقایِ جَلالی می‌گه عُمراً!"
+    on_screen: "Giant floating 3D smartphone showing Yas Building Telegram group pinging angrily with incoming chat bubbles from Unit 5 and Unit 1; shake on each message"
+    emphasis: ["منفجر", "عمراً!"]
+    route: three
+    camera: "dynamic tilted push-in around the buzzing Telegram phone, shaking on each new message"
+    cast: []
+    cuts: 1
+  - id: title
+    vo: "تکلیف سی میلیون چیه؟ مدیر ساختمون… تویی!"
+    tts: "تَکلیفِ سی میلیون چیه؟ مُدیرِ ساختِمون… تویی!"
+    on_screen: "Low angle on the five-floor Yas Building exterior with floor 1 and floor 5 windows flashing; snap cut to your right hand slamming the green manager stamp onto the lobby clipboard"
+    emphasis: ["مدیر", "تویی!"]
+    route: three
+    camera: "dramatic tilt up the sandstone facade; hard cut to close-up of the green stamp slamming down"
+    cast: []
+    cuts: 1
+  - id: clues
+    vo: "نکته‌ی یک: فاکتور تعمیرکار، سی میلیون برای موتور آسانسور. نکته‌ی دو: طبق سند، آسانسور جزو مشاعات ساختمونه. نکته‌ی سه: تو صورت‌جلسه‌ی ساختمون… هیچ معافیتی برای طبقه‌ی اول نیست!"
+    tts: "نُکته‌یِ یِک: فاکتورِ تَعمیرکار، سی میلیون بَرایِ موتورِ آسانسور. نُکته‌یِ دو: طِبقِ سَنَد، آسانسور جُزوِ مُشاعاتِ ساختِمونه. نُکته‌یِ سه: تو صورَت‌جَلَسه‌یِ ساختِمون… هیچ مُعافِیَّتی بَرایِ طَبَقه‌یِ اَوَّل نیست!"
+    on_screen: "Clue 1: numbered marker 1 beside the 30M invoice and broken gear; Clue 2: marker 2 beside the green building deed showing shared elevator; Clue 3: marker 3 beside the open building minutes ledger with an empty dashed exemption box puffing away"
+    emphasis: ["یک:", "دو:", "مشاعات", "سه:", "نیست!"]
+    route: three
+    camera: "three distinct close camera drifts, one per exhibit, snapping on the missing exemption"
+    cast: []
+    cuts: 4
+  - id: side1
+    vo: "جناب مدیر! هشت ساله پام رو تو آسانسور نذاشتم! با پله میرم، چرا پولش رو بدم؟!"
+    tts: "جِنابِ مُدیر! هَشت ساله پام رو تو آسانسور نَذاشتَم! با پِلّه میرَم، چِرا پولِش رو بِدَم؟!"
+    voice: Algenib
+    instructions: "A grumpy, outraged retired Iranian neighbour arguing in the apartment lobby in Persian (Farsi): gravelly, loud, very fast with no pauses between sentences, comic indignation rising to the last question."
+    on_screen: "Manager POV across the lobby desk: Mr. Jalali in his knit vest shaking his rolled-up charge bill furiously and pointing toward the stairs"
+    emphasis: ["هشت", "پله", "بدم؟!"]
+    route: three
+    camera: "manager eye view from behind the desk, pushing in tighter on his rant"
+    cast: [jalali]
+    cuts: 1
+  - id: side2
+    vo: "آسانسور قیمت خونه‌ی خودت رو هم برده بالا! فردا بفروشی، می‌گی ساختمون بی‌آسانسوره؟!"
+    tts: "آسانسور قِیمَتِ خونه‌یِ خودِت رو هَم بُرده بالا! فَردا بِفروشی، می‌گی ساختِمون بی‌آسانسوره؟!"
+    voice: Orus
+    instructions: "A loud, overconfident Iranian neighbour lecturing in the lobby in Persian (Farsi): booming, insistent, very fast with no long pauses and sharp comedic punch on the last question."
+    on_screen: "Manager POV: Mohandes in his navy suit jacket jabbing a finger upward; cut to a two-shot where Mr. Jalali freezes speechless and drops his rolled-up bill"
+    emphasis: ["قیمت", "بی‌آسانسوره؟!"]
+    route: three
+    camera: "manager POV close push; cut to two-shot reaction on the punchline"
+    cast: [mohandes, jalali]
+    cuts: 2
+  - id: vote
+    vo: "حکمت چیه مدیر؟ آقای جلالی معافه، باید کامل بده، یا نصفش؟ کامنت کن A، B یا C. جواب، قسمت بعد."
+    tts: "حُکمِت چیه مُدیر؟ آقایِ جَلالی مُعافه، بایَد کامِل بِده، یا نِصفِش؟ کامِنت کُن A، B یا C. جَواب، قِسمَتِ بَعد."
+    on_screen: "Giant brass scales over indigo comic rays, Mr. Jalali in the left pan and Mohandes in the right pan, tipping on each option under A, B, C text"
+    emphasis: ["حکمت", "معافه،", "کامل", "نصفش؟", "A،", "B", "C."]
+    route: three
+    camera: "slow push on the giant scales with angle cuts as A, B, C land"
+    cast: [jalali, mohandes]
+    cuts: 3
+    hold_s: 2.2
+
+on_screen_text: []
+
+notes: >-
+  The missing written exemption in the minutes ledger (clue 3) decides the case under Article 4 of the Apartment Ownership Law:
+  show it plainly, never circle it. Correct answer B opens episode 2 with real comment votes from episode 1.

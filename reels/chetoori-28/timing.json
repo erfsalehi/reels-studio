@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 2069,
+  "total_s": 68.967,
+  "vo_start_frame": 0,
+  "vo_end_s": 68.15,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 7.345,
+      "start_frame": 0,
+      "frames": 220,
+      "words": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": "shade",
+      "start_s": 7.345,
+      "end_s": 17.07,
+      "start_frame": 220,
+      "frames": 292,
+      "words": [
+        20,
+        44
+      ]
+    },
+    {
+      "id": "mirror",
+      "start_s": 17.07,
+      "end_s": 26.455,
+      "start_frame": 512,
+      "frames": 282,
+      "words": [
+        44,
+        65
+      ]
+    },
+    {
+      "id": "escape",
+      "start_s": 26.455,
+      "end_s": 33.82,
+      "start_frame": 794,
+      "frames": 221,
+      "words": [
+        65,
+        87
+      ]
+    },
+    {
+      "id": "chase",
+      "start_s": 33.82,
+      "end_s": 42.425,
+      "start_frame": 1015,
+      "frames": 258,
+      "words": [
+        87,
+        112
+      ]
+    },
+    {
+      "id": "track",
+      "start_s": 42.425,
+      "end_s": 51.91,
+      "start_frame": 1273,
+      "frames": 284,
+      "words": [
+        112,
+        134
+      ]
+    },
+    {
+      "id": "square",
+      "start_s": 51.91,
+      "end_s": 60.38,
+      "start_frame": 1557,
+      "frames": 254,
+      "words": [
+        134,
+        157
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 60.38,
+      "end_s": 68.95,
+      "start_frame": 1811,
+      "frames": 258,
+      "words": [
+        157,
+        177
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+version: 2
+slug: ams-double-take-07
+title: Amsterdam Double Take · A highway for roots
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A trainer lands on a footpath. Drop through the surface to a pale root tip crossing below it.
+payoff: A buried strip of willow wood gives roots a route under a footpath to better soil.
+cta: What else have you noticed underfoot in Vondelpark?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Vondelpark has underpasses for trees. The city calls them root highways.
+    on_screen: A trainer lands on a footpath. Drop through the surface to a pale root tip crossing below it.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: Look at a tree squeezed between two paths. There’s a whole lawn just a few metres away. So why can’t it reach
+      it?
+    on_screen: Rise straight above the narrow planting strip. Measure the short distance to green space with a single
+      amber line.
+    route: three
+    cuts: 2
+  - id: beat3
+    vo: The water table here is high. That leaves very little room underground where roots can get enough oxygen.
+    on_screen: Slice through the soil. Lift a translucent blue water table. Compress the band of aerated soil without
+      moving the trunk.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: In twenty twenty-four, the city stepped in to help a hundred and seventy struggling trees. Crews dug trenches
+      under the footpaths and packed them with dry willow wood.
+    on_screen: Set the date in the top margin. Show a short section of path lifted, the trench filled and the paving
+      restored.
+    route: three
+    cuts: 3
+  - id: beat5
+    vo: The gaps between the branches give roots a way across to soil with more nutrients and more room to grow.
+    on_screen: Track slowly along the spaces in the wood. Show branching roots in a clearly accelerated time lapse.
+    route: three
+    cuts: 2
+  - id: return
+    vo: In Dutch, that’s a wortelsnelweg. Next time you walk between a tree and the lawn, the roots could be crossing
+      right under your shoes.
+    on_screen: Trace the walking route and the root route in different colours. Return to the same shoe above the
+      buried branches.
+    route: three
+    cuts: 2
+notes: NOS, August 2024, describes trenches under footpaths, dry willow wood and high groundwater. Growth in the
+  animation illustrates the intended route over time. Do not depict an open tunnel or suggest every path was
+  treated.
+location: Vondelpark
+district: Zuid
+cover: Who gets the underpass?
+anchor: A footpath between the trunks and the grass
+caption: >-
+  There’s a Dutch word for a highway built for tree roots. Wortelsnelweg. What else have you noticed underfoot in Vondelpark?
+
+
+  #Amsterdam #Vondelpark #AmsterdamDoubleTake
+sources:
+  NOS · How the root corridors work: https://nos.nl/artikel/2532391-wortelsnelwegen-in-amsterdamse-vondelpark-moeten-bomen-helpen-groeien
+  City of Amsterdam · Trees in Vondelpark: https://www.amsterdam.nl/stadsdelen/zuid/nieuws/vervangen-bomen-vondelpark/

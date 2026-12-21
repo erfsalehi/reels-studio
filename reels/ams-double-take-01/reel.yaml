@@ -1,0 +1,95 @@
+version: 2
+slug: ams-double-take-01
+title: Amsterdam Double Take · The sideways tram
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 58
+  min_s: 35
+  max_s: 65
+hook: The blue car moves laterally on the deck. Snap to the De Hallen sign.
+payoff: The tram only moved forwards on its own wheels. A wheeled platform carried it sideways.
+cta: Which detail in De Hallen gave the place away for you first?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Read this factual English voice-over in the voice of a curious Amsterdam local explaining a clever
+    piece of engineering. Natural conversational pace, clear English with native Dutch pronunciation specifically
+    for De Hallen, Tollensstraat, Ten Katemarkt and rolwagen. Give the first word energy. Brief pauses at full
+    stops, slightly slower at the mechanical explanation. Aim for 50 seconds. Read only the words provided, no
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Trams used to move sideways inside De Hallen. Here’s how.
+    on_screen: The blue car moves laterally on the deck. Snap to the De Hallen sign.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: That shortcut from Tollensstraat to Ten Katemarkt? It used to be the transfer hall of an electric tram depot.
+    on_screen: Follow the long rails down the present-day passage. Identify the two ends of the route on a strip map.
+    route: three
+    cuts: 3
+  - id: beat3
+    vo: The depot opened in nineteen oh five. Its storage and repair halls were at right angles to the passage.
+    on_screen: Match the current arcade to the old depot, then pull overhead to mark out the perpendicular tracks.
+    route: three
+    cuts: 3
+  - id: beat4
+    vo: So how did a tram get from one hall to another without turning?
+    on_screen: Identify two parallel bays in plan. Contrast a turn with a sideways transfer.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: This is a transfer table. In Dutch, a rolwagen. A tram rolled straight onto the rails on top, then stopped.
+    on_screen: Show the empty deck first. Follow the tram onto it and stop precisely on the narration.
+    route: three
+    cuts: 3
+  - id: beat6
+    vo: Look underneath. The platform had its own wheels, set at ninety degrees to the tram’s wheels. That’s what
+      carried the tram sideways. Once the tracks lined up, the tram rolled straight off.
+    on_screen: Inspect both wheelsets, label the right angle, then follow the loaded platform. Hold the alignment
+      before rolling off.
+    route: three
+    cuts: 5
+  - id: return
+    vo: When De Hallen reopened in twenty fourteen, two clues were left in plain sight. The rails in the floor, and the
+      original stone numbers marking each hall.
+    on_screen: Match the workshop entrance to its modern use. Frame the rails and a close-up of the numbered stone plaque.
+    route: three
+    cuts: 4
+notes: Illustrative reconstruction. Car 144 and the bay numbers are examples. Distances are schematic. The modern
+  rails and numbered plaques are preserved traces of the depot.
+location: De Hallen
+district: Oud-West
+cover: The sideways tram
+anchor: Rails in the passage
+caption: >-
+  Trams moved sideways inside De Hallen. The key was a moving platform called a rolwagen. Next time you cut through
+  to Ten Katemarkt, look for the rails in the floor and the original stone numbers on the walls.
+
+
+  Animated reconstruction. Source: De Hallen Amsterdam, Historie.
+
+
+  #Amsterdam #OudWest #DeHallen #AmsterdamHistory #AmsterdamDoubleTake
+sources:
+  De Hallen · Depot history: https://www.dehallen-amsterdam.nl/historie
+  Amsterdam op de kaart · Remise Tollensstraat: https://amsterdamopdekaart.nl/1850-1940/Tollensstraat/Remise_Tollensstraat

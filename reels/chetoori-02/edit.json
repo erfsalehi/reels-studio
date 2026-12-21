@@ -1,0 +1,303 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "drop"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "well"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "slope"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "dig"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "shafts"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "stream"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "finish"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "text",
+      "text": "آب بدون پمپ؟",
+      "from": 0,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 88,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "none"
+    },
+    {
+      "type": "chip",
+      "text": "چاه مادر",
+      "from": 276,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "اختلاف ارتفاع",
+      "from": 471,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "شیب ملایم",
+      "from": 654,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "میله‌های قنات",
+      "from": 840,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "chip",
+      "text": "با نیروی جاذبه",
+      "from": 1038,
+      "frames": 72,
+      "y": 324,
+      "fontSize": 51,
+      "color": "#103648",
+      "textColor": "#FFF1D6",
+      "dot": "#45E9C9",
+      "exitFrames": 6
+    },
+    {
+      "type": "text",
+      "text": "قنات",
+      "from": 1211,
+      "frames": 94,
+      "y": 315,
+      "fontSize": 95,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FFE387",
+      "strokeColor": "#271A2C",
+      "animate": "pop"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 34,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/purr.wav",
+      "at": 79,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 112,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 162,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 238,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 268,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 281,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 338,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/puff.wav",
+      "at": 370,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 426,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 491,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 539,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/dust.wav",
+      "at": 623,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 647,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 677,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 718,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/puff.wav",
+      "at": 749,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 802,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 820,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 852,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 871,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 906,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 952,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 997,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1018,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1077,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 1134,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/finish.wav",
+      "at": 1189,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1267,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1303,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/purr.wav",
+      "at": 1366,
+      "volume": 0.34
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 1392,
+      "volume": 0.34
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "music": "audio/score.wav",
+  "musicVolume": 0.19,
+  "musicDuck": 0.53,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFDA63",
+    "y": 1328,
+    "fontSize": 82,
+    "maxLines": 1,
+    "wordsPerGroup": 3
+  }
+}

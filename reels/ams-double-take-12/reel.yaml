@@ -1,0 +1,84 @@
+version: 2
+slug: ams-double-take-12
+title: Amsterdam Double Take · The two circles in Westerpark
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: Start on a water lily. Pull high enough for both circles to resolve out of the trees.
+payoff: The two round gardens preserve the lower structures of former gas holders underneath the planting.
+cta: Which did you notice first, the ponds or the Gashouder?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: See those two round ponds in Westerpark? Their shape comes from what stood here before the park.
+    on_screen: Start on a water lily. Pull high enough for both circles to resolve out of the trees.
+    route: three
+    cuts: 2
+  - id: beat2
+    vo: Most people recognise the big round Gashouder at Westergas. Now look towards the Haarlemmervaart.
+    on_screen: Outline the standing building in gold, then pan to the two smaller circles. Keep all three distinct.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: Two more gas holders once stood here. Their job was to store gas. Their upper structures disappeared, but the
+      circular bases stayed behind.
+    on_screen: Lift two ghosted cylinders from the old footprints, then remove the upper shells. Keep the bases fixed.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: When the site became a park, the designers used those bases to contain polluted material from the old works.
+    on_screen: Rotate into a section. Confine the marked material inside the old below-ground structures.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: They sealed it beneath a protective layer. On top, they made a water-lily pool and an aquatic garden, with
+      timber walkways.
+    on_screen: Close the cap completely before adding the garden and water. Follow a ripple towards the timber deck.
+    route: three
+    cuts: 2
+  - id: return
+    vo: Look down at the curve of the water. You’re tracing the outline of an industrial building that’s gone.
+    on_screen: Trace the masonry curve back to the first flower. Return to the aerial with both circles outlined.
+    route: three
+    cuts: 2
+notes: The landscape architects distinguish the water-lily pool from the aquatic garden. They describe contaminated
+  material beneath a cap. Keep it separate from the water above. The large surviving Gashouder is a separate
+  structure.
+location: Westergas
+district: Westerpark
+cover: Why perfectly round?
+anchor: The two circular gardens by the Haarlemmervaart
+caption: |-
+  Two circles in the park, one round building nearby. Which did you notice first, the ponds or the Gashouder?
+
+  #Amsterdam #Westerpark #AmsterdamDoubleTake
+sources:
+  Gustafson Porter + Bowman · The landscape design: https://landezine.com/westergasfabriek-park-by-gustafson-porter/
+  Amsterdam op de kaart · The surviving Gashouder: https://www.amsterdamopdekaart.nl/1850-1940/Klonneplein/Gashouder
+  City of Amsterdam · Westerpark: https://www.amsterdam.nl/westerpark-1

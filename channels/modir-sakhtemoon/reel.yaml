@@ -1,0 +1,128 @@
+# مدیر ساختمون تویی — channel template. Start a new episode with:
+#   node reel.mjs new modir-sakhtemoon-NN --template channels/modir-sakhtemoon/reel.yaml --title "مدیر ساختمون تویی · قسمت N · …"
+# Then fill in hook, payoff, and beats from channels/modir-sakhtemoon/episodes/NN-*.md.
+# Reference episode: reels/modir-sakhtemoon-01 (route: three, comic toon look).
+#
+# Voice cast (Gemini TTS):
+#   host / manager ("you")   Charon         (default below)
+#   حاج‌آقا جلالی (واحد ۱)    Algenib        "A grumpy, outraged retired Iranian neighbour arguing in the apartment lobby in Persian (Farsi): gravelly, loud, very fast with no pauses, comic indignation."
+#   آرش (واحد ۳)             Zubenelgenubi  "A cheeky, laid-back young Iranian neighbour defending himself in Persian (Farsi): fast, smooth-talking, lightly sarcastic, amused."
+#   خانم شریفی (واحد ۴)       Kore           "A sharp, dramatic Iranian neighbour in Persian (Farsi): fast, expressive, gossip-detective indignation, crisp articulation with no long pauses."
+#   مهندس فرهادی (واحد ۵)     Orus           "A loud, overconfident Iranian neighbour lecturing in the lobby in Persian (Farsi): booming, insistent, very fast with comic authority."
+version: 2
+title: "مدیر ساختمون تویی · قسمت N · [عنوان]"
+slug: modir-sakhtemoon-01
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 43
+  min_s: 30
+  max_s: 52
+
+hook: "[What the viewer SEES in the first second]"
+payoff: "[The apartment ruling A, B or C the viewer votes on]"
+cta: "کامنت کن A، B یا C"
+palette: ["#1D6A63", "#E8C69A", "#FFD23F", "#E84A3C", "#14101A"]
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Read in Persian (Farsi) as the witty, slightly exhausted manager of an Iranian apartment building hosting a comedic quiz show: dry humour, brisk energetic social-media pace, sentences running into each other with minimal pauses, punchlines crisp."
+
+music:
+  mode: generated
+  prompt: "cheeky sitcom caper underscore, bouncy pizzicato strings, upright walking bass, light marimba, snappy brushed snare, mischievous neighbourhood comedy energy, 118 bpm, no vocals"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1355
+  font_size: 86
+
+cast:
+  - id: haj_agha
+    name: "حاج‌آقا جلالی (واحد ۱)"
+    description: "retired floor-1 neighbour: warm beige knit vest over white collared shirt, dark slacks, grey curly hair, big grey moustache, spectacles"
+    humanoid: true
+  - id: arash
+    name: "آرش (واحد ۳)"
+    description: "young floor-3 freelancer: teal zip jacket over cream t-shirt, dark jeans, sneakers, dark slick hair"
+    humanoid: true
+  - id: sharifi
+    name: "خانم شریفی (واحد ۴)"
+    description: "sharp-eyed floor-4 neighbour: plum long coat, shoulder-length dark-brown hair with a fringe, dark trousers, spectacles, smartphone in hand"
+    humanoid: true
+  - id: mohandes
+    name: "مهندس فرهادی (واحد ۵)"
+    description: "confident floor-5 neighbour: navy suit jacket over light-blue shirt, charcoal trousers, short dark hair, neatly trimmed beard"
+    humanoid: true
+
+props: [five-floor Yas apartment facade, tiled lobby and manager desk, clipboard and green manager stamp, elevator doors and panel, giant building Telegram phone, numbered clue markers, giant brass scales]
+
+beats:
+  - id: hook
+    vo: "[Hook VO]"
+    on_screen: "[Frame 1 action]"
+    emphasis: []
+    route: three
+    camera: "[Camera]"
+    cast: []
+    cuts: 1
+  - id: claim
+    vo: "[The demand / Telegram chaos]"
+    on_screen: "[Telegram group ping + reaction]"
+    emphasis: []
+    route: three
+    camera: "[Camera]"
+    cast: []
+    cuts: 1
+  - id: title
+    vo: "مدیر ساختمون… تویی!"
+    tts: "مُدیرِ ساختِمون… تویی!"
+    on_screen: "Yas apartment facade with units lighting up; cut to the manager's green stamp slamming onto the lobby desk"
+    emphasis: ["تویی!"]
+    route: three
+    camera: "low tilt on building facade; snap to close-up of the manager's hand slamming the stamp"
+    cast: []
+    cuts: 1
+  - id: clues
+    vo: "[Clue 1, Clue 2, Clue 3]"
+    on_screen: "[Three numbered exhibits, one shot each]"
+    emphasis: []
+    route: three
+    camera: "one close shot per clue"
+    cast: []
+    cuts: 3
+  - id: side1
+    vo: "[Neighbour 1 argument]"
+    voice: Algenib
+    instructions: "A grumpy, outraged retired Iranian neighbour arguing in the apartment lobby in Persian (Farsi): gravelly, loud, very fast with no pauses, comic indignation."
+    on_screen: "[Neighbour 1 at your lobby desk]"
+    emphasis: []
+    route: three
+    camera: "manager POV at the desk, push in"
+    cast: [haj_agha]
+    cuts: 1
+  - id: side2
+    vo: "[Neighbour 2 argument]"
+    voice: Orus
+    instructions: "A loud, overconfident Iranian neighbour lecturing in the lobby in Persian (Farsi): booming, insistent, very fast with comic authority."
+    on_screen: "[Neighbour 2 fires back; cut to two-shot reaction]"
+    emphasis: []
+    route: three
+    camera: "manager POV; cut to two-shot"
+    cast: [mohandes, haj_agha]
+    cuts: 2
+  - id: vote
+    vo: "[Vote question + A, B, C] کامنت کن A، B یا C. جواب، قسمت بعد."
+    on_screen: "Both neighbours tipping on giant brass scales under A, B, C options"
+    emphasis: ["A،", "B", "C."]
+    route: three
+    camera: "push in on scales, cuts as options land"
+    cast: [haj_agha, mohandes]
+    cuts: 3
+    hold_s: 2.2
+
+on_screen_text: []

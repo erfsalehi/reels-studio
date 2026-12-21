@@ -1,0 +1,55 @@
+<svg viewBox="0 0 600 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram">
+<title id="diagram">A tram rolls onto a wheeled deck, slides sideways without turning, and rolls into another bay at De Hallen.</title>
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#99d7cb" opacity=".14"/></pattern>
+ <pattern id="slats" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#ab6e40"/><path stroke="#e5aa6d" d="M0 1H7"/></pattern>
+ <pattern id="hatch" width="14" height="14" patternTransform="rotate(40)" patternUnits="userSpaceOnUse"><rect width="7" height="14" fill="#09272e"/></pattern>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#4f9398"/><stop offset=".48" stop-color="#24606d"/><stop offset=".49" stop-color="#134055"/><stop offset="1" stop-color="#102832"/></linearGradient>
+ <g id="bay">
+  <rect x="-73" y="-25" width="146" height="176" rx="4" fill="#0c282d" stroke="#3b706d" stroke-width="2"/>
+  <path d="M-59 0V139H59V0" fill="#194b4b" stroke="#538c84" stroke-dasharray="4 5"/>
+  <path d="M-22 0V158M22 0V158" fill="none" stroke="#051e26" stroke-width="10"/>
+  <path d="M-22 0V158M22 0V158" fill="none" stroke="#9bc4b8" stroke-width="4"/>
+  <path d="M-74 0V149H-55V0M55 0V149H74V0" fill="#34716b" stroke="#082a30" stroke-width="3"/>
+  <path d="M-72 0V145M57 0V145" stroke="#92b9a2" stroke-width="2"/>
+  <path d="M-47 146h94" stroke="#ffd04c" stroke-width="3" stroke-dasharray="5 6"/>
+ </g>
+ <g id="lamp"><rect width="50" height="34" rx="4" fill="#f3e7c7"/><rect x="4" y="4" width="42" height="26" fill="#18383a" rx="2"/></g>
+ <g id="rail"><path d="M0 0H600" stroke="#001f26" stroke-width="16"/><path d="M0 0H600" stroke="#699892" stroke-width="6"/><path d="M0 -2H600" stroke="#c3ded3" stroke-width="2"/></g>
+ <g id="cab">
+  <rect x="-36" y="-111" width="72" height="222" rx="21" fill="#001921" opacity=".55" transform="translate(6 7)"/>
+  <rect x="-36" y="-111" width="72" height="222" rx="21" fill="#ed4525" stroke="#071d2a" stroke-width="4"/>
+  <rect x="-17" y="-114" width="34" height="7" rx="3" fill="#ffcf57"/>
+  <rect x="-30" y="-101" width="60" height="202" rx="16" fill="url(#glass)" stroke="#ffbb74" stroke-width="2"/>
+  <path d="M0 -102V102" stroke="#f1d594" stroke-width="3"/>
+  <rect x="-39" y="-85" width="78" height="170" rx="9" fill="#f5ecd4" stroke="#042a34" stroke-width="3"/>
+  <rect x="-32" y="-77" width="64" height="154" rx="5" fill="#ecd7ad" stroke="#be995a"/>
+  <path d="M-26 -73V73M-20 -73V73M26 -73V73M20 -73V73" stroke="#c2a678" stroke-width="2"/>
+  <rect x="-13" y="-63" width="26" height="126" rx="4" fill="#103f46"/>
+  <path d="M-9 -52H9M-9 -44H9M-9 -36H9M-9 36H9M-9 44H9M-9 52H9" stroke="#87c7b9" stroke-width="4"/>
+  <path d="M0 -48L-25 -5L0 41L25 -5Z" fill="none" stroke="#112e37" stroke-width="5"/>
+  <path d="M-33 -5H33" stroke="#eb4825" stroke-width="6"/>
+ </g>
+</defs>
+<rect width="600" height="540" fill="#103e42"/><rect width="600" height="540" fill="url(#grid)"/>
+<use href="#bay" x="108"/><use href="#bay" x="300"/><use href="#bay" x="492"/>
+<g fill="#f9edd7" font-family="Helvetica,Arial" text-anchor="middle" font-weight="bold" font-size="18">
+<use href="#lamp" x="83" y="37"/><text x="108" y="60">A</text>
+<use href="#lamp" x="275" y="37"/><text x="300" y="60">B</text>
+<use href="#lamp" x="467" y="37"/><text x="492" y="60">C</text>
+</g>
+<g transform="translate(0 584) scale(1 -1)"><use href="#bay" x="108"/><use href="#bay" x="300"/><use href="#bay" x="492"/></g>
+<use href="#rail" y="193"/><use href="#rail" y="391"/>
+<g fill="none" stroke="#ffcf57" stroke-width="4"><path d="M108 465V292H492V84" stroke-dasharray="7 9"/><path d="M95 453L108 440L121 453M479 104L492 91L505 104M227 280L239 292L227 304M361 280L373 292L361 304" stroke-width="6"/></g>
+<g transform="translate(108 292)">
+ <g class="deck">
+  <rect x="-60" y="-134" width="120" height="268" rx="7" fill="#071d23" transform="translate(7 6)"/>
+  <rect x="-59" y="-133" width="118" height="266" rx="5" fill="#fec644" stroke="#092629" stroke-width="3"/>
+  <path d="M-52 -130V130M52 -130V130" stroke="url(#hatch)" stroke-width="10"/>
+  <rect x="-46" y="-132" width="92" height="264" fill="url(#slats)"/>
+  <path d="M-22 -134V134M22 -134V134" stroke="#052832" stroke-width="11"/>
+  <path d="M-22 -134V134M22 -134V134" stroke="#c2dcce" stroke-width="4"/>
+  <g class="tram"><use href="#cab"/></g>
+ </g>
+</g>
+</svg>

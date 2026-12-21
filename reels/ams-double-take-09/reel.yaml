@@ -1,0 +1,88 @@
+version: 2
+slug: ams-double-take-09
+title: Amsterdam Double Take · The prison under the café tables
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A coffee cup lands on a table. Drop the camera through the deck to two vaulted rooms with bars.
+payoff: The paving outlines a vanished tower, and its barred prison vaults remain below the bridge.
+cta: Have you spotted it beside Multatuli?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: There are prison cells under the café tables on this Amsterdam bridge.
+    on_screen: A coffee cup lands on a table. Drop the camera through the deck to two vaulted rooms with bars.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: It’s the Torensluis, on the Singel. At forty-two metres wide, it feels more like a square.
+    on_screen: Fly above the Multatuli statue. Draw a width marker across the deck, parallel to the canal.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: There’s a clue in the name. Toren means tower. So where’s the tower?
+    on_screen: Hold the present skyline. Draw an empty dotted silhouette above the paving.
+    route: three
+    cuts: 1
+  - id: beat4
+    vo: A defensive tower once stood here, with a prison in its basement. When the city expanded, the gate came down.
+    on_screen: Build the gate and tower upwards from the same outline. Move the city wall out and dissolve the gate.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: In sixteen sixteen, Amsterdam decided to turn the tower into a clock tower. People could check the time
+      overhead while the prison stayed in use below.
+    on_screen: The dial appears above the roofline. Keep both lower vaults illuminated in section.
+    route: three
+    cuts: 3
+  - id: beat6
+    vo: In eighteen twenty-nine, the tower itself came down. Two barred vaults survived underneath.
+    on_screen: Remove the masonry from the top down. Hold the surviving arches in their original positions.
+    route: three
+    cuts: 1
+  - id: return
+    vo: And you can still find the tower from above. Its outline is drawn in the paving stones.
+    on_screen: Flatten the section into a tracing of the footprint in the cobbles. Put the cup back in frame.
+    route: three
+    cuts: 2
+notes: Use the municipal account for the surviving vaults, clock conversion, tower removal and paving. The 42-metre
+  figure is width. Avoid depicting people in distress or suggesting the vaults are open for unsupervised entry.
+location: Torensluis
+district: Centrum
+cover: A prison under this bridge?
+anchor: The tower outline in the paving beside Multatuli
+caption: >-
+  The tower disappeared in 1829. Its outline is still right there in the paving. Have you spotted it beside
+  Multatuli?
+
+
+  #Amsterdam #Torensluis #AmsterdamDoubleTake
+sources:
+  City of Amsterdam · The bars of the Torensluis: https://www.amsterdam.nl/de-tralies-van-de-torensluis
+  City of Amsterdam · The medieval city wall: https://www.amsterdam.nl/wandelen-op-de-middeleeuwse-stadsmuur

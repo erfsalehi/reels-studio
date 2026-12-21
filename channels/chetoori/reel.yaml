@@ -1,0 +1,51 @@
+version: 2
+slug: chetoori-00
+title: "چطوری ساختنش؟"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 62, min_s: 32, max_s: 75}
+hook: ""
+payoff: ""
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+# Use the local sound library for new episodes. Choose cues after locking the voice.
+# node reel.mjs foley --list
+# foley:
+#   model: stable
+#   seed: 38
+#   cues:
+#     - {sound: paper, beat: question, word: 1, offset: -0.1, gainDb: -20, seconds: 1.6}
+# To opt into the Iranian scene preset, replace the music line above with
+# music: {mode: generated, model: lyria-4, bpm: 96}
+# Preview the timed prompt with node reel.mjs music <slug> --model lyria-4 --dry-run
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+# برای انتخاب سوژهٔ ایرانی و طراحی معماری متناسب با منطقه و دوره، راهنمای channel.md را ببینید.
+# Copy or extend this beat. Set the hook and payoff before recording.
+scene: workshop
+beats:
+  - id: question
+    vo: "حالا چطوری می‌خوای اینو بسازی؟"
+    on_screen: "سام به نُقل اشاره می‌کند."
+    route: three
+    cast: [sami, noghl]
+    cuts: 1
+    view: [[0, 0, 73, 300], [1, 41, 58, 232]]
+    blocking:
+      - {kind: sami, x: -65, y: 0, move: walk, to: [-22, 0], untilWord: 2}
+      - {kind: sami, x: -22, y: 0, move: point, fromWord: 2}
+      - {kind: noghl, x: 65, y: 0, flip: true, look: 1}
+    cues: [[0, pluck], [2, tap]]

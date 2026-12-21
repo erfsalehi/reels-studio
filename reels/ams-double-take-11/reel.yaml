@@ -1,0 +1,92 @@
+version: 2
+slug: ams-double-take-11
+title: Amsterdam Double Take · Forty-six homes, one connection
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A tangle of gold lines snaps into one strand. Hold it over the water as the roofs come into view.
+payoff: A shared local network lets households exchange solar power behind one connection to the national grid.
+cta: Which bit of Schoonschip would you want on your street?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: These forty-six households in Amsterdam Noord share one connection to the electricity grid.
+    on_screen: A tangle of gold lines snaps into one strand. Hold it over the water as the roofs come into view.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: This is Schoonschip, on the Johan van Hasseltkanaal. Count the floating structures and you’ll only get to
+      thirty.
+    on_screen: Glide above the jetty. Mark thirty floating bases, leaving individual front doors uncounted.
+    route: three
+    cuts: 2
+  - id: beat3
+    vo: Fifteen of those floating structures each have two households on board. And all the homes share something you
+      can’t see from the bank.
+    on_screen: Separate one roof into two adjoining homes. A thin amber line emerges underneath.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: The solar panels on top generate electricity. Batteries store extra power for later.
+    on_screen: Drop from a sunlit panel to a battery in section. Fill a small gauge, leaving room at the top.
+    route: three
+    cuts: 1
+  - id: beat5
+    vo: But a sunny roof can also help next door. If one home generates more electricity than it needs, a local grid
+      lets neighbours share it.
+    on_screen: Show surplus on one roof and a kitchen light switching on in the next home. Trace one illustrative flow
+      across the shared network.
+    route: three
+    cuts: 3
+  - id: beat6
+    vo: Trace the network back to the city and there’s that single connection again.
+    on_screen: Zoom out from the lit window. Collapse the homes into nodes and follow the common link to shore.
+    route: three
+    cuts: 1
+  - id: return
+    vo: Thirty floating structures. Forty-six households. One way onto the national grid.
+    on_screen: Return to the first aerial view. Count the three things separately with the last note of the score.
+    route: three
+    cuts: 1
+notes: The residents describe 46 households on 30 floating structures, one national-grid connection, panels,
+  batteries and energy exchange. The power flow is a simplified example, not live metering. Do not equate sharing
+  with energy independence.
+location: Schoonschip
+district: Noord
+cover: One plug for a neighbourhood?
+anchor: Solar roofs on the Johan van Hasseltkanaal
+caption: >-
+  Thirty floating structures, forty-six households, one grid connection. Which bit of Schoonschip would you want on
+  your street?
+
+
+  #Amsterdam #Schoonschip #AmsterdamDoubleTake
+sources:
+  Schoonschip · Residents’ project description: https://schoonschipamsterdam.org/en/
+  Schoonschip Greenprint · Community and shared facilities: https://greenprint.schoonschipamsterdam.org/impactgebieden/sociaal

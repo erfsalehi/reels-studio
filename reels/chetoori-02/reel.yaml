@@ -1,0 +1,89 @@
+version: 2
+slug: chetoori-02
+title: "چطوری ساختنش؟ · قنات"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 62, min_s: 32, max_s: 75}
+hook: یک قطره از کوزه روی دماغ گربه می‌افتد.
+payoff: مسیر آب از دامنهٔ کوه تا کاسهٔ نُقل.
+scene: water
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+beats:
+  - id: drop
+    vo: این آخرین قطره‌ی آبِ روستاست! اون‌وقت اون پایین، پای کوه، یه عالمه آب زیر زمینه. چطوری میاریش اینجا؟
+    on_screen: کوزهٔ وارونه، کاسهٔ خشک و حرکت به سوی دامنه
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,536,-47,219],[0.28,538,-46,305],[0.6,20,76,1510],[0.86,-567,51,549],[1,-631,64,537]]
+    label: آب بدون پمپ؟
+    cues: [[2,"drop"],[5,"purr"],[8,"sweep"],[14,"tap"]]
+  - id: well
+    vo: پای کوه یه چاه می‌کنی تا به آب برسی. خب، حالا باید هر روز این همه راه رو با سطل بری و برگردی؟
+    on_screen: چاه مادر و رفتن سطل تا آب و برگشت
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-565,244,386],[0.32,-595,80,437],[0.52,-588,10,297],[0.76,-583,230,437],[1,-402,223,745]]
+    label: چاه مادر
+    cues: [[2,"build"],[5,"build"],[8,"water"],[13,"tap"],[18,"puff"]]
+  - id: slope
+    vo: صبر کن! کفِ دِه از سطحِ آبِ چاه پایین‌تره. اگه یه راهِ سرازیری تا اونجا بکشی چی؟
+    on_screen: مقایسهٔ ترازها با خط‌چین طلایی
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-594,3,259],[0.36,-7,43,1420],[0.61,-6,39,1510],[0.84,393,-41,518],[1,385,-53,391]]
+    label: اختلاف ارتفاع
+    cues: [[0,"pluck"],[6,"chime"],[11,"sweep"]]
+  - id: dig
+    vo: از کنار دِه، یه تونل با شیب ملایم به سمت چاه می‌کنی. ولی این‌همه خاک رو چطوری می‌بری بیرون؟
+    on_screen: کندن تونل از پایین‌دست، خاک و چراغ
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,389,-42,421],[0.31,208,-33,350],[0.6,-53,-31,363],[0.79,-118,-21,198],[1,-121,-18,163]]
+    label: شیب ملایم
+    cues: [[2,"dust"],[5,"build"],[8,"tap"],[12,"build"],[16,"puff"]]
+  - id: shafts
+    vo: سرِ راه، چند تا چاه دیگه می‌زنی. خاک رو با سطل می‌کشی بالا. بعداً هم از همین‌جا می‌شه رفت تو و تونل رو تمیز کرد.
+    on_screen: چاه‌های عمودی و چرخ چاه با سطل خاک
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-141,24,393],[0.32,-142,65,557],[0.54,-95,157,320],[0.74,16,63,848],[1,-223,44,948]]
+    label: میله‌های قنات
+    cues: [[2,"build"],[5,"build"],[8,"clack"],[11,"sweep"],[15,"tap"],[22,"chime"]]
+  - id: stream
+    vo: حالا که تونل به آب رسیده، یه قطره رو دنبال کن. خودش با نیروی جاذبه تا دِه میاد، بدونِ پمپ!
+    on_screen: دنبال کردن جبههٔ آب از چاه تا مظهر
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-555,1,345],[0.2,-546,0,277],[0.48,-229,-26,333],[0.74,142,-50,384],[1,515,-52,272]]
+    label: با نیروی جاذبه
+    cues: [[2,"drop"],[5,"water"],[10,"water"],[16,"chime"]]
+  - id: finish
+    vo: تبریک می‌گم، قنات ساختی! حالا به‌جای اینکه تو بری دنبال آب، آب میاد دمِ خونه‌ت. البته اول، توی کاسه‌ی گربه‌ت!
+    on_screen: دهانهٔ قنات و کاسهٔ نُقل
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-19,44,1508],[0.27,0,35,1478],[0.53,452,-33,561],[0.76,546,-54,274],[1,567,-67,135]]
+    label: قنات
+    cues: [[0,"finish"],[7,"sweep"],[11,"water"],[16,"purr"],[19,"pluck"]]

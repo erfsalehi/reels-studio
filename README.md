@@ -1,5 +1,7 @@
 # Animation Studio
 
+For **Amsterdam Double Take**, start with [Codex Driven Videos](Codex%20Driven%20Videos/README.md). Run `npm run videos -- list` for current scripts and finished films.
+
 Internal tooling for making short vertical videos (Instagram Reels first; the same file works for
 TikTok and Shorts). Claude Code acts as the director and runs the pipeline. The output is a
 1080×1920, 30 fps MP4 that has passed a delivery check.
@@ -75,6 +77,7 @@ After setup:
 | Key | Used for |
 |---|---|
 | `OPENROUTER_API_KEY` | voice-over with word timings, images, music |
+| `GEMINI_API_KEY` | direct Gemini narration and optional [Lyria 4 music](docs/LYRIA.md) |
 | `HF_TOKEN` | a larger free Hunyuan3D quota |
 | `BLENDER_EXE` | only if Blender isn't on `PATH` or in its default location |
 
@@ -105,12 +108,14 @@ node reel.mjs render robot-coffee                   # → reels/robot-coffee/out
 | Command | Does |
 |---|---|
 | `new <slug> [--style cartoon]` | Create `reels/<slug>/` with a `reel.yaml` template |
+| `halachi tools` | [Hala Chi episode workflow](docs/HALACHI.md) with authoring, preflight, storyboards, resumable builds, review and a verified local handoff |
 | `check <slug> [--stage ...]` | Run the gates; prints PASS / FAIL / WARN / SKIP for each |
 | `vo <slug>` | Voice-over, captions and `timing.json` in one call |
 | `timing <slug>` | Recompute captions and timing from the saved word timings (no API call) |
 | `voices` | List the voice ids for the TTS model |
 | `image` / `frames <slug>` | One image from a prompt / every job in `frames/jobs.json` |
-| `music <slug>` | Music bed from `music.prompt` in `reel.yaml` |
+| `music <slug> [--model lyria-4] [--dry-run]` | [Music bed](docs/LYRIA.md) from the episode prompt or [حالا چی؟](channels/chetoori/channel.md) scene preset |
+| `foley --list`, `foley <slug> [--audition]` | [Offline sound effects](docs/LOCAL-FOLEY.md) from the shared MLX library, with timed cues and narration ducking |
 | `blender <slug> <script.py>` | Run a script in headless Blender with `reelkit` importable |
 | `review <slug> --blend ... --scene shot_01` | Review frames and one contact sheet with safe-zone guides |
 | `shots <slug> --blend ...` | Render every `shot_NN` scene to `renders/<shot>/0001.png…` and check the frames |
@@ -204,6 +209,7 @@ Rough list prices, checked 2026-12-04.
 |---|---|
 | Voice-over (ElevenLabs v4 via OpenRouter, with word timings) | about $0.05 for 45 s |
 | Music (Lyria 3 clip via OpenRouter) | $0.04 per 30 s |
+| [Lyria 4 via Gemini](https://ai.google.dev/gemini-api/docs/models/lyria-4) | $0.10 per request, checked 2026-12-17 |
 | Images (Seedream 5.5) | $0.02 each |
 | Hunyuan3D 2.1 (Hugging Face Space) | free within the ZeroGPU quota |
 | Blender, Remotion, ffmpeg | local |

@@ -1,0 +1,86 @@
+version: 2
+slug: ams-double-take-13
+title: Amsterdam Double Take · The street upstairs
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A wheel with a mailbag climbs a broad ramp. Turn the model sideways to show the height gained.
+payoff: Storage moved upstairs during renovation, freeing the base of the block for homes and taller openings.
+cta: Which part of the old Bijlmer layout do you still recognise?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Why did an Amsterdam apartment block need a concrete ramp big enough for a post bike?
+    on_screen: A wheel with a mailbag climbs a broad ramp. Turn the model sideways to show the height gained.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: At Kleiburg, in the Bijlmer, the letterboxes and doorbells used to be one level above the ground.
+    on_screen: Freeze the old section at the top of the ramp. Highlight the bank of letterboxes against the wall.
+    route: three
+    cuts: 2
+  - id: beat3
+    vo: That level had its own indoor street. Deliveries could roll straight up to it.
+    on_screen: Follow a parcel along the raised corridor. Label it with the Dutch word binnenstraat.
+    route: three
+    cuts: 1
+  - id: beat4
+    vo: So what was downstairs? The storage rooms for all the apartments. Kleiburg alone was designed with five hundred
+      flats in a block four hundred metres long.
+    on_screen: Pull out to the kink in the building. Shade the original storage zone and measure the block, not the corridor.
+    route: three
+    cuts: 3
+  - id: beat5
+    vo: During renovation, the architects moved storage up onto the residential floors. That freed up space for homes
+      at ground level.
+    on_screen: Stamp RENOVATION. Redistribute the storage blocks floor by floor, then switch on windows facing the park.
+    route: three
+    cuts: 2
+  - id: return
+    vo: They also opened taller routes through the block. The old ramp took you up. Today, those openings let you see
+      straight through.
+    on_screen: Move at eye level through a double-height opening. Frame the greenery that was hidden in the old section.
+    route: three
+    cuts: 2
+notes: Keep the original raised internal street and the renovated ground level in distinct time periods. The ramp
+  was one route into the original block. The animation must not identify an old ramp as a surviving feature.
+location: Kleiburg
+district: Zuidoost
+cover: The post went upstairs
+anchor: The open passages through the base of Kleiburg
+caption: >-
+  At Kleiburg, even the letterboxes used to be up a level. Which part of the old Bijlmer layout do you still
+  recognise?
+
+
+  #Amsterdam #Kleiburg #AmsterdamDoubleTake
+sources:
+  BijlmerMuseum · The concrete access ramps: https://bijlmermuseum.com/2014/10/09/de-verpulvering-van-wederom-een-bijlmer-icoon/
+  NL Architects and XVW · De Flat Kleiburg: https://world-architects.com/en/architecture-news/works/de-flat-kleiburg
+  Dutch Design Awards · DeFlat: https://www.dutchdesignawards.nl/en/gallery/deflat-kleiburg/

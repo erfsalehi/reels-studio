@@ -1,0 +1,86 @@
+version: 2
+slug: ams-double-take-06
+title: Amsterdam Double Take · Five days to break the ice
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: An icebreaker splits the surface at Noordermarkt. Freeze on two halves of one reflection.
+payoff: Then came the thaw. The ice was dangerous, and the canals were reopening to boats.
+cta: Do you remember the view from Noordermarkt in March 2018?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Conversational English, one local talking to a friend. Clear, warm, slightly dry. Use natural Dutch
+    pronunciation for the place names. Let the question land. No introductions.
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 98
+  prompt: An original understated instrumental groove. Muted electric guitar, soft brushed kit, warm double bass. A
+    two-note bell response at the reveal. Leave space for a spoken voice.
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Why did Amsterdam help the canals freeze, then send a boat to smash the ice?
+    on_screen: An icebreaker splits the surface at Noordermarkt. Freeze on two halves of one reflection.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: March fourth, 2018. That’s an icebreaker on the Prinsengracht, right by Noordermarkt. Rewind five days.
+    on_screen: Show the market edge and the bow. Reverse the wake into intact ice, then water.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: On February twenty-seventh, Waternet stopped boats on parts of the canal network and closed locks, including
+      the Eenhoornsluis.
+    on_screen: A date wheel stops. On a small inset, the gates meet on the Korte Prinsengracht.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: They also shut down pumps. The idea was to slow the current so the ice could thicken faster.
+    on_screen: Cut below the waterline. Flow arrows shorten. Show uneven patches of ice.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: People went skating. But the ice was patchy, and some people fell through.
+    on_screen: Show skate marks stopping at open water. Remain on the quay.
+    route: three
+    cuts: 1
+  - id: beat6
+    vo: Then came the thaw. The ice was dangerous, and the canals were reopening to boats.
+    on_screen: Return to the March date. A line of water forms between ice and the quay.
+    route: three
+    cuts: 1
+  - id: return
+    vo: So the same people who helped the ice form sent in the icebreaker.
+    on_screen: Repeat the first split from exactly the same camera.
+    route: three
+    cuts: 1
+notes: Specific event in 2018. Ice varied in thickness. No safety advice, thresholds or suggestion to skate on
+  unverified ice.
+location: Prinsengracht
+district: Jordaan
+cover: Why break it?
+anchor: An icebreaker by Noordermarkt
+caption: Five days, two opposite jobs for the same water authority. Do you remember the view from Noordermarkt in
+  March 2018?
+sources:
+  NOS · February 27, 2018: https://nos.nl/artikel/2219684-amsterdam-hoopt-op-schaatsweekend-op-de-grachten
+  AT5 · March 4, 2018: https://www.at5.nl/artikelen/179194/grachtenijs-te-gevaarlijk-waternet-zet-ijsbreker-in

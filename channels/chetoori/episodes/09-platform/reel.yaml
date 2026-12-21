@@ -1,0 +1,101 @@
+version: 2
+slug: chetoori-09
+title: "چطوری ساختنش؟ · چایِ قطارِ هفت"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 74, min_s: 40, max_s: 85}
+hook: "ساعت از بیست به صفر برسد. قطار محو شود و رئیس با دو استکان در قاب بماند."
+payoff: "از پنجره سر می‌کشه بیرون. مامانته! می‌گه از صبح سرِ پایی، این یکی رو سفارش دادم خودت بخوری. دو حبه هم قند گذاشتم."
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+scene: platform
+logline: "قطار فقط بیست ثانیه می‌ایسته. سفارش چهل استکان چای رسیده و یکی از مسافرها هم چای نمی‌خواد."
+props: ["ساعت سکو","سماور برنجی","واگن آبی","سبد چای","بلیت رنگی","استکان لب‌طلایی"]
+notes: "داستان تخیلی. زمان‌های برآوردی با ضبط گفتار تنظیم می‌شوند."
+beats:
+  - id: hook
+    vo: "چهل تا مسافر ازت چای خواستن. قطارشون فقط بیست ثانیه توی ایستگاه می‌ایسته. دیروز چند تا فروختی؟ دو تا. یکیشم به خودِ رئیس ایستگاه!"
+    on_screen: "ساعت از بیست به صفر برسد. قطار محو شود و رئیس با دو استکان در قاب بماند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-85,113,434],[0.55,-85,113,381],[1,-85,113,362]]
+    label: "۲۰ ثانیه توقف"
+    cues: [[8, clack]]
+  - id: queue
+    vo: "امروز سماور رو میاری دمِ واگن اول. تا یکی بگه کم‌رنگ، یکی بگه پُررنگ، سوت حرکت رو زدن."
+    on_screen: "از شیر سماور تا انتهای صف پن کن. سوت، صف را برگرداند."
+    route: three
+    cast: [sami]
+    cuts: 2
+    view: [[0,-85,113,362],[0.55,48,97,554],[1,48,97,526]]
+    label: "صفِ دیروز"
+    cues: [[14, wind]]
+  - id: order
+    vo: "پس به رفیقت تو ایستگاه قبلی زنگ می‌زنی. اون سفارش هر واگن رو می‌گیره و قبل از قطار، لیست می‌رسه دستت."
+    on_screen: "سیم تلفن را روی نقشه بگیر و به کاغذ سفارش کنار سماور برس."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,48,97,526],[0.55,-216,131,215],[1,-216,131,204]]
+    label: "سفارش از قبل"
+    cues: [[6, plink]]
+  - id: trays
+    vo: "چهار تا واگن، چهار تا سبدِ ده‌تایی. واسه هر استکان یه خونه درست می‌کنی که تو راه نخوره به بغلی."
+    on_screen: "از بالا شبکهٔ ده‌خانه را ببینیم. استکان‌ها یکی‌یکی در جای خود بنشینند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-216,131,204],[0.55,-55,83,293],[1,-55,83,278]]
+    label: "هر واگن یک سبد"
+    cues: [[5, build]]
+  - id: distance
+    vo: "سبدا آماده‌ن. خودت چی؟ از سرِ سکو تا تهش رو می‌دوی. هنوز نصف راه نرسیدی، بیست ثانیه تموم شد!"
+    on_screen: "سام در نمای باز کوچک شود. ساعت به صفر برسد و او هنوز وسط سکو باشد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-55,83,278],[0.55,128,97,980],[1,128,97,931]]
+    label: "نصف راه"
+    cues: [[10, sweep]]
+  - id: team
+    vo: "جای هر در رو روی سکو علامت می‌زنی. روزنامه‌فروش، گل‌فروش و آقای رئیس، هر کدوم کنار یه علامت می‌ایستن. تو هم کنار آخری."
+    on_screen: "چهار نقطهٔ رنگی روشن شوند. دوربین موازی قطار در حال توقف حرکت کند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,128,97,931],[0.55,69,147,892],[1,69,147,847]]
+    label: "چهار تحویل هم‌زمان"
+    cues: [[6, tap]]
+  - id: arrival
+    vo: "درها باز می‌شن. چهار تا سبد می‌رن تو. هنوز هشت ثانیه مونده. از واگن آخر یه استکانِ پُر برمی‌گرده. سرد بوده؟"
+    on_screen: "چهار تحویل را هم‌زمان نشان بده. روی دستی که خلاف جهت بقیه می‌آید مکث کن."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,69,147,847],[0.55,331,123,270],[1,331,123,257]]
+    label: "۸ ثانیه مونده"
+    cues: [[9, chime]]
+  - id: finish
+    vo: "از پنجره سر می‌کشه بیرون. مامانته! می‌گه از صبح سرِ پایی، این یکی رو سفارش دادم خودت بخوری. دو حبه هم قند گذاشتم."
+    on_screen: "بخار استکان قاب صورت مادر را نرم کند. سوت قطار با برخورد دو حبه قند به نعلبکی قطع شود."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,331,123,257],[0.55,349,121,213],[1,349,121,202]]
+    label: "این یکی مال توئه"
+    cues: [[5, finish]]

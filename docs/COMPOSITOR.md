@@ -125,6 +125,8 @@ stays between y 250 and 1420. `emphasis` words are always in `emphasisColor`; th
 - `music` plays from frame 0 at `musicVolume`, ducked to `musicDuck × musicVolume` while words are
   spoken: words closer than 0.35 s form one speaking interval; the music ramps down over 4 frames
   before speech and back up over 10 frames after it.
+- For [Lyria 4](LYRIA.md), use `"music": "audio/lyria-bed.wav"`. Keep `vo` and `sfx` separate for ducking.
+  Run `reel music <slug> --model lyria-4 --cached-only` to refit a matching master after timing changes.
 - `sfx`: `{ src, at, volume, optional }`. A file `audio/sfx/x.wav` plays its generated version
   `audio/sfx/eleven/x.wav` when `reel sfx` has made one; `"optional": true` leaves the sound out
   when neither file exists (a sound only the generated set has). `src` is a file in the reel folder or `builtin:<name>` from

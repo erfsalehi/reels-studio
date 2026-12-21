@@ -1,0 +1,81 @@
+version: 2
+slug: ams-double-take-04
+title: Amsterdam Double Take · Two roofs at Centraal
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A red bike lock snaps shut. A soft moving shadow crosses the ceiling.
+payoff: And here’s the part you’ve probably walked on. The roof of that garage is the promenade along the water.
+cta: Boat overhead or people overhead? Tell us which side of Centraal you park on.
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Conversational English, one local talking to a friend. Clear, warm, slightly dry. Use natural Dutch
+    pronunciation for the place names. Let the question land. No introductions.
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 98
+  prompt: An original understated instrumental groove. Muted electric guitar, soft brushed kit, warm double bass. A
+    two-note bell response at the reveal. Leave space for a spoken voice.
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: You’ve locked your bike at Centraal. What’s directly above it?
+    on_screen: A red bike lock snaps shut. A soft moving shadow crosses the ceiling.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: That depends on which side you came in. Start on the city side, on that long moving walkway.
+    on_screen: Track down the sloped conveyor beside a bicycle. Mark the station and Prins Hendrikkade.
+    route: three
+    cuts: 2
+  - id: beat3
+    vo: The Stationsplein garage has space for seven thousand bikes, underneath the water between the station and Prins
+      Hendrikkade.
+    on_screen: Open the ground to a section of the garage. A tour boat moves over its roof.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: Now cross to the ferry side. There’s room for four thousand more bikes in a second garage built into the IJ.
+    on_screen: Move back above the station, then drop to the waterfront on the far side of the building.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: And here’s the part you’ve probably walked on. The roof of that garage is the promenade along the water.
+    on_screen: Match a pedestrian’s footstep on IJboulevard to the same location in section.
+    route: three
+    cuts: 2
+  - id: return
+    vo: Two garages. Room for eleven thousand bikes. On one side, a boat can pass overhead. On the other, it could be
+      you.
+    on_screen: Split the screen into two roofs. The red bike lock clicks again.
+    route: three
+    cuts: 2
+notes: The figures describe design capacity, not live free spaces. Draw two separate facilities, not a joined
+  tunnel under the station.
+location: Amsterdam Centraal
+district: Stationsplein
+cover: What’s over your bike?
+anchor: The moving walkway
+caption: Boat overhead or people overhead? Tell us which side of Centraal you park on.
+sources:
+  Amsterdam Bike City · Two underwater bike parks: https://bikecity.amsterdam.nl/grootste-stallingen-van-amsterdam-gebouwd-onder-water/
+  City engineering office · IJboulevard: https://www.amsterdam.nl/iba/ijboulevard-winnaar-bna-beste-gebouw-2024

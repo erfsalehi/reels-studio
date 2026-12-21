@@ -115,6 +115,15 @@ export function alignScriptToWords(spec: Pick<ReelSpec, "beats">, rawWords: read
     throw new TimingError(`the voice-over has words the script does not: ${context(tts.map((t) => t.text), j)}`);
   }
 
+  // In colloquial Persian the conjunction و often sounds like a suffix on the
+  // preceding word ("پنج‌و"). If the aligner assigned it zero time exactly on
+  // that boundary, share the syllable within the word, preserving the raw take.
+  for (let k = 1; k < words.length; k++) {
+    const here = words[k], before = words[k - 1];
+    if (script[k].norm !== "و" || here.start !== here.end || before.end !== here.start || script[k - 1].beat !== script[k].beat) continue;
+    const split = round(Math.max(before.start + RULES.minWordS, here.end - 0.06));
+    if (here.end - split >= RULES.minWordS - 1e-9) before.end = here.start = split;
+  }
   const ranges = spec.beats.map((_, b): [number, number] | null => {
     let first = -1;
     let last = -1;

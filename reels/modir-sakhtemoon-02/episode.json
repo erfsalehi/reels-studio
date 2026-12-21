@@ -1,0 +1,46 @@
+{
+  "episode": "۲",
+  "recap": {
+    "chip": "قسمت قبل · جواب‌های شما",
+    "audienceVote": "هر کدوم یه رأی!",
+    "voteWord": 5,
+    "answerWord": 9,
+    "option": "B",
+    "verdict": "حاج‌آقا کامل می‌ده!",
+    "law": "ماده‌ی ۴ · قانون تملک آپارتمان‌ها"
+  },
+  "hook": { "chip": "ساختمون یاس · واحد ۲", "shout": "۶ ماه بدهی!", "word": 4 },
+  "claim": { "chip": "گروه ساختمون یاس", "word": 0, "line": "ویسِ مالک واحد ۲!", "lineWord": 3 },
+  "title": { "pre": "واحد خالی شارژ داره؟", "slamWord": 4 },
+  "clues": [
+    { "word": 0, "label": "نکته ۱ · کنتور رو صفره" },
+    { "word": 7, "label": "نکته ۲ · خرج هر ماه ساختمون" },
+    { "word": 16, "label": "نکته ۳ · قبض آب نفریه", "twistWord": 24, "twistLabel": "نکته ۳ · واحد ۲: صفر نفر!" }
+  ],
+  "side1": { "badge": "واحد ۴ · خانم شریفی", "color": "#7A2E6B" },
+  "side2": { "badge": "واحد ۲ · مالک روی اسپیکر", "color": "#1E5BD8" },
+  "vote": {
+    "question": "حکمت چیه، جناب مدیر؟",
+    "options": [
+      { "word": 2, "text": "فقط خرج ثابت رو بده" },
+      { "word": 6, "text": "خالیه، کلاً معافه" },
+      { "word": 9, "text": "همه رو بده، حتی آب" }
+    ],
+    "cta": { "word": 15, "text": "کامنت کن: A، B یا C؟" },
+    "share": { "word": 17, "text": "بفرست تو گروه ساختمونتون" }
+  },
+  "sounds": [
+    { "beat": "recap", "word": 5, "name": "pop", "volume": 0.45 },
+    { "beat": "recap", "word": 6, "name": "pop", "volume": 0.45 },
+    { "beat": "recap", "word": 7, "name": "pop", "volume": 0.45 },
+    { "beat": "recap", "word": 9, "name": "thud", "volume": 0.8 },
+    { "beat": "hook", "word": 4, "name": "boom", "volume": 0.65 },
+    { "beat": "hook", "word": 11, "name": "sting", "volume": 0.45 },
+    { "beat": "claim", "word": 3, "name": "ding", "volume": 0.55 },
+    { "beat": "claim", "word": 5, "name": "pop", "volume": 0.5 },
+    { "beat": "claim", "word": 8, "name": "pop", "volume": 0.55 },
+    { "beat": "claim", "word": 9, "name": "boom", "volume": 0.45 },
+    { "beat": "clues", "word": 6, "name": "thud", "volume": 0.5 },
+    { "beat": "side2", "word": 12, "name": "sting", "volume": 0.4 }
+  ]
+}

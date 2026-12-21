@@ -1,0 +1,91 @@
+version: 2
+slug: ams-double-take-10
+title: Amsterdam Double Take · How to stack an island
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A pancake drops onto a stack. Match its edge to a thin layer of sand beneath the IJmeer.
+payoff: Successive thin deposits of sand built the islands from the lake bed up through the waterline.
+cta: Which island do you cross most often?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Amsterdam built a whole neighbourhood using the pancake method. It’s called IJburg.
+    on_screen: A pancake drops onto a stack. Match its edge to a thin layer of sand beneath the IJmeer.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: Before the first homes could go up, Amsterdam had to make the ground they’d stand on.
+    on_screen: Slide an apartment block out of a section of Haveneiland. Peel the ground away until open water remains.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: The sand came from shipping channels in the Markermeer. For the first islands alone, the city needed about
+      twenty-five million cubic metres.
+    on_screen: Show the extraction area on a simple map. Track a load towards IJburg. Attach the quantity to the group
+      of early islands.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: Underwater, crews sprayed the sand across the bottom. One layer settled, then another went on top.
+    on_screen: Cut below the waterline. Move the discharge point along the bed. Leave a fine line at each layer boundary.
+    route: three
+    cuts: 1
+  - id: beat5
+    vo: Once the new land cleared the surface, they kept pumping sand onto it. That’s the stack.
+    on_screen: Keep the waterline fixed. Switch the outlet above it and let the island rise.
+    route: three
+    cuts: 1
+  - id: beat6
+    vo: Work on the first phase began in nineteen ninety-nine. By the end of two thousand two, the first residents had
+      moved in.
+    on_screen: Mark the dates at the two ends of the same view. Add homes on Haveneiland-West and Grote Rieteiland.
+    route: three
+    cuts: 2
+  - id: return
+    vo: Every time you cross onto Haveneiland, you’re on the top pancake.
+    on_screen: Return to the shoreline. Reveal the layers beneath a passing bike for one last beat.
+    route: three
+    cuts: 1
+notes: Twenty-five million cubic metres is the approximate sand requirement for the first islands together. Use
+  IJmeer for the receiving water and Markermeer shipping channels for the source. The pancake stack is a visual
+  analogy, not a literal construction specification.
+location: IJburg
+district: Oost
+cover: The pancake method
+anchor: The waterline around Haveneiland
+caption: >-
+  The engineers called it the pancake method. In IJburg, the first layer went down underwater. Which island do you
+  cross most often?
+
+
+  #Amsterdam #IJburg #AmsterdamDoubleTake
+sources:
+  City of Amsterdam · How IJburg began: https://www.amsterdam.nl/projecten/ijburg/geschiedenis/
+  City of Amsterdam · Land reclamation and settlement: https://www.amsterdam.nl/maatregelen-bodemdaling-sluisbuurt

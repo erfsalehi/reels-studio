@@ -1,0 +1,91 @@
+version: 2
+slug: ams-double-take-14
+title: Amsterdam Double Take · The line above zero
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: Zoom into a horizontal groove in white marble. Draw a vertical ruler downwards with the zero hidden below frame.
+payoff: The groove marked the required dike height. The old Amsterdam reference level was almost 2.7 metres below it.
+cta: Have you spotted it from the Korte Prinsengracht?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: English factual narration for Amsterdam residents. Warm, direct, curious, about 145 words per minute.
+    Pronounce Dutch names and terms naturally. Give the diagram a breath before the last observation. No
+    introduction.
+music:
+  mode: file
+  file: audio/score.wav
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: This line in an Amsterdam lock marks a height almost three metres above zero. So what’s zero?
+    on_screen: Zoom into a horizontal groove in white marble. Draw a vertical ruler downwards with the zero hidden
+      below frame.
+    route: three
+    cuts: 2
+  - id: beat2
+    vo: The stone is in the Eenhoornsluis, where the Korte Prinsengracht meets the Haarlemmerdijk.
+    on_screen: Use a map inset to locate the lock. Return to the stone in the wall, seen from canal level.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: In the sixteen eighties, Amsterdam was recording high and low tides on the IJ. The city needed a fixed level to
+      measure from.
+    on_screen: Move the water surface up and down against a fixed line on a period survey drawing.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: Mayor Johannes Hudde had marble markers set into eight locks. The grooves showed how high the sea dikes should
+      be.
+    on_screen: Light eight points on a historical schematic. Extend the groove horizontally to the top of a dike in section.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: The inscription gives the difference. Nine feet and five inches in the old local units. That’s about two metres
+      and sixty-eight centimetres.
+    on_screen: Pick out the two numbers in the inscription. Put 2.68 m beside the bracket between the groove and the
+      city datum.
+    route: three
+    cuts: 2
+  - id: return
+    vo: So zero was down here. That old Amsterdam reference was the starting point for NAP, the height system used
+      across the Netherlands today.
+    on_screen: Move down to reveal zero. Finish on a modern elevation scale labelled NAP, then pull back to the
+      original groove.
+    route: three
+    cuts: 2
+notes: The groove recorded a prescribed dike height 2.676 metres above the historical city reference. Round to 2.68
+  if using metres. Avoid calling the groove zero, equating historical measurements with current sea level or
+  treating the stone as the modern national benchmark.
+location: Eenhoornsluis
+district: Haarlemmerbuurt
+cover: That line isn’t zero
+anchor: A groove in the white marble at the Korte Prinsengracht lock
+caption: >-
+  A line in a lock wall looks like a water mark. The inscription gives away why it’s much higher. Have you spotted
+  it from the Korte Prinsengracht?
+
+
+  #Amsterdam #Haarlemmerbuurt #AmsterdamDoubleTake
+sources:
+  Amsterdam monument register · Bridge 313 and the Eenhoornsluis: https://data.amsterdam.nl/monumenten/10b15d1e-5d9f-4881-8b13-7b11c49f9552
+  Amsterdam City Archives · The city water level: https://www.amsterdam.nl/stadsarchief/water-1
+  Rijkswaterstaat · The Dutch height reference: https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil

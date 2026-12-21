@@ -1,0 +1,136 @@
+# مدیر ساختمون تویی · قسمت ۲ · شارژِ واحدِ خالی
+# Story, law sources and vote answer (A, opens episode 3): channels/modir-sakhtemoon/episodes/02-sharj-vahed-khali.md
+# Changes tried after episode 1's first-day numbers are listed in that file under "What this episode tests".
+version: 2
+title: "مدیر ساختمون تویی · قسمت ۲ · شارژ واحد خالی"
+slug: modir-sakhtemoon-02
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+
+length:
+  target_s: 44
+  min_s: 30
+  max_s: 48
+
+hook: "Lobby notice board with Haj Agha: last episode's three comment answers A, B, C pop up and the stamp lands on B, then mailbox 2 bursts open and sprays six unpaid charge envelopes"
+payoff: "Unit 2 has been empty for six months and its owner refuses any charge; the viewer rules A, B or C and is asked what their own building does"
+cta: "کامنت کن A، B یا C"
+palette: ["#1D6A63", "#E8C69A", "#FFD23F", "#E84A3C", "#14101A"]
+
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Read in Persian (Farsi) as the witty, slightly exhausted manager of an Iranian apartment building hosting a comedic quiz show: dry humour, fast energetic social-media reel pace, sentences running into each other with minimal pauses, punchlines crisp. The Latin letters A, B and C are read as English letter names."
+
+music:
+  mode: generated
+  prompt: "cheeky sitcom caper underscore, bouncy pizzicato strings, upright walking bass, light marimba, snappy brushed snare, mischievous neighbourhood comedy energy, 118 bpm, no vocals"
+
+captions:
+  style: kinetic
+  emphasis_color: "#FFD23F"
+  y: 1355
+  font_size: 86
+
+cast:
+  - id: haj_agha
+    name: "حاج‌آقا جلالی (واحد ۱)"
+    description: "retired floor-1 neighbour from episode 1: warm beige knit vest over white collared shirt, dark slacks, grey curly hair, big grey moustache, spectacles"
+    humanoid: true
+  - id: sharifi
+    name: "خانم شریفی (واحد ۴)"
+    description: "sharp-eyed floor-4 neighbour: plum long coat, shoulder-length dark-brown hair with a fringe, dark trousers, spectacles, smartphone in hand"
+    humanoid: true
+  - id: arash
+    name: "آرش (واحد ۳)"
+    description: "young floor-3 freelancer: teal zip jacket over cream t-shirt, dark jeans, sneakers, dark slick hair; holds the absent owner's call on speaker"
+    humanoid: true
+
+props: [five-floor Yas apartment facade, tiled lobby and manager desk, lobby notice board, clipboard and green manager stamp, mailbox row and charge envelopes, giant building Telegram phone, numbered clue markers, electric meter, shared water bill, giant brass scales]
+
+beats:
+  - id: recap
+    vo: "قسمت قبل سه جواب اومد: A، B، C! درستش B: حاج‌آقا کامل می‌ده."
+    tts: "قِسمَتِ قَبل سه جَواب اومَد: A، B، C! دُرُستِش B: حاج‌آقا کامِل می‌ده."
+    on_screen: "Lobby notice board about the last episode with Haj Agha beside it: the three comment answers A, B, C pop up, then the green stamp lands on B and he gapes"
+    emphasis: ["سه", "B:", "کامل"]
+    route: three
+    camera: "slow push on the notice board and Haj Agha, shake as the stamp lands"
+    cast: [haj_agha]
+    cuts: 1
+  - id: hook
+    vo: "صندوق پست واحد دو ترکید! شش ماهه خالیه، یه ریال شارژ نداده!"
+    tts: "صَندوقِ پُستِ واحِدِ دو تِرِکید! شِش ماهه خالیه، یه ریال شارژ نَداده!"
+    on_screen: "Lobby mailbox row: mailbox 2 swings open and sprays six unpaid monthly charge envelopes across the tiles, next to a padlocked door"
+    emphasis: ["ترکید!", "شش", "نداده!"]
+    route: three
+    camera: "medium on the mailbox row, shake on the burst, envelopes fly toward the lens"
+    cast: []
+    cuts: 1
+  - id: claim
+    vo: "مالک از خارج ویس داده: آب هم نخوردم، هیچی نمی‌دم!"
+    tts: "مالِک اَز خارِج وِیس داده: آب هَم نَخورْدَم، هیچی نِمی‌دَم!"
+    on_screen: "Giant floating Telegram phone in the building group: a voice note from the owner of unit 2, Khanom Sharifi's angry reply, then his flat refusal; the phone shakes on the last message"
+    emphasis: ["ویس", "هیچی", "نمی‌دم!"]
+    route: three
+    camera: "tilted push-in around the buzzing Telegram phone, shaking on each new message"
+    cast: []
+    cuts: 1
+  - id: title
+    vo: "واحد خالی شارژ داره؟ مدیر ساختمون… تویی!"
+    tts: "واحِدِ خالی شارژ داره؟ مُدیرِ ساختِمون… تویی!"
+    on_screen: "Low angle on the five-floor Yas Building with the unit 2 window dark; snap cut to your right hand slamming the green manager stamp onto the lobby clipboard"
+    emphasis: ["مدیر", "تویی!"]
+    route: three
+    camera: "tilt up the sandstone facade; hard cut to a close-up of the stamp slamming down"
+    cast: []
+    cuts: 1
+  - id: clues
+    vo: "نکته‌ی یک: کنتور برقش شش ماهه صفره. نکته‌ی دو: آسانسور و نظافت هر ماه خرج داره. نکته‌ی سه: قبض آب نفریه… و واحد دو، صفر نفره!"
+    tts: "نُکته‌یِ یِک: کُنتورِ بَرقِش شِش ماهه صِفره. نُکته‌یِ دو: آسانسور و نِظافَت هَر ماه خَرج داره. نُکته‌یِ سه: قَبضِ آب نَفَریه… و واحِدِ دو، صِفر نَفَره!"
+    on_screen: "Clue 1: marker 1 beside the unit 2 electric meter stuck at zero; Clue 2: marker 2 beside the building's monthly shared-cost sheet; Clue 3: marker 3 beside the shared water bill split per person, with unit 2 at zero people"
+    emphasis: ["یک:", "صفره.", "دو:", "سه:", "صفر"]
+    route: three
+    camera: "three close camera drifts, one per exhibit, snapping on the last line"
+    cast: []
+    cuts: 3
+  - id: side1
+    vo: "جناب مدیر! خونه‌ش خالیه، آسانسور که تعطیل نشده! چرا ما جورشو بکشیم؟!"
+    tts: "جِنابِ مُدیر! خونه‌ش خالیه، آسانسور که تَعطیل نَشُده! چِرا ما جورِشو بِکِشیم؟!"
+    voice: Kore
+    instructions: "A sharp, dramatic Iranian neighbour in Persian (Farsi): fast, expressive, gossip-detective indignation, crisp articulation with no long pauses, rising to the last question."
+    on_screen: "Manager POV across the lobby desk: Khanom Sharifi in her plum coat waving her phone dramatically"
+    emphasis: ["خالیه،", "تعطیل", "بکشیم؟!"]
+    route: three
+    camera: "manager eye view from behind the desk, pushing in on her rant"
+    cast: [sharifi]
+    cuts: 1
+  - id: side2
+    vo: "شش ماهه ایران نیستم! نه آب خوردم، نه آسانسور سوار شدم؛ شارژ چی؟!"
+    tts: "شِش ماهه ایران نیستَم! نَه آب خورْدَم، نَه آسانسور سَوار شُدَم؛ شارژِ چی؟!"
+    voice: Zubenelgenubi
+    instructions: "An Iranian apartment owner calling from abroad on a phone's loudspeaker, in Persian (Farsi): fast, smooth-talking, breezy and a little smug, amused disbelief on the last question."
+    on_screen: "Arash holds a buzzing phone on speaker over your desk, the absent owner of unit 2 talking; cut to a two-shot where Khanom Sharifi leans into the phone, eyes wide"
+    emphasis: ["ایران", "آب", "چی؟!"]
+    route: three
+    camera: "manager POV close push on the phone; cut to the two-shot reaction on the last question"
+    cast: [arash, sharifi]
+    cuts: 2
+  - id: vote
+    vo: "حکمت چیه؟ A: فقط خرج ثابت. B: کلاً معافه. C: همه رو بده، حتی آب. کامنت کن… ساختمون شما چی؟"
+    tts: "حُکمِت چیه؟ A: فَقَط خَرجِ ثابِت. B: کُلّاً مُعافه. C: هَمه رو بِده، حَتّی آب. کامِنت کُن… ساختِمونِ شُما چی؟"
+    on_screen: "Giant brass scales over indigo comic rays, Khanom Sharifi in the left pan and Arash with the phone in the right pan, tipping on each option under A, B, C; the last frame holds the three options, the comment line and a send-to-your-building-group chip"
+    emphasis: ["حکمت", "A:", "B:", "C:", "کامنت", "شما"]
+    route: three
+    camera: "slow push on the giant scales with angle cuts as A, B, C land"
+    cast: [sharifi, arash]
+    cuts: 3
+    hold_s: 1.4
+
+on_screen_text: []
+
+notes: >-
+  The clues give facts for both sides and never state the law (meter at zero for the owner, running shared costs for
+  the building, the per-person water bill as the deciding one). The reel ends on an open question about the viewer's
+  own building. Correct answer A opens episode 3 with the real comment votes from this episode.

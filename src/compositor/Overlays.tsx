@@ -5,6 +5,7 @@ import { getFont } from "./fonts";
 import { Chip, Choices, ScoreBug, Steps } from "./Graphics";
 import { Tag } from "./Layers";
 import { TextOverlay } from "./TextOverlay";
+import { Translation } from "./Translation";
 
 /** Game-show style counter ("HIGHEST BID $1,000,000") that slams in and rolls up to its value. */
 const BidCounter: React.FC<{ o: BidOverlay }> = ({ o }) => {
@@ -98,7 +99,9 @@ export const Overlays: React.FC<{ overlays: Overlay[] }> = ({ overlays }) => (
   <>
     {overlays.map((o, i) => (
       <Sequence key={i} from={o.from} durationInFrames={o.frames} name={`overlay ${i + 1} (${o.type})`} layout="none">
-        {o.type === "bid" ? (
+        {o.type === "translation" ? (
+          <Translation o={o} />
+        ) : o.type === "bid" ? (
           <BidCounter o={o} />
         ) : o.type === "tag" ? (
           <TagPop o={o} />

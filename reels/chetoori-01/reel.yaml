@@ -1,0 +1,97 @@
+version: 2
+slug: chetoori-01
+title: "چطوری ساختنش؟ · بادگیر"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 62, min_s: 32, max_s: 75}
+hook: سام عرق می‌ریزد و با بادبزن نُقل را باد می‌زند.
+payoff: کشف بادگیر و پیدا کردن خنک‌ترین جای اتاق.
+scene: wind
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+beats:
+  - id: heat
+    vo: وسط تابستونِ یزد، برق نداری، کولر هم نداری. چطوری این خونه رو خنک می‌کنی؟
+    on_screen: بادبزن، قطرهٔ عرق و نمای باز اتاق
+    route: three
+    cast: [sami, noghl]
+    cuts: 3
+    view: [[0,100,79,235],[0.38,99,86,222],[0.78,44,114,535],[1,15,113,570]]
+    label: بدون برق؟
+    cues: [[0,"pluck"],[4,"tap"],[7,"tap"],[10,"sweep"]]
+  - id: window
+    vo: پنجره رو باز می‌کنی. یه مشت خاک میاد تو، ولی از باد خبری نیست! پس چرا اون بالا پرچم تکون می‌خوره؟
+    on_screen: گرد و خاک از پنجره و حرکت تا پرچم روی بام
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,240,115,295],[0.29,135,90,361],[0.55,98,87,224],[0.83,75,431,382],[1,64,454,331]]
+    cues: [[1,"clack"],[5,"dust"],[9,"puff"],[15,"sweep"],[18,"chime"]]
+  - id: build
+    vo: بالای پشت‌بوم باد میاد. پس با خشت یه برج می‌سازی، از تو خالیش می‌ذاری و بالاش، رو به باد، یه دهنه باز می‌کنی.
+    on_screen: برج خشت به خشت بالا می‌آید و دهانه باز می‌شود
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,0,391,475],[0.24,-109,378,504],[0.52,-138,499,545],[0.74,-163,506,466],[1,-190,627,319]]
+    label: رو به باد
+    cues: [[4,"tap"],[7,"build"],[11,"build"],[17,"sweep"],[20,"clack"]]
+  - id: gust
+    vo: باد می‌پیچه توی برج و میاد پایین. حالا هوای قبلیِ اتاق از کجا بره؟
+    on_screen: حرکت همراه با باد تا اتاق بسته
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-191,620,322],[0.28,-164,540,415],[0.61,-125,165,389],[0.85,-19,115,530],[1,15,113,578]]
+    label: ورود هوا
+    cues: [[1,"wind"],[6,"sweep"],[11,"pluck"]]
+  - id: exit
+    vo: اون سمت، رو به حیاط، یه در باز می‌کنی. حالا هوا راهِ خروج داره. پرده رو ببین!
+    on_screen: باز شدن در، جریان سراسری و پردهٔ مواج
+    route: three
+    cast: [sami, noghl]
+    cuts: 3
+    view: [[0,218,122,354],[0.38,226,116,369],[0.66,10,135,719],[1,191,123,340]]
+    label: راه خروج
+    cues: [[5,"clack"],[8,"wind"],[13,"chime"]]
+  - id: pool
+    vo: ولی باد هم گرمه! توی این هوای خشک، زیر برج یه حوض می‌سازی. باد از روی آب رد می‌شه.
+    on_screen: مقطع حوض کاشی و موج آب
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,79,98,240],[0.26,-57,94,434],[0.58,-143,32,271],[0.82,-119,36,268],[1,-94,56,356]]
+    label: حوض زیر برج
+    cues: [[1,"puff"],[8,"build"],[11,"water"],[15,"wind"]]
+  - id: cool
+    vo: یه کم از آب تبخیر می‌شه و گرما می‌گیره. حالا نسیمی که بهت می‌رسه خنک‌تره.
+    on_screen: بخار از حوض بالا می‌رود و رنگ جریان عوض می‌شود
+    route: three
+    cast: [sami, noghl]
+    cuts: 3
+    view: [[0,-144,44,221],[0.34,-129,60,238],[0.7,17,85,396],[1,79,84,252]]
+    label: خنک شدن با تبخیر
+    cues: [[2,"drop"],[5,"drop"],[8,"chime"],[11,"wind"]]
+  - id: finish
+    vo: تبریک می‌گم، یه بادگیر ساختی! فقط تا اومدی بشینی، گربه‌ت خنک‌ترین جای خونه رو گرفته!
+    on_screen: نمای کامل سازه و نُقل کنار حوض
+    route: three
+    cast: [sami, noghl]
+    cuts: 4
+    view: [[0,-36,257,914],[0.32,-49,246,902],[0.57,-26,100,434],[0.83,-36,28,140],[1,-35,27,122]]
+    label: بادگیر یزد
+    cues: [[1,"finish"],[6,"sweep"],[10,"purr"],[13,"pluck"]]

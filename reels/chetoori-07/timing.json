@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 2008,
+  "total_s": 66.933,
+  "vo_start_frame": 0,
+  "vo_end_s": 66.12,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 8.12,
+      "start_frame": 0,
+      "frames": 244,
+      "words": [
+        0,
+        28
+      ]
+    },
+    {
+      "id": "peas",
+      "start_s": 8.12,
+      "end_s": 17.75,
+      "start_frame": 244,
+      "frames": 289,
+      "words": [
+        28,
+        50
+      ]
+    },
+    {
+      "id": "wheel",
+      "start_s": 17.75,
+      "end_s": 26.63,
+      "start_frame": 533,
+      "frames": 266,
+      "words": [
+        50,
+        70
+      ]
+    },
+    {
+      "id": "storm",
+      "start_s": 26.63,
+      "end_s": 35.05,
+      "start_frame": 799,
+      "frames": 253,
+      "words": [
+        70,
+        90
+      ]
+    },
+    {
+      "id": "shine",
+      "start_s": 35.05,
+      "end_s": 42.17,
+      "start_frame": 1052,
+      "frames": 213,
+      "words": [
+        90,
+        110
+      ]
+    },
+    {
+      "id": "spin",
+      "start_s": 42.17,
+      "end_s": 48.95,
+      "start_frame": 1265,
+      "frames": 204,
+      "words": [
+        110,
+        132
+      ]
+    },
+    {
+      "id": "show",
+      "start_s": 48.95,
+      "end_s": 58.86,
+      "start_frame": 1469,
+      "frames": 297,
+      "words": [
+        132,
+        152
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 58.86,
+      "end_s": 66.92,
+      "start_frame": 1766,
+      "frames": 242,
+      "words": [
+        152,
+        169
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import { beatTable, existingReel, logAsset, needPositional, parse, show, today }
 import { writeHolds, writeTiming } from "./timing";
 
 export const summary = "synthesise the voice-over from reel.yaml and derive captions + timing.json";
-const usage = "reel vo <slug> [--beats b1,b2] [--model M] [--voice V] [--provider openrouter|gemini] [--dry-run]";
+const usage = "reel vo <slug> [--beats b1,b2] [--model M] [--voice V] [--provider openrouter|gemini] [--local-timing] [--dry-run]";
 
 /** Which service makes the take: "auto" uses Google's API for a Gemini voice when GEMINI_API_KEY is set, OpenRouter otherwise. */
 export type VoiceProvider = "auto" | "openrouter" | "gemini";
@@ -111,7 +111,7 @@ export async function synthesise(api: OpenRouter, req: SpeechRequest, out: strin
 export async function run(argv: string[], client?: OpenRouter): Promise<number> {
   const { values, positionals } = parse(
     argv,
-    { beats: { type: "string" }, model: { type: "string" }, voice: { type: "string" }, provider: { type: "string" }, "dry-run": { type: "boolean" } },
+    { beats: { type: "string" }, model: { type: "string" }, voice: { type: "string" }, provider: { type: "string" }, "local-timing": {type:"boolean"}, "dry-run": { type: "boolean" } },
     usage,
   );
   needPositional(positionals, 1, usage);
@@ -153,10 +153,14 @@ ${voiced}`);
     const d = modelDefaults();
     const model = values.model ?? spec.voice.model ?? d.ttsModel;
     const voice = values.voice ?? spec.voice.voice ?? d.ttsVoice;
-    const api = client ?? new OpenRouter();
+    // Explicit Gemini-only runs fail closed if the direct key is missing.
+    // An empty router key selects the offline alignment path after synthesis.
+    const local = values["local-timing"] || spec.voice.local_timing;
+    if (local && values.provider === "openrouter") throw new UsageError("--local-timing requires Gemini");
+    const api = local ? new OpenRouter({ apiKey: "", attempts: 1 }) : client ?? new OpenRouter();
     const stt = d.sttModel;
     const runs = voiceRuns(spec, voice, spec.voice.instructions);
-    const provider = voiceProvider(values.provider);
+    const provider = local ? "gemini" : voiceProvider(values.provider);
     const plan = voicePlan(api, model, stt, provider);
     const how = `${plan.tts === "gemini" ? " on the Gemini API" : ""}${plan.timing ? ` (timed by ${plan.timing})` : ""}`;
     mkdirSync(audioDir, { recursive: true });

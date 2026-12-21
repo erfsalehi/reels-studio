@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 1712,
+  "total_s": 57.067,
+  "vo_start_frame": 0,
+  "vo_end_s": 56.26,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 2.865,
+      "start_frame": 0,
+      "frames": 86,
+      "words": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "turn",
+      "start_s": 2.865,
+      "end_s": 9.945,
+      "start_frame": 86,
+      "frames": 212,
+      "words": [
+        10,
+        29
+      ]
+    },
+    {
+      "id": "sink",
+      "start_s": 9.945,
+      "end_s": 16.585,
+      "start_frame": 298,
+      "frames": 200,
+      "words": [
+        29,
+        47
+      ]
+    },
+    {
+      "id": "count",
+      "start_s": 16.585,
+      "end_s": 21.905,
+      "start_frame": 498,
+      "frames": 159,
+      "words": [
+        47,
+        64
+      ]
+    },
+    {
+      "id": "second",
+      "start_s": 21.905,
+      "end_s": 26.65,
+      "start_frame": 657,
+      "frames": 143,
+      "words": [
+        64,
+        78
+      ]
+    },
+    {
+      "id": "local",
+      "start_s": 26.65,
+      "end_s": 35.12,
+      "start_frame": 800,
+      "frames": 254,
+      "words": [
+        78,
+        102
+      ]
+    },
+    {
+      "id": "heat",
+      "start_s": 35.12,
+      "end_s": 40.03,
+      "start_frame": 1054,
+      "frames": 147,
+      "words": [
+        102,
+        115
+      ]
+    },
+    {
+      "id": "cycle",
+      "start_s": 40.03,
+      "end_s": 45.365,
+      "start_frame": 1201,
+      "frames": 160,
+      "words": [
+        115,
+        130
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 45.365,
+      "end_s": 57.06,
+      "start_frame": 1361,
+      "frames": 351,
+      "words": [
+        130,
+        155
+      ]
+    }
+  ]
+}

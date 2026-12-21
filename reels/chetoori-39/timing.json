@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 1530,
+  "total_s": 51,
+  "vo_start_frame": 0,
+  "vo_end_s": 50.213,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 3.252,
+      "start_frame": 0,
+      "frames": 98,
+      "words": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "table",
+      "start_s": 3.252,
+      "end_s": 11.073,
+      "start_frame": 98,
+      "frames": 234,
+      "words": [
+        10,
+        28
+      ]
+    },
+    {
+      "id": "count",
+      "start_s": 11.073,
+      "end_s": 16.257,
+      "start_frame": 332,
+      "frames": 156,
+      "words": [
+        28,
+        44
+      ]
+    },
+    {
+      "id": "big",
+      "start_s": 16.257,
+      "end_s": 22.835,
+      "start_frame": 488,
+      "frames": 197,
+      "words": [
+        44,
+        61
+      ]
+    },
+    {
+      "id": "sadeh",
+      "start_s": 22.835,
+      "end_s": 28.312,
+      "start_frame": 685,
+      "frames": 164,
+      "words": [
+        61,
+        76
+      ]
+    },
+    {
+      "id": "epic",
+      "start_s": 28.312,
+      "end_s": 35.923,
+      "start_frame": 849,
+      "frames": 229,
+      "words": [
+        76,
+        98
+      ]
+    },
+    {
+      "id": "little",
+      "start_s": 35.923,
+      "end_s": 41.005,
+      "start_frame": 1078,
+      "frames": 152,
+      "words": [
+        98,
+        113
+      ]
+    },
+    {
+      "id": "nights",
+      "start_s": 41.005,
+      "end_s": 46.742,
+      "start_frame": 1230,
+      "frames": 172,
+      "words": [
+        113,
+        130
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 46.742,
+      "end_s": 51.013,
+      "start_frame": 1402,
+      "frames": 128,
+      "words": [
+        130,
+        139
+      ]
+    }
+  ]
+}

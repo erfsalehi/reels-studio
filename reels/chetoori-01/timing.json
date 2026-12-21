@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 1475,
+  "total_s": 49.167,
+  "vo_start_frame": 0,
+  "vo_end_s": 48.38,
+  "beats": [
+    {
+      "id": "heat",
+      "start_s": 0,
+      "end_s": 6.11,
+      "start_frame": 0,
+      "frames": 183,
+      "words": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "window",
+      "start_s": 6.11,
+      "end_s": 14.06,
+      "start_frame": 183,
+      "frames": 239,
+      "words": [
+        14,
+        35
+      ]
+    },
+    {
+      "id": "build",
+      "start_s": 14.06,
+      "end_s": 21.58,
+      "start_frame": 422,
+      "frames": 225,
+      "words": [
+        35,
+        58
+      ]
+    },
+    {
+      "id": "gust",
+      "start_s": 21.58,
+      "end_s": 26.37,
+      "start_frame": 647,
+      "frames": 144,
+      "words": [
+        58,
+        72
+      ]
+    },
+    {
+      "id": "exit",
+      "start_s": 26.37,
+      "end_s": 31.67,
+      "start_frame": 791,
+      "frames": 159,
+      "words": [
+        72,
+        89
+      ]
+    },
+    {
+      "id": "pool",
+      "start_s": 31.67,
+      "end_s": 38.16,
+      "start_frame": 950,
+      "frames": 195,
+      "words": [
+        89,
+        108
+      ]
+    },
+    {
+      "id": "cool",
+      "start_s": 38.16,
+      "end_s": 42.89,
+      "start_frame": 1145,
+      "frames": 142,
+      "words": [
+        108,
+        123
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 42.89,
+      "end_s": 49.18,
+      "start_frame": 1287,
+      "frames": 188,
+      "words": [
+        123,
+        138
+      ]
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "hook"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "claim"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "title",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      }
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "clues"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "side1",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "side2",
+      "transition": {
+        "type": "whip",
+        "frames": 6
+      },
+      "punch": true
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "vote",
+      "transition": {
+        "type": "slide-up",
+        "frames": 8
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "type": "chip",
+      "text": "ساختمون یاس · طبقه‌ی ۱",
+      "from": 2,
+      "frames": 147,
+      "y": 307,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#FF6B5B",
+      "textColor": "#FFFFFF",
+      "dot": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "۳۰ میلیون خرجشه!",
+      "from": 44,
+      "frames": 105,
+      "y": 420,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "chip",
+      "text": "گروه ساختمون یاس",
+      "from": 178,
+      "frames": 40,
+      "y": 308,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#176597",
+      "textColor": "#FFFFFF",
+      "dot": "#FFD23F",
+      "exitFrames": 5
+    },
+    {
+      "type": "text",
+      "text": "دعوای نصف‌شبی!",
+      "from": 218,
+      "frames": 118,
+      "y": 319,
+      "fontSize": 86,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "تکلیف ۳۰ میلیون چیه؟",
+      "from": 338,
+      "frames": 63,
+      "y": 312,
+      "fontSize": 82,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "chip",
+      "text": "ساختمون یاس · قسمت ۱",
+      "from": 403,
+      "frames": 62,
+      "y": 306,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#14101A",
+      "textColor": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "مدیر ساختمون تویی!",
+      "from": 403,
+      "frames": 62,
+      "y": 464,
+      "fontSize": 92,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "نکته ۱ · فاکتور ۳۰ میلیونی",
+      "from": 474,
+      "frames": 111,
+      "y": 315,
+      "fontSize": 74,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "نکته ۲ · آسانسور = مشاعات",
+      "from": 587,
+      "frames": 122,
+      "y": 315,
+      "fontSize": 74,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "نکته ۳ · معافیت طبقه‌ی ۱؟",
+      "from": 711,
+      "frames": 152,
+      "y": 315,
+      "fontSize": 74,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "text",
+      "text": "نکته ۳ · هیچ توافقی نیست!",
+      "from": 863,
+      "frames": 14,
+      "y": 315,
+      "fontSize": 74,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "slam",
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "chip",
+      "text": "واحد ۱ · آقای جلالی",
+      "from": 880,
+      "frames": 166,
+      "y": 307,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#C97A3B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "type": "chip",
+      "text": "واحد ۵ · مهندس",
+      "from": 1049,
+      "frames": 152,
+      "y": 307,
+      "fontSize": 56,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "color": "#24375E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "text": "حکمت چیه، جناب مدیر؟",
+      "from": 1203,
+      "frames": 316,
+      "y": 298,
+      "fontSize": 77,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "color": "#FFD23F"
+    },
+    {
+      "type": "chip",
+      "text": "A",
+      "from": 1244,
+      "frames": 275,
+      "y": 401,
+      "fontSize": 50,
+      "font": "Vazirmatn",
+      "direction": "ltr",
+      "x": 845,
+      "color": "#7FD8FF",
+      "textColor": "#151226"
+    },
+    {
+      "type": "text",
+      "text": "آقای جلالی معافه",
+      "from": 1244,
+      "frames": 275,
+      "y": 401,
+      "fontSize": 62,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "width": 603,
+      "x": 465,
+      "align": "center",
+      "color": "#FFF7E5",
+      "strokeColor": "#151226"
+    },
+    {
+      "type": "chip",
+      "text": "B",
+      "from": 1291,
+      "frames": 228,
+      "y": 502,
+      "fontSize": 50,
+      "font": "Vazirmatn",
+      "direction": "ltr",
+      "x": 845,
+      "color": "#FFD23F",
+      "textColor": "#151226"
+    },
+    {
+      "type": "text",
+      "text": "باید کامل بده",
+      "from": 1291,
+      "frames": 228,
+      "y": 502,
+      "fontSize": 62,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "width": 603,
+      "x": 465,
+      "align": "center",
+      "color": "#FFF7E5",
+      "strokeColor": "#151226"
+    },
+    {
+      "type": "chip",
+      "text": "C",
+      "from": 1332,
+      "frames": 187,
+      "y": 603,
+      "fontSize": 50,
+      "font": "Vazirmatn",
+      "direction": "ltr",
+      "x": 845,
+      "color": "#FFB0A0",
+      "textColor": "#151226"
+    },
+    {
+      "type": "text",
+      "text": "فقط نصفش رو بده",
+      "from": 1332,
+      "frames": 187,
+      "y": 603,
+      "fontSize": 62,
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "animate": "pop",
+      "width": 603,
+      "x": 465,
+      "align": "center",
+      "color": "#FFF7E5",
+      "strokeColor": "#151226"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 403,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 403,
+      "volume": 0.85
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 474,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 587,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 582,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 863,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 711,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 706,
+      "volume": 0.35
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1244,
+      "volume": 0.52
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1291,
+      "volume": 0.52
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 1332,
+      "volume": 0.52
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 1428,
+      "volume": 0.72
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 44,
+      "volume": 0.65
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 131,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/ding.wav",
+      "at": 218,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 254,
+      "volume": 0.5
+    },
+    {
+      "src": "audio/sfx/pop.wav",
+      "at": 287,
+      "volume": 0.55
+    },
+    {
+      "src": "audio/sfx/boom.wav",
+      "at": 314,
+      "volume": 0.45
+    },
+    {
+      "src": "audio/sfx/thud.wav",
+      "at": 448,
+      "volume": 0.8
+    },
+    {
+      "src": "audio/sfx/sting.wav",
+      "at": 1166,
+      "volume": 0.4
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 330,
+      "volume": 0.38
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 871,
+      "volume": 0.38
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 1040,
+      "volume": 0.38
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "at": 1195,
+      "volume": 0.38
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "voVolume": 1,
+  "music": "audio/music.wav",
+  "musicVolume": 0.22,
+  "musicDuck": 0.45,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "kinetic",
+    "font": "Vazirmatn",
+    "emphasisColor": "#FFD23F",
+    "wordsPerGroup": 3,
+    "maxLines": 1,
+    "y": 1355,
+    "fontSize": 86
+  }
+}

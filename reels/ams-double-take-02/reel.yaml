@@ -1,0 +1,86 @@
+version: 2
+slug: ams-double-take-02
+title: Amsterdam Double Take · The line that never came
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A train pulls out. Follow a commuter’s red shoe through the platform into an empty concrete box.
+payoff: Between the entrance hall, the platform and that space below, the plan allowed for twelve thousand people.
+cta: What’s the strangest detail you’ve noticed at your stop?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Conversational English, one local talking to a friend. Clear, warm, slightly dry. Use natural Dutch
+    pronunciation for the place names. Let the question land. No introductions.
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 98
+  prompt: An original understated instrumental groove. Muted electric guitar, soft brushed kit, warm double bass. A
+    two-note bell response at the reveal. Leave space for a spoken voice.
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Under your feet at Weesperplein, there’s room for a metro line that never came.
+    on_screen: A train pulls out. Follow a commuter’s red shoe through the platform into an empty concrete box.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: In the seventies, Amsterdam was planning an east–west line. So builders left a concrete shell underneath the
+      platform.
+    on_screen: A dotted east–west line crosses the real line at a different depth. Stamp the lower one PLANNED.
+    route: three
+    cuts: 2
+  - id: beat3
+    vo: That line never opened. So why put dozens of toilets down there?
+    on_screen: Erase the dotted line. Zoom into a row of sinks. A door swings open on another row.
+    route: three
+    cuts: 1
+  - id: beat4
+    vo: Because this station had a second job. During the Cold War, it doubled as a public shelter.
+    on_screen: Turn the drawing into a period section. Show a steel gate separating platform and tunnel.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: Steel doors could seal off the tunnels. Huge sand filters would clean the air coming in.
+    on_screen: Follow a single air particle through a schematic sand filter and a fan. Keep the structure generic.
+    route: three
+    cuts: 1
+  - id: beat6
+    vo: Between the entrance hall, the platform and that space below, the plan allowed for twelve thousand people.
+    on_screen: Bracket all three levels together before the capacity figure appears. Show PLANNED CAPACITY.
+    route: three
+    cuts: 2
+  - id: return
+    vo: So when your train leaves, you’re still standing on part of a station that never got its trains.
+    on_screen: Return to the same shoe. A train crosses above the empty shell.
+    route: three
+    cuts: 2
+notes: The lower level was a concrete shell. No working railway is implied. Capacity was planned across the
+  station. The shelter is historical and ordinarily closed.
+location: Weesperplein
+district: Weesperbuurt
+cover: One floor deeper
+anchor: Concrete under the platform
+caption: The little trip your metro map leaves out goes straight down. What’s the strangest detail you’ve noticed
+  at your stop?
+sources:
+  City of Amsterdam · Station shelters: https://www.amsterdam.nl/erfgoed-van-de-week-koude-oorlog-schuilplaatsen-amsterdam
+  City of Amsterdam · The forgotten bunkers: https://www.amsterdam.nl/onder-de-grond-de-vergeten-bunkers-van-amsterdam

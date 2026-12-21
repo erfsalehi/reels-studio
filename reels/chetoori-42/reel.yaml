@@ -1,0 +1,972 @@
+version: 2
+slug: chetoori-42
+title: "چطوری ساختنش؟ · کرایهٔ یک هندونه"
+platform:
+  - instagram
+  - tiktok
+  - youtube_shorts
+style: cartoon
+length:
+  target_s: 74
+  min_s: 40
+  max_s: 85
+hook: هندوانهٔ راه‌راه روی پیشخوان، کنارش دو قیمت ۵ و ۵۰. بعد تا خانهٔ سام بالای کوه برو.
+payoff: میوه‌فروش کرایه رو خط زده. ارسال رایگان! پایینش ریز نوشته پوستش رو حتماً پس بفرست، بُزام عادت کردن!
+palette:
+  - "#092941"
+  - "#0FBDB1"
+  - "#F8B456"
+  - "#D65036"
+  - "#FFD890"
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects.
+captions:
+  style: kinetic
+  emphasis_color: "#FFDA63"
+  y: 1328
+  font_size: 82
+music:
+  mode: file
+  file: audio/score.wav
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+scene: bazaarReturn
+logline: هر هندونه‌ای که می‌ره بالا، یه باغچه رو پایین کوه سیراب می‌کنه. پوستش هم که برمی‌گرده، مخزن رو می‌بره بالا.
+props:
+  - شهر پلکانی
+  - سبد هندوانه
+  - دو کابین طنابی
+  - جوی چشمه
+  - بشکه و آب‌انبارِ پایین
+notes: روستای پلکانی خیالی با الهام از اورامان، بازار ایرانی و معماری سنگی کوهستان. بالابر، قیمت‌ها و قصهٔ بزها داستانی‌اند. صدای اصلی قسمت ۱۵ حفظ شده است. بازنویسی قسمت 35.
+beats:
+  - id: hook
+    vo: هندونه پنج تومن، کرایه‌ش پنجاه تومن! خونه‌ت کجاست مگه؟ بالاتر… بازم بالاتر!
+    on_screen: از قاچ سرخ و هندوانهٔ راه‌راه روی پیشخوان، به قیمت‌ها و بعد فروشنده برس. از کنار پلکان سنگی، حیاط‌های پلکانی و گلیم‌ها تا خانهٔ سام بالا برو.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 3
+    view:
+      - - 0
+        - -214
+        - 71
+        - 244
+      - - 0.24
+        - -216
+        - 64
+        - 231
+      - - 0.5
+        - -210
+        - 65
+        - 251
+      - - 0.66
+        - -94
+        - 139
+        - 661
+      - - 0.85
+        - 208
+        - 391
+        - 445
+      - - 1
+        - 199
+        - 560
+        - 317
+    label: کرایه‌ش چنده؟
+    label_word: 0
+    caption_ends:
+      - 3
+      - 4
+      - 6
+      - 7
+      - 9
+      - 10
+      - 12
+    cues:
+      - - 1
+        - plink
+      - - 4
+        - clack
+      - - 10
+        - sweep
+    detail: از بازار تا بام
+  - id: basket
+    vo: از بالای صخره یه سبد می‌فرستی پایین. میوه‌فروش هندونه رو می‌ذاره توش. حالا خودت باید بکشی بالا. بعد از طبقه‌ی سوم دستات خسته‌ن.
+    on_screen: دست سام دستهٔ چرخ را می‌چرخاند. میوه‌فروش همان هندوانه را از پیشخوان بلند می‌کند و داخل سبد حصیری می‌گذارد. بالا کشیدن بار در سه حرکت سخت‌تر می‌شود.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - 199
+        - 560
+        - 317
+      - - 0.091
+        - 40
+        - 602
+        - 327
+      - - 0.216
+        - -40
+        - 300
+        - 595
+      - - 0.324
+        - -148
+        - 93
+        - 339
+      - - 0.48
+        - -111
+        - 85
+        - 239
+      - - 0.54
+        - -73
+        - 74
+        - 191
+      - - 0.703
+        - -45
+        - 208
+        - 453
+      - - 0.807
+        - -26
+        - 293
+        - 376
+      - - 0.93
+        - 102
+        - 580
+        - 288
+      - - 1
+        - 134
+        - 584
+        - 208
+    label: وسط راه گیر کرد
+    label_word: 17
+    caption_ends:
+      - 3
+      - 7
+      - 10
+      - 12
+      - 15
+      - 17
+      - 21
+      - 23
+    cues:
+      - - 5
+        - sweep
+      - - 10
+        - tap
+      - - 20
+        - clack
+    detail: نرسیده به خونه
+  - id: pair
+    vo: یه سبد دیگه به اون سرِ طناب می‌بندی. وقتی یکی میاد پایین، اون یکی می‌ره بالا. ولی سبد خالی از پسِ هندونه برنمیاد.
+    on_screen: سبد پر برمی‌گردد و سام سبد دوم را به انتهای آزاد طناب می‌بندد. بالا رفتن یکی و پایین آمدن دیگری در یک قاب دیده شود. بار سنگین برمی‌گردد.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - 134
+        - 584
+        - 208
+      - - 0.12
+        - 45
+        - 502
+        - 456
+      - - 0.243
+        - 64
+        - 564
+        - 245
+      - - 0.385
+        - 0
+        - 320
+        - 823
+      - - 0.537
+        - -3
+        - 294
+        - 669
+      - - 0.65
+        - -14
+        - 291
+        - 571
+      - - 0.829
+        - -56
+        - 92
+        - 304
+      - - 1
+        - -56
+        - 81
+        - 226
+    label: کدوم سنگین‌تره؟
+    label_word: 10
+    caption_ends:
+      - 3
+      - 6
+      - 8
+      - 12
+      - 16
+      - 19
+      - 23
+    cues:
+      - - 6
+        - clack
+      - - 16
+        - pluck
+    detail: دو سرِ یک طناب
+  - id: rock
+    vo: بالا توی سبد سنگ می‌ریزی. آها، راه افتاد! سه روز بعد میوه‌فروشه زنگ می‌زنه. داداش، با این کوهِ سنگ جلوی مغازه‌م چی‌کار کنم؟
+    on_screen: سام سنگ‌ها را از دستش داخل سبد می‌اندازد. سبدها جابه‌جا شوند. چند روز می‌گذرد و تپه‌ای از سنگ جلوی مغازه بالا می‌آید. گوشی به گوش فروشنده می‌رسد.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - -56
+        - 81
+        - 226
+      - - 0.003
+        - 94
+        - 565
+        - 270
+      - - 0.19
+        - 86
+        - 571
+        - 222
+      - - 0.278
+        - 51
+        - 498
+        - 415
+      - - 0.428
+        - 6
+        - 242
+        - 817
+      - - 0.52
+        - -135
+        - 122
+        - 551
+      - - 0.684
+        - -198
+        - 101
+        - 318
+      - - 0.86
+        - -178
+        - 91
+        - 363
+      - - 1
+        - -181
+        - 94
+        - 294
+    label: سه روز بعد
+    label_word: 8
+    caption_ends:
+      - 3
+      - 5
+      - 8
+      - 11
+      - 14
+      - 15
+      - 19
+      - 21
+      - 23
+    cues:
+      - - 3
+        - dust
+      - - 6
+        - chime
+      - - 8
+        - sweep
+      - - 12
+        - plink
+    detail: جلوی میوه‌فروشی
+  - id: spring
+    vo: چی اون بالا زیاده که پایین لازم دارن؟ صدای آب رو دنبال کن. چشمه‌ی بالای شهر از جلوی خونه‌ت رد می‌شه.
+    on_screen: از کنار سنگ‌ها به باغچهٔ تشنه و بعد به بریدگی بالای کوه برو. آب از دهانهٔ سنگی به جوی کاشی‌کاری و از جلوی ایوان خانه می‌گذرد.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - -181
+        - 94
+        - 294
+      - - 0.198
+        - 7
+        - 210
+        - 865
+      - - 0.337
+        - 221
+        - 65
+        - 359
+      - - 0.482
+        - 202
+        - 303
+        - 749
+      - - 0.665
+        - 323
+        - 584
+        - 328
+      - - 0.771
+        - 286
+        - 582
+        - 227
+      - - 1
+        - 176
+        - 565
+        - 346
+    label: صدای آب از کجاست؟
+    label_word: 7
+    caption_ends:
+      - 4
+      - 8
+      - 13
+      - 16
+      - 19
+      - 21
+    cues:
+      - - 4
+        - pluck
+      - - 8
+        - water
+    detail: باغچهٔ تشنه
+  - id: tank
+    vo: به‌جای سنگ یه مخزن می‌ذاری. آب که می‌ریزه توش، سنگین می‌شه، میاد پایین و سبد میوه رو می‌بره بالا.
+    on_screen: درون سبد، مخزن خالی می‌نشیند. آب از ناودان مسی پایین می‌ریزد. شیر پیش از حرکت بسته می‌شود. در نمای باز، سطح آب و مسیر هر دو سبد معلوم باشد.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - 176
+        - 565
+        - 346
+      - - 0.183
+        - 93
+        - 561
+        - 299
+      - - 0.321
+        - 69
+        - 559
+        - 205
+      - - 0.478
+        - 78
+        - 564
+        - 190
+      - - 0.635
+        - 69
+        - 550
+        - 238
+      - - 0.7
+        - 39
+        - 418
+        - 557
+      - - 0.787
+        - -3
+        - 259
+        - 774
+      - - 0.854
+        - -21
+        - 316
+        - 707
+      - - 0.94
+        - -42
+        - 547
+        - 312
+      - - 1
+        - -28
+        - 579
+        - 212
+    label: وزنه‌ای از آب
+    label_word: 1
+    caption_ends:
+      - 2
+      - 5
+      - 9
+      - 11
+      - 13
+      - 17
+      - 19
+    cues:
+      - - 3
+        - build
+      - - 5
+        - water
+      - - 11
+        - clack
+    detail: مخزنِ بالابر
+  - id: garden
+    vo: پایین، آب می‌ره توی باغچه‌ها. حالا مخزنِ خالی رو کی بکشه بالا؟ پوستِ هندونه‌ها!
+    on_screen: "آب از شیرِ پای مخزن تا باغچه در جوی جریان پیدا کند و مخزن خالی پایین بماند. برش به بالا: سبد میوه خالی است و هندوانه‌ها کنارش خورده شده‌اند. سام پوست قاچ‌ها را در سبد می‌ریزد تا پُر شود. بعد از «پوستِ هندونه‌ها!» راوی ساکت می‌ماند و در نمای باز، سبدِ پر از پوست پایین می‌آید و همان طناب مخزن خالی را بالا می‌کشد. مخزن سبک و تپهٔ پوست بزرگ دیده شود. حرکت هیچ سبدی پیش از پُر شدنش شروع نشود. در پایان سبد پوست کنار مغازه به زمین برسد و هنوز بزی دیده نشود."
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - -28
+        - 579
+        - 212
+      - - 0.004
+        - 55
+        - 96
+        - 358
+      - - 0.12
+        - 98
+        - 68
+        - 227
+      - - 0.22
+        - 127
+        - 55
+        - 244
+      - - 0.3
+        - 176
+        - 50
+        - 286
+      - - 0.4
+        - 72
+        - 66
+        - 250
+      - - 0.545
+        - -14
+        - 574
+        - 262
+      - - 0.72
+        - -32
+        - 563
+        - 214
+      - - 0.81
+        - 0
+        - 300
+        - 790
+      - - 0.93
+        - -40
+        - 110
+        - 420
+      - - 1
+        - -107
+        - 78
+        - 268
+    label: وزنهٔ برگشت
+    label_word: 12
+    caption_ends:
+      - 3
+      - 5
+      - 9
+      - 12
+      - 14
+    cues:
+      - - 1
+        - drop
+      - - 12
+        - chime
+      - - 13
+        - clack
+    detail: پوست پایین، مخزن بالا
+    hold_s: 2
+  - id: finish
+    vo: میوه‌فروش کرایه رو خط زده. ارسال رایگان! پایینش ریز نوشته پوستش رو حتماً پس بفرست، بُزام عادت کردن!
+    on_screen: روی همان تابلو رقم کرایه خط بخورد. مهر «ارسال رایگان» و زیرش شرطِ «پوستش رو حتماً پس بفرست» را نشان بده. بزها با زنگوله دور همان سبدِ پوستی جمع می‌شوند که در نمای قبل پایین آمد.
+    route: three
+    cast:
+      - sami
+      - noghl
+    cuts: 4
+    view:
+      - - 0
+        - -107
+        - 78
+        - 268
+      - - 0.125
+        - -212
+        - 62
+        - 254
+      - - 0.246
+        - -215
+        - 52
+        - 224
+      - - 0.39
+        - -215
+        - 52
+        - 203
+      - - 0.56
+        - -218
+        - 33
+        - 207
+      - - 0.755
+        - -212
+        - 27
+        - 193
+      - - 0.855
+        - -72
+        - 64
+        - 335
+      - - 0.93
+        - -54
+        - 60
+        - 258
+      - - 1
+        - -56
+        - 68
+        - 292
+    label: مشتری‌های اصلی
+    label_word: 15
+    caption_ends:
+      - 3
+      - 5
+      - 7
+      - 10
+      - 13
+      - 15
+      - 18
+    cues:
+      - - 3
+        - tap
+      - - 5
+        - clack
+      - - 12
+        - plink
+      - - 17
+        - finish
+    detail: شرطِ ارسال رایگان
+foley:
+  model: stable
+  seed: 38
+  cues:
+    - sound: pebble
+      beat: hook
+      word: 1
+      offset: 0
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4800
+      seed: 41
+    - sound: stamp
+      beat: hook
+      word: 4
+      offset: -0.03
+      gainDb: -19
+      trim: 0.7
+      seconds: 0.6
+      fade: 0.008
+    - sound: gust
+      beat: hook
+      offset: 3.35
+      gainDb: -16
+      trim: 0.6
+      seconds: 3.5
+      fade: 0.6
+      lowpass: 2600
+    - sound: pulley
+      beat: basket
+      offset: 0.6
+      gainDb: -14
+      trim: 1.2
+      seconds: 1.95
+      fade: 0.15
+      lowpass: 3800
+      pan: -0.1
+    - sound: latch
+      beat: basket
+      offset: 3.62
+      gainDb: -17
+      trim: 0.6
+      seconds: 0.5
+      fade: 0.01
+      lowpass: 4500
+      pan: -0.15
+    - sound: pulley
+      beat: basket
+      offset: 4.18
+      gainDb: -12
+      trim: 0.21
+      seconds: 0.66
+      fade: 0.06
+      lowpass: 3400
+      pan: 0.12
+    - sound: pulley
+      beat: basket
+      offset: 4.96
+      gainDb: -12
+      trim: 1.96
+      seconds: 0.66
+      fade: 0.06
+      lowpass: 3400
+      pan: 0.12
+    - sound: pulley
+      beat: basket
+      offset: 5.78
+      gainDb: -12
+      trim: 2.25
+      seconds: 0.66
+      fade: 0.06
+      lowpass: 3400
+      pan: 0.12
+    - sound: latch
+      beat: pair
+      offset: 1.12
+      gainDb: -17
+      trim: 0.57
+      seconds: 0.6
+      fade: 0.01
+      pan: 0.15
+    - sound: pulley
+      beat: pair
+      offset: 2.1
+      gainDb: -14
+      trim: 0.21
+      seconds: 1.7
+      fade: 0.15
+      lowpass: 3600
+    - sound: pulley
+      beat: pair
+      offset: 4.6
+      gainDb: -15
+      trim: 1.2
+      seconds: 1.7
+      fade: 0.15
+      lowpass: 3200
+    - sound: pebble
+      beat: rock
+      offset: 0.93
+      gainDb: -8
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 1.165
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 1.4
+      gainDb: -8
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 1.635
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 1.87
+      gainDb: -8
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 2.105
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 4200
+      pan: 0.15
+      seed: 41
+    - sound: pulley
+      beat: rock
+      offset: 2.15
+      gainDb: -14
+      trim: 1.2
+      seconds: 1.6
+      fade: 0.13
+      lowpass: 3600
+    - sound: pebble
+      beat: rock
+      offset: 3.95
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3000
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 4.26
+      gainDb: -12
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3350
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 4.57
+      gainDb: -14
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3700
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 4.88
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3000
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 5.19
+      gainDb: -12
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3350
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 5.5
+      gainDb: -14
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3700
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 5.81
+      gainDb: -10
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3000
+      pan: -0.25
+      seed: 41
+    - sound: pebble
+      beat: rock
+      offset: 6.12
+      gainDb: -12
+      trim: 0
+      seconds: 0.235
+      fade: 0.003
+      lowpass: 3350
+      pan: -0.25
+      seed: 41
+    - sound: chime
+      beat: rock
+      offset: 4.45
+      gainDb: -25
+      trim: 0.06
+      seconds: 0.32
+      fade: 0.012
+      lowpass: 6500
+      pan: -0.2
+    - sound: chime
+      beat: rock
+      offset: 4.78
+      gainDb: -25
+      trim: 0.06
+      seconds: 0.32
+      fade: 0.012
+      lowpass: 6500
+      pan: -0.2
+    - sound: brook
+      beat: spring
+      offset: 1.7
+      gainDb: -18
+      trim: 0.24
+      seconds: 4.8
+      fade: 0.6
+      lowpass: 4600
+      pan: 0.25
+    - sound: latch
+      beat: tank
+      offset: 1.35
+      gainDb: -17
+      trim: 0.58
+      seconds: 0.6
+      fade: 0.01
+      pan: 0.1
+    - sound: brook
+      beat: tank
+      offset: 0
+      gainDb: -24
+      trim: 1.2
+      seconds: 3.6
+      fade: 0.4
+      lowpass: 3200
+      pan: 0.25
+    - sound: bowlpour
+      beat: tank
+      offset: 2.05
+      gainDb: -14
+      trim: 0.15
+      seconds: 1.5
+      fade: 0.09
+      lowpass: 5200
+      pan: 0.12
+      seed: 41
+    - sound: pulley
+      beat: tank
+      offset: 3.62
+      gainDb: -13
+      trim: 1.2
+      seconds: 1.55
+      fade: 0.13
+      lowpass: 3600
+    - sound: gardenstream
+      beat: garden
+      offset: 0.25
+      gainDb: -17
+      trim: 2.86
+      seconds: 2.5
+      fade: 0.4
+      lowpass: 2950
+      pan: 0.2
+      seed: 41
+    - sound: arils
+      beat: garden
+      offset: 3.8
+      gainDb: -8
+      trim: 0.12
+      seconds: 1.25
+      fade: 0.05
+      lowpass: 2600
+      pan: -0.15
+      seed: 39
+    - sound: latch
+      beat: garden
+      offset: 4.55
+      gainDb: -15
+      trim: 0.6
+      seconds: 0.4
+      fade: 0.01
+      lowpass: 2600
+      pan: -0.15
+    - sound: pulley
+      beat: garden
+      offset: 4.86
+      gainDb: -3
+      trim: 1.2
+      seconds: 1.65
+      fade: 0.12
+      lowpass: 4400
+    - sound: latch
+      beat: garden
+      offset: 6.4
+      gainDb: -9
+      trim: 0.58
+      seconds: 0.28
+      fade: 0.01
+      lowpass: 4500
+      pan: -0.1
+    - sound: paper
+      beat: finish
+      word: 3
+      offset: -0.05
+      gainDb: -16
+      trim: 0.13
+      seconds: 0.42
+      fade: 0.05
+    - sound: stamp
+      beat: finish
+      word: 5
+      offset: -0.04
+      gainDb: -12
+      trim: 0.7
+      seconds: 0.9
+      fade: 0.008
+    - sound: paper
+      beat: finish
+      word: 7
+      offset: -0.2
+      gainDb: -15
+      trim: 0.16
+      seconds: 1.05
+      fade: 0.07
+    - sound: chime
+      beat: finish
+      offset: 6.75
+      gainDb: -22
+      trim: 0.05
+      seconds: 0.7
+      fade: 0.01
+      lowpass: 7000
+      pan: 0.2
+    - sound: chime
+      beat: finish
+      offset: 7.02
+      gainDb: -24
+      trim: 0.05
+      seconds: 0.7
+      fade: 0.01
+      lowpass: 7000
+      pan: 0.2
+    - sound: chime
+      beat: finish
+      offset: 7.36
+      gainDb: -24
+      trim: 0.05
+      seconds: 0.7
+      fade: 0.01
+      lowpass: 7000
+      pan: 0.2
+    - sound: splitfruit
+      beat: finish
+      offset: 7.98
+      gainDb: -13
+      trim: 0.23
+      seconds: 0.45
+      fade: 0.012
+      seed: 39
+    - sound: splitfruit
+      beat: finish
+      offset: 8.4
+      gainDb: -16
+      trim: 0.23
+      seconds: 0.4
+      fade: 0.012
+      lowpass: 5000
+      seed: 39

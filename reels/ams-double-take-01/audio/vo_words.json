@@ -1,0 +1,702 @@
+[
+ {
+  "text": "Trams",
+  "start": 0,
+  "end": 0.412
+ },
+ {
+  "text": "used",
+  "start": 0.412,
+  "end": 0.759
+ },
+ {
+  "text": "to",
+  "start": 0.759,
+  "end": 0.964
+ },
+ {
+  "text": "move",
+  "start": 0.964,
+  "end": 1.312
+ },
+ {
+  "text": "sideways",
+  "start": 1.312,
+  "end": 1.9
+ },
+ {
+  "text": "inside",
+  "start": 1.9,
+  "end": 2.213
+ },
+ {
+  "text": "De",
+  "start": 2.213,
+  "end": 2.348
+ },
+ {
+  "text": "Hallen.",
+  "start": 2.348,
+  "end": 2.7
+ },
+ {
+  "text": "Here’s",
+  "start": 3.1,
+  "end": 3.354
+ },
+ {
+  "text": "how.",
+  "start": 3.354,
+  "end": 3.54
+ },
+ {
+  "text": "That",
+  "start": 4.27,
+  "end": 4.571
+ },
+ {
+  "text": "shortcut",
+  "start": 4.571,
+  "end": 5.081
+ },
+ {
+  "text": "from",
+  "start": 5.081,
+  "end": 5.382
+ },
+ {
+  "text": "Tollensstraat",
+  "start": 5.382,
+  "end": 6.12
+ },
+ {
+  "text": "to",
+  "start": 6.2,
+  "end": 6.455
+ },
+ {
+  "text": "Ten",
+  "start": 6.455,
+  "end": 6.803
+ },
+ {
+  "text": "Katemarkt?",
+  "start": 6.803,
+  "end": 7.67
+ },
+ {
+  "text": "It",
+  "start": 8.04,
+  "end": 8.202
+ },
+ {
+  "text": "used",
+  "start": 8.202,
+  "end": 8.476
+ },
+ {
+  "text": "to",
+  "start": 8.476,
+  "end": 8.638
+ },
+ {
+  "text": "be",
+  "start": 8.638,
+  "end": 8.8
+ },
+ {
+  "text": "the",
+  "start": 8.8,
+  "end": 9.021
+ },
+ {
+  "text": "transfer",
+  "start": 9.021,
+  "end": 9.486
+ },
+ {
+  "text": "hall",
+  "start": 9.486,
+  "end": 9.76
+ },
+ {
+  "text": "of",
+  "start": 9.76,
+  "end": 9.943
+ },
+ {
+  "text": "an",
+  "start": 9.943,
+  "end": 10.125
+ },
+ {
+  "text": "electric",
+  "start": 10.125,
+  "end": 10.649
+ },
+ {
+  "text": "tram",
+  "start": 10.649,
+  "end": 10.959
+ },
+ {
+  "text": "depot.",
+  "start": 10.959,
+  "end": 11.38
+ },
+ {
+  "text": "The",
+  "start": 11.98,
+  "end": 12.212
+ },
+ {
+  "text": "depot",
+  "start": 12.212,
+  "end": 12.554
+ },
+ {
+  "text": "opened",
+  "start": 12.554,
+  "end": 12.947
+ },
+ {
+  "text": "in",
+  "start": 12.947,
+  "end": 13.118
+ },
+ {
+  "text": "nineteen",
+  "start": 13.118,
+  "end": 13.607
+ },
+ {
+  "text": "oh",
+  "start": 13.607,
+  "end": 13.778
+ },
+ {
+  "text": "five.",
+  "start": 13.778,
+  "end": 14.12
+ },
+ {
+  "text": "Its",
+  "start": 14.34,
+  "end": 14.542
+ },
+ {
+  "text": "storage",
+  "start": 14.542,
+  "end": 14.927
+ },
+ {
+  "text": "and",
+  "start": 14.927,
+  "end": 15.129
+ },
+ {
+  "text": "repair",
+  "start": 15.129,
+  "end": 15.472
+ },
+ {
+  "text": "halls",
+  "start": 15.472,
+  "end": 15.77
+ },
+ {
+  "text": "were",
+  "start": 15.77,
+  "end": 16.008
+ },
+ {
+  "text": "at",
+  "start": 16.008,
+  "end": 16.149
+ },
+ {
+  "text": "right",
+  "start": 16.149,
+  "end": 16.431
+ },
+ {
+  "text": "angles",
+  "start": 16.431,
+  "end": 16.755
+ },
+ {
+  "text": "to",
+  "start": 16.755,
+  "end": 16.895
+ },
+ {
+  "text": "the",
+  "start": 16.895,
+  "end": 17.087
+ },
+ {
+  "text": "passage.",
+  "start": 17.087,
+  "end": 17.49
+ },
+ {
+  "text": "So",
+  "start": 17.71,
+  "end": 17.887
+ },
+ {
+  "text": "how",
+  "start": 17.887,
+  "end": 18.129
+ },
+ {
+  "text": "did",
+  "start": 18.129,
+  "end": 18.37
+ },
+ {
+  "text": "a",
+  "start": 18.37,
+  "end": 18.548
+ },
+ {
+  "text": "tram",
+  "start": 18.548,
+  "end": 18.848
+ },
+ {
+  "text": "get",
+  "start": 18.848,
+  "end": 19.09
+ },
+ {
+  "text": "from",
+  "start": 19.09,
+  "end": 19.389
+ },
+ {
+  "text": "one",
+  "start": 19.389,
+  "end": 19.628
+ },
+ {
+  "text": "hall",
+  "start": 19.628,
+  "end": 19.927
+ },
+ {
+  "text": "to",
+  "start": 19.927,
+  "end": 20.103
+ },
+ {
+  "text": "another",
+  "start": 20.103,
+  "end": 20.56
+ },
+ {
+  "text": "without",
+  "start": 20.56,
+  "end": 21.039
+ },
+ {
+  "text": "turning?",
+  "start": 21.039,
+  "end": 21.57
+ },
+ {
+  "text": "This",
+  "start": 22.19,
+  "end": 22.532
+ },
+ {
+  "text": "is",
+  "start": 22.532,
+  "end": 22.734
+ },
+ {
+  "text": "a",
+  "start": 22.734,
+  "end": 22.936
+ },
+ {
+  "text": "transfer",
+  "start": 22.936,
+  "end": 23.515
+ },
+ {
+  "text": "table.",
+  "start": 23.515,
+  "end": 23.98
+ },
+ {
+  "text": "In",
+  "start": 24.17,
+  "end": 24.388
+ },
+ {
+  "text": "Dutch,",
+  "start": 24.388,
+  "end": 24.889
+ },
+ {
+  "text": "a",
+  "start": 24.889,
+  "end": 25.107
+ },
+ {
+  "text": "rolwagen.",
+  "start": 25.107,
+  "end": 25.79
+ },
+ {
+  "text": "A",
+  "start": 26.51,
+  "end": 26.653
+ },
+ {
+  "text": "tram",
+  "start": 26.653,
+  "end": 26.896
+ },
+ {
+  "text": "rolled",
+  "start": 26.896,
+  "end": 27.226
+ },
+ {
+  "text": "straight",
+  "start": 27.226,
+  "end": 27.637
+ },
+ {
+  "text": "onto",
+  "start": 27.637,
+  "end": 27.88
+ },
+ {
+  "text": "the",
+  "start": 27.88,
+  "end": 28.069
+ },
+ {
+  "text": "rails",
+  "start": 28.069,
+  "end": 28.347
+ },
+ {
+  "text": "on",
+  "start": 28.347,
+  "end": 28.485
+ },
+ {
+  "text": "top,",
+  "start": 28.485,
+  "end": 28.72
+ },
+ {
+  "text": "then",
+  "start": 28.87,
+  "end": 29.111
+ },
+ {
+  "text": "stopped.",
+  "start": 29.111,
+  "end": 29.52
+ },
+ {
+  "text": "Look",
+  "start": 29.81,
+  "end": 30.041
+ },
+ {
+  "text": "underneath.",
+  "start": 30.041,
+  "end": 30.54
+ },
+ {
+  "text": "The",
+  "start": 30.99,
+  "end": 31.236
+ },
+ {
+  "text": "platform",
+  "start": 31.236,
+  "end": 31.754
+ },
+ {
+  "text": "had",
+  "start": 31.754,
+  "end": 32
+ },
+ {
+  "text": "its",
+  "start": 32,
+  "end": 32.246
+ },
+ {
+  "text": "own",
+  "start": 32.246,
+  "end": 32.492
+ },
+ {
+  "text": "wheels,",
+  "start": 32.492,
+  "end": 32.96
+ },
+ {
+  "text": "set",
+  "start": 32.96,
+  "end": 33.193
+ },
+ {
+  "text": "at",
+  "start": 33.193,
+  "end": 33.363
+ },
+ {
+  "text": "ninety",
+  "start": 33.363,
+  "end": 33.757
+ },
+ {
+  "text": "degrees",
+  "start": 33.757,
+  "end": 34.2
+ },
+ {
+  "text": "to",
+  "start": 34.2,
+  "end": 34.364
+ },
+ {
+  "text": "the",
+  "start": 34.364,
+  "end": 34.587
+ },
+ {
+  "text": "tram’s",
+  "start": 34.587,
+  "end": 34.965
+ },
+ {
+  "text": "wheels.",
+  "start": 34.965,
+  "end": 35.39
+ },
+ {
+  "text": "That’s",
+  "start": 35.64,
+  "end": 35.988
+ },
+ {
+  "text": "what",
+  "start": 35.988,
+  "end": 36.244
+ },
+ {
+  "text": "carried",
+  "start": 36.244,
+  "end": 36.635
+ },
+ {
+  "text": "the",
+  "start": 36.635,
+  "end": 36.841
+ },
+ {
+  "text": "tram",
+  "start": 36.841,
+  "end": 37.096
+ },
+ {
+  "text": "sideways.",
+  "start": 37.096,
+  "end": 37.57
+ },
+ {
+  "text": "Once",
+  "start": 38.02,
+  "end": 38.237
+ },
+ {
+  "text": "the",
+  "start": 38.237,
+  "end": 38.412
+ },
+ {
+  "text": "tracks",
+  "start": 38.412,
+  "end": 38.708
+ },
+ {
+  "text": "lined",
+  "start": 38.708,
+  "end": 38.965
+ },
+ {
+  "text": "up,",
+  "start": 38.965,
+  "end": 39.14
+ },
+ {
+  "text": "the",
+  "start": 39.29,
+  "end": 39.493
+ },
+ {
+  "text": "tram",
+  "start": 39.493,
+  "end": 39.746
+ },
+ {
+  "text": "rolled",
+  "start": 39.746,
+  "end": 40.09
+ },
+ {
+  "text": "straight",
+  "start": 40.09,
+  "end": 40.517
+ },
+ {
+  "text": "off.",
+  "start": 40.517,
+  "end": 40.77
+ },
+ {
+  "text": "When",
+  "start": 41.2,
+  "end": 41.468
+ },
+ {
+  "text": "De",
+  "start": 41.468,
+  "end": 41.625
+ },
+ {
+  "text": "Hallen",
+  "start": 41.625,
+  "end": 41.99
+ },
+ {
+  "text": "reopened",
+  "start": 41.99,
+  "end": 42.443
+ },
+ {
+  "text": "in",
+  "start": 42.443,
+  "end": 42.601
+ },
+ {
+  "text": "twenty",
+  "start": 42.601,
+  "end": 42.965
+ },
+ {
+  "text": "fourteen,",
+  "start": 42.965,
+  "end": 43.46
+ },
+ {
+  "text": "two",
+  "start": 43.64,
+  "end": 43.855
+ },
+ {
+  "text": "clues",
+  "start": 43.855,
+  "end": 44.173
+ },
+ {
+  "text": "were",
+  "start": 44.173,
+  "end": 44.441
+ },
+ {
+  "text": "left",
+  "start": 44.441,
+  "end": 44.709
+ },
+ {
+  "text": "in",
+  "start": 44.709,
+  "end": 44.868
+ },
+ {
+  "text": "plain",
+  "start": 44.868,
+  "end": 45.185
+ },
+ {
+  "text": "sight.",
+  "start": 45.185,
+  "end": 45.55
+ },
+ {
+  "text": "The",
+  "start": 45.83,
+  "end": 46.001
+ },
+ {
+  "text": "rails",
+  "start": 46.001,
+  "end": 46.253
+ },
+ {
+  "text": "in",
+  "start": 46.253,
+  "end": 46.379
+ },
+ {
+  "text": "the",
+  "start": 46.379,
+  "end": 46.55
+ },
+ {
+  "text": "floor,",
+  "start": 46.55,
+  "end": 46.84
+ },
+ {
+  "text": "and",
+  "start": 47.17,
+  "end": 47.388
+ },
+ {
+  "text": "the",
+  "start": 47.388,
+  "end": 47.605
+ },
+ {
+  "text": "original",
+  "start": 47.605,
+  "end": 48.064
+ },
+ {
+  "text": "stone",
+  "start": 48.064,
+  "end": 48.385
+ },
+ {
+  "text": "numbers",
+  "start": 48.385,
+  "end": 48.8
+ },
+ {
+  "text": "marking",
+  "start": 48.89,
+  "end": 49.384
+ },
+ {
+  "text": "each",
+  "start": 49.384,
+  "end": 49.707
+ },
+ {
+  "text": "hall.",
+  "start": 49.707,
+  "end": 50.09
+ }
+]

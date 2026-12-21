@@ -10,6 +10,7 @@ interface Command {
 
 // Loaded on demand so `reel help` and quick commands don't import everything.
 const COMMANDS: Record<string, () => Promise<Command>> = {
+  halachi: () => import("./commands/halachi"),
   new: () => import("./commands/new"),
   check: () => import("./commands/check"),
   vo: () => import("./commands/vo"),
@@ -17,6 +18,7 @@ const COMMANDS: Record<string, () => Promise<Command>> = {
   image: () => import("./commands/image"),
   frames: () => import("./commands/frames"),
   music: () => import("./commands/music"),
+  foley: () => import("./commands/foley"),
   sfx: () => import("./commands/sfx"),
   voices: () => import("./commands/voices"),
   render: () => import("./commands/render"),

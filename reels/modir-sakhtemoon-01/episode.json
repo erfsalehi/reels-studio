@@ -1,0 +1,189 @@
+{
+  "episode": "۱",
+  "hook": {
+    "chip": "ساختمون یاس · طبقه‌ی ۱",
+    "shout": "۳۰ میلیون خرجشه!",
+    "word": 3,
+    "y": 420,
+    "size": 92,
+    "scene": "elevator",
+    "cutWord": 7,
+    "tapeWord": 10,
+    "doneWord": 13
+  },
+  "claim": {
+    "chip": "گروه ساختمون یاس",
+    "word": 2,
+    "line": "دعوای نصف‌شبی!",
+    "lineWord": 5,
+    "slamWord": 14,
+    "messages": [
+      {
+        "word": 5,
+        "actor": "mohandes",
+        "text": "آسانسور سوخت!! ۳۰ میلیون\nنفری ۶ میلیون بزنید!",
+        "color": "#D63A2E",
+        "side": "left"
+      },
+      {
+        "word": 7,
+        "actor": "mohandes",
+        "text": "آقای جلالی، نوبت واحد ۱ شد\nهمین الان کارت‌به‌کارت کن!",
+        "color": "#1E5BD8",
+        "side": "left"
+      },
+      {
+        "word": 11,
+        "actor": "jalali",
+        "text": "عمراً!! من با پله میرم\nیه ریال هم نمی‌دم! ❌",
+        "color": "#B86A22",
+        "side": "right"
+      }
+    ]
+  },
+  "title": {
+    "pre": "تکلیف ۳۰ میلیون چیه؟",
+    "slamWord": 4,
+    "secondWord": 6
+  },
+  "clues": [
+    {
+      "word": 0,
+      "label": "نکته ۱ · فاکتور ۳۰ میلیونی",
+      "document": {
+        "id": "invoice",
+        "header": "فاکتور تعمیرکار",
+        "headerColor": "#E84A3C",
+        "lines": [
+          "تعمیر موتور آسانسور",
+          "ساختمون یاس",
+          "۳۰ میلیون تومان"
+        ],
+        "badge": {
+          "text": "فوری!",
+          "color": "#E84A3C"
+        }
+      },
+      "prop": "gear"
+    },
+    {
+      "word": 9,
+      "label": "نکته ۲ · آسانسور = مشاعات",
+      "document": {
+        "id": "deed",
+        "header": "سند تفکیکی یاس",
+        "headerColor": "#1D6A63",
+        "lines": [
+          "آسانسور و راهرو",
+          "پشت‌بام و لابی",
+          "جزو مشاعات است"
+        ],
+        "badge": {
+          "text": "مشاعات ✓",
+          "color": "#1D6A63"
+        }
+      },
+      "prop": "shaft"
+    },
+    {
+      "word": 17,
+      "label": "نکته ۳ · معافیت طبقه‌ی ۱؟",
+      "twistWord": 27,
+      "twistLabel": "نکته ۳ · هیچ توافقی نیست!",
+      "document": {
+        "id": "minutes",
+        "header": "صورت‌جلسه‌ی ساختمون",
+        "headerColor": "#24375E",
+        "lines": [
+          "بند معافیت طبقه‌ی ۱:"
+        ]
+      },
+      "prop": "none",
+      "seal": "معافیت",
+      "sealWord": 23
+    }
+  ],
+  "side1": {
+    "actor": "jalali",
+    "prop": "bill",
+    "stressWord": 2,
+    "cutWord": 9,
+    "accentWord": 12,
+    "releaseWord": 13
+  },
+  "side2": {
+    "actor": "mohandes",
+    "stressWord": 6,
+    "cutWord": 8,
+    "accentWord": 10
+  },
+  "vote": {
+    "question": "حکمت چیه، جناب مدیر؟",
+    "options": [
+      {
+        "word": 3,
+        "text": "آقای جلالی معافه"
+      },
+      {
+        "word": 6,
+        "text": "باید کامل بده"
+      },
+      {
+        "word": 9,
+        "text": "فقط نصفش رو بده"
+      }
+    ],
+    "stampWord": 17,
+    "ctaWord": 11
+  },
+  "sounds": [
+    {
+      "beat": "hook",
+      "word": 3,
+      "name": "boom",
+      "volume": 0.65
+    },
+    {
+      "beat": "hook",
+      "word": 12,
+      "name": "sting",
+      "volume": 0.45
+    },
+    {
+      "beat": "claim",
+      "word": 5,
+      "name": "ding",
+      "volume": 0.55
+    },
+    {
+      "beat": "claim",
+      "word": 7,
+      "name": "pop",
+      "volume": 0.5
+    },
+    {
+      "beat": "claim",
+      "word": 11,
+      "name": "pop",
+      "volume": 0.55
+    },
+    {
+      "beat": "claim",
+      "word": 14,
+      "name": "boom",
+      "volume": 0.45
+    },
+    {
+      "beat": "title",
+      "word": 6,
+      "name": "thud",
+      "volume": 0.8
+    },
+    {
+      "beat": "side2",
+      "word": 11,
+      "name": "sting",
+      "volume": 0.4
+    }
+  ]
+}

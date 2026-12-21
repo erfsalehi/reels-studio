@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 1764,
+  "total_s": 58.8,
+  "vo_start_frame": 0,
+  "vo_end_s": 58,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 6.89,
+      "start_frame": 0,
+      "frames": 207,
+      "words": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "basket",
+      "start_s": 6.89,
+      "end_s": 14.88,
+      "start_frame": 207,
+      "frames": 239,
+      "words": [
+        12,
+        35
+      ]
+    },
+    {
+      "id": "pair",
+      "start_s": 14.88,
+      "end_s": 22.13,
+      "start_frame": 446,
+      "frames": 218,
+      "words": [
+        35,
+        58
+      ]
+    },
+    {
+      "id": "rock",
+      "start_s": 22.13,
+      "end_s": 30.78,
+      "start_frame": 664,
+      "frames": 259,
+      "words": [
+        58,
+        81
+      ]
+    },
+    {
+      "id": "spring",
+      "start_s": 30.78,
+      "end_s": 37.47,
+      "start_frame": 923,
+      "frames": 201,
+      "words": [
+        81,
+        102
+      ]
+    },
+    {
+      "id": "tank",
+      "start_s": 37.47,
+      "end_s": 43.26,
+      "start_frame": 1124,
+      "frames": 174,
+      "words": [
+        102,
+        121
+      ]
+    },
+    {
+      "id": "garden",
+      "start_s": 43.26,
+      "end_s": 49.96,
+      "start_frame": 1298,
+      "frames": 201,
+      "words": [
+        121,
+        135
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 49.96,
+      "end_s": 58.8,
+      "start_frame": 1499,
+      "frames": 265,
+      "words": [
+        135,
+        153
+      ]
+    }
+  ]
+}

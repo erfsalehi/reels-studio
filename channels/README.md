@@ -1,4 +1,10 @@
+# English series
+
+[Amsterdam Double Take](amsterdam-double-take/channel.md) explains the city to its residents through fourteen local facts. Open the [Codex Driven Videos library](../Codex%20Driven%20Videos/Amsterdam%20Double%20Take/index.html) for the pilot and episode scripts.
+
 # Farsi interactive channels
+
+The [چطوری ساختنش؟ series](chetoori/channel.md) uses self-contained Persian cutaway stories. Its shared Three.js sets, characters, narration and build commands are separate from the voting formats below.
 
 Six Instagram/TikTok/Shorts channels in Farsi, modelled on the formats in `Desktop/What if`
 (23 reference reels, analysed 2026-12-06). Every channel runs on the same loop:
@@ -17,6 +23,7 @@ to stay, and the comment section is where people argue.
 | [`30-rooz/`](30-rooz/channel.md) | **سی روز وقت داری** — "You have 30 days" | Transformation challenges (catfish, Nowruz glow-up, a Pride car before a khastegari) | A/B plan for each day block → sarcastic progress update |
 | [`on-moghe/`](on-moghe/channel.md) | **اون موقع چند بود؟** — "How much was it back then?" | Guess an old price, then its history as a to-scale bar race | A/B/C price guess → answer opens the next episode |
 | [`ghazi-toei/`](ghazi-toei/channel.md) | **قاضی تویی** — "You're the judge" | A comic crime scene, three exhibits, both sides at the bench | A/B/C verdict → the ruling and its source open the next episode |
+| [`modir-sakhtemoon/`](modir-sakhtemoon/channel.md) | **مدیر ساختمون تویی** — "You're the building manager" | Tehran apartment wars in «ساختمون یاس», recurring neighbours, Telegram group & real apartment laws | A/B/C ruling → real audience vote split + law article open the next episode |
 | [`more-accounts.md`](more-accounts.md) | Ten more account ideas | Discussion and engagement formats for Iranian users | — |
 
 ## Story files (written 2026-12-06)
@@ -32,6 +39,7 @@ rules (answer votes vs. branch-and-merge story votes) are in [`STORY_FORMAT.md`]
 | سی روز وقت داری | [`30-rooz/series/`](30-rooz/series/) · 5 series | Facts (1405 prices, health line), branch map, every episode with both openings, endings and vote-dependent lines |
 | اون موقع چند بود؟ | [`on-moghe/episodes/`](on-moghe/episodes/) · episodes 1–2 | Sourced price table, beat script, and the answer that opens the next episode |
 | قاضی تویی | [`ghazi-toei/episodes/`](ghazi-toei/episodes/) · episode 1 | Sourced facts, beat script, and the ruling that opens the next episode. **A lawyer checks every ruling before posting** |
+| مدیر ساختمون تویی | [`modir-sakhtemoon/episodes/`](modir-sakhtemoon/episodes/) · episodes 1–10 | Verified *قانون تملک آپارتمان‌ها* facts, recurring neighbours, beat script, A/B/C vote and real-vote recap opener. **Lawyer review before posting** |
 
 Prices in the story files were checked on 15 Azar 1405. Before producing an episode that says
 a price aloud, re-check it, because the facts tables name their sources. Where a story file and the outline in
@@ -84,6 +92,7 @@ ones (Hitler, Epstein…). Don't do that. Keep every character fictional.
 | سی روز وقت داری | `blender` toon with **shape keys** for the body/face change, or `layers` | A transformation is literally a slider from 0 % to 100 %; shape keys make each day's look exact and repeatable | 45–70 s |
 | اون موقع چند بود؟ | `three` (comic look) + `code` text | The set, text layout and sounds are shared; each episode is a new thing and new prices. Follow [`on-moghe/STYLE.md`](on-moghe/STYLE.md) | 40–50 s |
 | قاضی تویی | `three` (comic look) + `code` text | The courtroom, scales, gavel and crime-scene kit are in `src/three` (`court.tsx`, `crime.tsx`); each episode is a new scene and two new people | 40–45 s |
+| مدیر ساختمون تویی | `three` (comic look) + `code` text | Shared Yas Building facade, lobby desk, elevator hallway, Telegram phone, manager stamp and 4 recurring neighbours live in `src/three/building.tsx` | 38–46 s |
 
 Notes:
 

@@ -35,7 +35,8 @@ All run from the repo root as `node reel.mjs <command>` (TypeScript, no build st
 | `check <slug> [--stage ...]` | Run the gates: brief, beats, vo, edit, assets |
 | `vo <slug>` | Voice-over + word timings → `audio/`, `timing.json` (`--dry-run` shows the budget first; `--beats b1,b6` re-records only those; `--provider openrouter\|gemini` picks the voice service) |
 | `frames <slug>` | Generate images from `frames/jobs.json` (prompts assembled from style + cast) |
-| `music <slug>` | Music bed from `music.prompt` |
+| `music <slug> [--model lyria-4] [--dry-run]` | [Music bed](docs/LYRIA.md) from `music.prompt` or the Hala Chi scene preset. Lyria 4 uses a paid Gemini key. |
+| `foley --list`, `foley <slug> [--dry-run\|--audition]` | [Local Foley workflow](docs/LOCAL-FOLEY.md) for Hala Chi. Reuse reviewed sound files and place them in `foley.cues`. |
 | `sfx <slug>` | Sound effects from `audio/sfx/jobs.json`: generated with ElevenLabs when `ELEVENLABS_API_KEY` is set, else the reel keeps its current sounds (`--text "…" -o file.wav` for one) |
 | `blender <slug> <script.py>` | Run a script in headless Blender with `reelkit` importable |
 | `review <slug> --blend ... --scene shot_01` | Review frames + one contact sheet with safe-zone guides |

@@ -1,0 +1,101 @@
+version: 2
+slug: chetoori-29
+title: "چطوری ساختنش؟ · پنج تا بطری کجان؟"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 76, min_s: 43, max_s: 88}
+hook: "شش سکه روی شیشه می‌چرخند. از روی شیشه به مخزن خالی برو. یک بطری با ماهی قرمز ته آن قل بخورد."
+payoff: "پسره با شیش تا سکه‌ش برگشته. اومده پس بده؟ نه. شیش تا نوشابه می‌خره. دمِ در برمی‌گرده می‌گه عمو، هنوز بطری می‌خری؟"
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 160 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+scene: bottle
+logline: "بقال محله برای شش بطری پول داده، اما توی صندوق فقط یکی پیدا می‌شه."
+props: ["بطری سبز","برچسب ماهی","سکه","جعبه","غلتک","سبد زرد","رسید"]
+notes: "داستان و شخصیت‌ها تخیلی‌اند. منبع ایدهٔ فنی https://www.tomra.com/en-gb/reverse-vending/media-center/feature-articles/inside-reverse-vending-machines"
+beats:
+  - id: hook
+    vo: "این پسر شیش تا سکه ازت گرفته. هر بطری یه سکه. صندوق رو باز می‌کنی، فقط یه بطری توشه! اون پنج تای دیگه کجان؟"
+    on_screen: "شش سکه روی شیشه می‌چرخند. از روی شیشه به مخزن خالی برو. یک بطری با ماهی قرمز ته آن قل بخورد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-37,130,188],[0.5,1,86,289],[1,41,33,202]]
+    label: "۶ سکه، ۱ بطری؟"
+    cues: [[4,"plink"],[11,"clack"]]
+  - id: deal
+    vo: "دیروز جلوی مغازه‌ت پُرِ بطری بود. گفتی هرکی یکی بیاره، یه سکه می‌گیره. هنوز حرفت تموم نشده، صف تا سرِ کوچه‌ست."
+    on_screen: "دوربین ردیف بطری‌های کنار جدول را طی کند. سر هر بطری یک دست وارد قاب شود. همان ردیف حالا صف بچه‌هاست."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,41,33,202],[0.5,-191,45,403],[1,-118,118,666]]
+    label: "دیروز عصر"
+    cues: [[0,"sweep"],[17,"pluck"]]
+  - id: machine
+    vo: "حالا کی مغازه رو بچرخونه؟ یه جعبه می‌سازی. بطری می‌افته روی کفه، کفه میاد پایین، یه سکه قِل می‌خوره بیرون."
+    on_screen: "دیوارهٔ دستگاه کنار برود. افتادن بطری و سکه را با دو حرکت در خلاف جهت هم نشان بده."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-118,118,666],[0.5,0,105,376],[1,21,62,206]]
+    label: "بقالِ خودکار"
+    cues: [[6,"build"],[16,"plink"]]
+  - id: fish
+    vo: "پشت دخل نشستی که یه ماهی قرمز می‌بینی. یه دقیقه بعد، همون ماهی، با همون دُمِ پاره. وایسا ببینم!"
+    on_screen: "سه عبور از قاب ثابت. دفعهٔ سوم روی گوشهٔ پارهٔ برچسب توقف کن. صدای سکه نیمه‌کاره بماند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,21,62,206],[0.5,17,149,206],[1,36,142,122]]
+    label: "این ماهی رو دیدم!"
+    cues: [[5,"plink"],[17,"tap"]]
+  - id: return
+    vo: "مغازه رو از پهلو ببین. سرِ سُرسُره توی مغازه‌ست، ولی تهش کجاست؟ توی سبدِ جلوی در! بطری رو هر بار خودت پس می‌دادی!"
+    on_screen: "نمای باز از پهلو. سرسره از پشت پیشخوان به همان سبد زرد جلوی مغازه می‌رسد. مسیر دایره‌ای کتانی‌های بچه را با گچ بکش."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,36,142,122],[0.5,23,39,224],[1,0,124,517]]
+    label: "اشتباه از خودته"
+    cues: [[13,"clack"],[21,"sweep"]]
+  - id: press
+    vo: "سبد رو می‌بری پشتِ دخل. این بار بطری‌ها واقعاً جمع می‌شن. انقدر که درِ مغازه باز نمی‌شه. حالا خودت گیر افتادی اون تو!"
+    on_screen: "بطری‌ها پشت در بالا بیایند. زنگ در به یک بطری گیر کند. صورت سام از بین دو بطری پیدا شود."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,0,124,517],[0.5,144,94,369],[1,137,109,219]]
+    label: "در باز نمی‌شه"
+    cues: [[0,"build"],[13,"clack"]]
+  - id: roll
+    vo: "دو تا غلتک می‌ذاری توی جعبه. بطری پلاستیکی از یه طرف میاد تو، از اون طرف تخت میاد بیرون. تا صبح کوچه برق می‌زنه."
+    on_screen: "بدنهٔ دستگاه بسته بماند و فقط برش داخلی غلتک‌ها دیده شود. بطری‌ها روی هم جا بگیرند. خورشید روی جدول تمیز بیفتد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,137,109,219],[0.5,14,118,222],[1,-64,131,528]]
+    label: "جا باز شد"
+    cues: [[2,"build"],[16,"puff"],[20,"chime"]]
+  - id: finish
+    vo: "پسره با شیش تا سکه‌ش برگشته. اومده پس بده؟ نه. شیش تا نوشابه می‌خره. دمِ در برمی‌گرده می‌گه عمو، هنوز بطری می‌خری؟"
+    on_screen: "شش نفر هر کدام یک نوشابه بردارند. شش بطری خالی یک‌جا روی همان شیشهٔ اول فرود بیایند. این بار شش ماهی سالم ببینیم."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-64,131,528],[0.5,-113,107,326],[1,-39,104,213]]
+    label: "هنوز می‌خری؟"
+    cues: [[4,"plink"],[12,"clack"],[18,"pluck"]]

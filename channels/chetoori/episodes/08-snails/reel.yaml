@@ -1,0 +1,101 @@
+version: 2
+slug: chetoori-08
+title: "چطوری ساختنش؟ · فینالِ زیر میز"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 74, min_s: 40, max_s: 85}
+hook: "از مدال روی یک صدف راه‌راه به دو حلزون کنار خط پایان برو. زمان به عقب برگردد."
+payoff: "فیلم رو یک دقیقه عقب‌تر می‌بری. همین الآن از زیرِ خط رد شد! حالا مدال رو چطوری بندازی گردنش؟ ولش کن، یه برگ کاهو بچسبون زیر میز."
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a brisk natural pace, about 150 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+scene: snails
+logline: "سه حلزون مسابقه می‌دن. دو تا به خط پایان می‌رسن، ولی مدال رو باید بدی به سومی که گم شده."
+props: ["میز شیشه‌ای","حلزون‌های مشکی و زرد و راه‌راه","چراغ مطالعه","کاهو","آینهٔ جیبی"]
+notes: "داستان تخیلی. زمان‌های برآوردی با ضبط گفتار تنظیم می‌شوند."
+beats:
+  - id: hook
+    vo: "قهرمانِ مسابقه‌ی حلزون‌ها گم شده! دو تاشون به خطِ پایان رسیدن، ولی مدال مالِ سومیه. کجاست؟"
+    on_screen: "از مدال روی یک صدف راه‌راه به دو حلزون کنار خط پایان برو. زمان به عقب برگردد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,140,100,239],[0.55,140,100,210],[1,140,100,200]]
+    label: "قهرمان کجاست؟"
+    cues: [[15, sweep]]
+  - id: start
+    vo: "صبح جمعه‌ست. کفِ پیستت یه میز شیشه‌ایه. یه سرش سه تا حلزون می‌ذاری، اون سرش هم سه برگ کاهو."
+    on_screen: "از زیر شیشه بالا بیا. سه صدف و سه برگ را در سه مسیر موازی نشان بده."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,140,100,200],[0.55,-104,97,387],[1,-104,97,368]]
+    label: "آماده، حرکت!"
+    cues: [[5, tap]]
+  - id: crowd
+    vo: "همه می‌خوان ببینن کی جلوئه. انقدر سر میاد بالای میز که از ردیف دوم حتی خودِ میز هم پیدا نیست."
+    on_screen: "از بین شانه‌ها نگاه کن. قاب با سر تماشاگرها پر شود."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-104,97,368],[0.55,4,153,505],[1,4,153,480]]
+    label: "کسی چیزی می‌بینه؟"
+    cues: [[6, puff]]
+  - id: screen
+    vo: "یه چراغ می‌ذاری پشت مسابقه، یه ملافه هم جلوی میز. حالا سایه‌ی هر حلزون قدِ یه گوسفنده. صبر کن، چرا دو تا سایه‌ست؟"
+    on_screen: "با روشن شدن چراغ، دو سایهٔ درشت روی پارچه کش بیایند. جای سومی خالی بماند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,4,153,480],[0.55,60,211,443],[1,60,211,421]]
+    label: "دو تا سایه؟"
+    cues: [[1, clack]]
+  - id: trail
+    vo: "چراغ رو می‌چرخونی. ردِ براقِ حلزون راه‌راه می‌ره تا لبه‌ی میز. خم می‌شی زیرش رو نگاه کنی که جمعیت داد می‌زنه رسیدن!"
+    on_screen: "برق باریک رد را تا لبه دنبال کن. با فریاد جمعیت سریع به خط برگرد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,60,211,421],[0.55,-89,86,180],[1,-89,86,171]]
+    label: "رد نقره‌ای"
+    cues: [[4, plink]]
+  - id: tie
+    vo: "زرده و مشکیه با هم رسیدن. برای اینکه بفهمی کدوم زودتر کاهو رو گاز زده، فیلمِ گوشیِ نونوای محل رو آهسته می‌کنی."
+    on_screen: "انگشت سام فیلم را عقب ببرد. هر دو شاخک لب خط متوقف شوند."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,-89,86,171],[0.55,134,99,196],[1,134,99,186]]
+    label: "بازبینی صحنه"
+    cues: [[20, tap]]
+  - id: mirror
+    vo: "اون برقِ توی فیلم چیه؟ آینه‌ی روی کیفشه. توی آینه، زیرِ میز معلومه. یه صدف راه‌راه، یه بند انگشت اون‌ورِ خط پایان!"
+    on_screen: "تصویر داخل آینه تمام قاب را بگیرد. خط پایان از پشت شیشه دیده شود."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,134,99,186],[0.55,119,53,131],[1,119,53,124]]
+    label: "زیرِ شیشه"
+    cues: [[5, chime]]
+  - id: finish
+    vo: "فیلم رو یک دقیقه عقب‌تر می‌بری. همین الآن از زیرِ خط رد شد! حالا مدال رو چطوری بندازی گردنش؟ ولش کن، یه برگ کاهو بچسبون زیر میز."
+    on_screen: "با حرکت ساعت به عقب صدف از زیر شیشه از خط رد شود. یک برگ کاهو از پایین به قاب اول وصل شود."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,119,53,124],[0.55,143,78,231],[1,143,78,219]]
+    label: "یک دقیقه زودتر"
+    cues: [[14, finish]]

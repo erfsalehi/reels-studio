@@ -1,0 +1,544 @@
+version: 2
+slug: chetoori-41
+title: "حالا چی؟ · دو فنجون برای یه باغ"
+platform:
+  - instagram
+  - tiktok
+  - youtube_shorts
+style: cartoon
+length:
+  target_s: 61
+  min_s: 40
+  max_s: 68
+hook: دو فنجان کوچک در پیش‌زمینهٔ باغ انار کج می‌شوند. آخرین قطره می‌افتد، دوربین عقب می‌کشد و یک باغ کامل را می‌بینیم.
+payoff: با جابه‌جایی دوازده‌ساعتهٔ شروع نوبت، همان دو فنجان آبیاری یک بار زیر آفتاب و بار بعد زیر ماه است.
+palette:
+  - "#14254b"
+  - "#15c4c0"
+  - "#ffae49"
+  - "#dd3733"
+  - "#ffe4a3"
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: Speak only the Persian script in native colloquial Iranian Persian, conversational Tehran accent. Clear and curious like a friend showing an ingenious traditional water clock. Open immediately with the question. Light, confident, brisk flow. Make the numbers clear. Pause briefly before the midnight answer. Say meer-aab for میراب, Meh-ra-jaan for مِهرَجان, and do feh-njoon for دو فنجون. Read at about 160 words a minute, roughly 55 seconds. No intro, no character voices, no sound effects.
+captions:
+  style: kinetic
+  emphasis_color: "#FFDA63"
+  y: 1328
+  font_size: 82
+music:
+  mode: file
+  file: audio/score.wav
+cast:
+  - id: mirab
+    name: میراب
+    humanoid: true
+    description: میراب با دستار شیری و جلیقهٔ نیلی
+  - id: farmer
+    name: باغدار
+    humanoid: true
+    description: همسایه با شال اناری و کلاه نمدی منقوش
+scene: abgardesh
+logline: دو فنجان چطور سهم یک باغ می‌شود و چرا بعضی نوبت‌ها هر بار دوازده ساعت می‌چرخید؟
+props:
+  - فنجان مسی سوراخ‌دار
+  - تشت آب
+  - دو سنگ‌ریزه
+  - جوی آب و دریچه
+  - تقویم آبیاری
+notes: سهم دو فنجان و دورهٔ هفت‌ونیم‌روزه مثال‌های آموزشی‌اند. اندازهٔ فنجان و طول مدار محلی بوده‌اند. نمونهٔ مشخص مهرجان فنجان دوازده‌دقیقه‌ای و مدار بیست‌روزه دارد. مثال گردش شب و روز را به مهرجان نسبت ندهید. زمان پر شدن کاسه و حرکت آب فشرده است.
+beats:
+  - id: hook
+    vo: با دو فنجون آب، چطوری یه باغ رو آب می‌دی؟
+    on_screen: دو فنجان کوچک در پیش‌زمینهٔ باغ انار کج می‌شوند. آخرین قطره می‌افتد، دوربین عقب می‌کشد و یک باغ کامل را می‌بینیم.
+    route: three
+    cast:
+      - farmer
+    cuts: 3
+    view:
+      - - 0
+        - -132
+        - -8
+        - 140
+      - - 0.27
+        - -132
+        - -4
+        - 184
+      - - 0.69
+        - -102
+        - -12
+        - 292
+      - - 1
+        - -56
+        - 6
+        - 382
+    label: دو فنجون؟
+    detail: برای یک باغ انار
+    label_word: 0
+    caption_ends:
+      - 4
+      - 8
+      - 10
+  - id: turn
+    vo: اینجا فنجون واحدِ زمانه! نوبتت که می‌شه، میراب آبِ قنات رو می‌فرسته توی باغت و ساعت رو راه می‌ندازه.
+    on_screen: آب قنات را تا دریچه و درخت انار سمت چپ دنبال می‌کنیم. علامت ساعت به نمای کاسه وصل می‌شود.
+    route: three
+    cast:
+      - farmer
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 124
+        - 206
+      - - 0.23
+        - 0
+        - 53
+        - 338
+      - - 0.4
+        - 0
+        - 21
+        - 181
+      - - 0.63
+        - -72
+        - -23
+        - 303
+      - - 0.84
+        - -129
+        - -60
+        - 212
+      - - 1
+        - -127
+        - -32
+        - 259
+    label: واحد زمان
+    detail: سهم آب قنات
+    label_word: 0
+    caption_ends:
+      - 2
+      - 4
+      - 7
+      - 11
+      - 14
+      - 17
+      - 19
+  - id: sink
+    vo: ساعتش کجاست؟ همین کاسه‌ی مِسیه! آب از سوراخِ ریزِ تهِ کاسه میاد تو. کاسه که رفت زیرِ آب،
+    on_screen: میراب کاسه را روی آب می‌گذارد. جریان از پایین وارد می‌شود و کاسه در برش تشت فرو می‌رود.
+    route: three
+    cast:
+      - mirab
+    cuts: 3
+    view:
+      - - 0
+        - -40
+        - 91
+        - 254
+      - - 0.18
+        - -19
+        - 84
+        - 219
+      - - 0.3
+        - 1
+        - 71
+        - 159
+      - - 0.453
+        - 0
+        - 61
+        - 83
+      - - 0.58
+        - 0
+        - 58
+        - 78
+      - - 0.78
+        - 0
+        - 55
+        - 145
+      - - 1
+        - 0
+        - 54
+        - 167
+    label: ساعت آبی
+    detail: روزنهٔ کف کاسه
+    label_word: 2
+    caption_ends:
+      - 2
+      - 5
+      - 9
+      - 11
+      - 13
+      - 16
+      - 18
+  - id: count
+    vo: یه فنجون گذشت. میراب یه سنگ‌ریزه می‌ذاره کنار، کاسه رو خالی می‌کنه و دوباره می‌ذاره روی آب.
+    on_screen: دست میراب سنگ اول را جابه‌جا می‌کند و کاسه را داخل همان تشت خالی می‌کند.
+    route: three
+    cast:
+      - mirab
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 50
+        - 175
+      - - 0.25
+        - -48
+        - 68
+        - 227
+      - - 0.41
+        - -57
+        - 41
+        - 134
+      - - 0.56
+        - -24
+        - 67
+        - 211
+      - - 0.74
+        - -11
+        - 94
+        - 216
+      - - 1
+        - 3
+        - 69
+        - 174
+    label: فنجون اول
+    detail: یک سنگ‌ریزه
+    label_word: 0
+    caption_ends:
+      - 3
+      - 6
+      - 8
+      - 12
+      - 14
+      - 17
+  - id: second
+    vo: بار دوم که فرو رفت، دو فنجونت تمومه. حالا آب می‌ره سمتِ باغِ بعدی.
+    on_screen: کاسه از نو پر می‌شود و فرو می‌رود. سنگ دوم جابه‌جا می‌شود. دریچه گردش می‌کند و جوی باغ دوم پر می‌شود.
+    route: three
+    cast:
+      - mirab
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 65
+        - 161
+      - - 0.18
+        - -10
+        - 58
+        - 174
+      - - 0.38
+        - -44
+        - 50
+        - 203
+      - - 0.54
+        - -39
+        - 45
+        - 187
+      - - 0.545
+        - 0
+        - 21
+        - 248
+      - - 0.77
+        - 23
+        - -7
+        - 287
+      - - 1
+        - 123
+        - -57
+        - 251
+    label: فنجون دوم
+    detail: نوبت عوض می‌شه
+    label_word: 5
+    caption_ends:
+      - 3
+      - 5
+      - 8
+      - 11
+      - 14
+  - id: local
+    vo: طولِ هر فنجون همه‌جا یکی نبود. مثلاً توی مِهرَجان، هر فنجون دوازده دقیقه بود. پس دو فنجون، یعنی بیست و چهار دقیقه آبِ قنات!
+    on_screen: دو کاسه و دو بازهٔ دوازده‌دقیقه‌ای کنار هم. در پایان مدت آبیاری بیست‌وچهار دقیقه دیده شود.
+    route: three
+    cast: []
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 75
+        - 313
+      - - 0.32
+        - 8
+        - 90
+        - 286
+      - - 0.7
+        - 0
+        - 97
+        - 320
+      - - 1
+        - 0
+        - 89
+        - 292
+    label: مِهرَجان
+    detail: یک نمونهٔ محلی
+    label_word: 6
+    caption_ends:
+      - 3
+      - 6
+      - 9
+      - 11
+      - 14
+      - 17
+      - 22
+      - 24
+  - id: heat
+    vo: حالا اگه نوبتت همیشه ظهر بیفته چی؟ زیر آفتاب، آب بیشتری تبخیر می‌شه.
+    on_screen: با تغییر قاب از آفتاب ظهر به جوی پای درخت، بالا رفتن ذرات آب را نمایش بده.
+    route: three
+    cast:
+      - farmer
+    cuts: 3
+    view:
+      - - 0
+        - -104
+        - 96
+        - 267
+      - - 0.27
+        - -82
+        - 28
+        - 352
+      - - 0.62
+        - -135
+        - -48
+        - 293
+      - - 1
+        - -151
+        - -87
+        - 147
+    label: همیشه ظهر؟
+    detail: آفتاب و تبخیر
+    label_word: 0
+    caption_ends:
+      - 3
+      - 7
+      - 9
+      - 11
+      - 13
+  - id: cycle
+    vo: برای همین، بعضی جاها فاصله‌ی دو نوبت رو چند شبانه‌روز و نیم می‌گرفتن. چرا نیم؟
+    on_screen: بالای باغ انار، یک نشان خورشید روی مدار آبیاری حرکت می‌کند. مسیر نوبت باغ‌های دیگر تا بازگشت نوبت باغ اول روشن می‌شود.
+    route: three
+    cast: []
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 0
+        - 326
+      - - 0.36
+        - 0
+        - 20
+        - 311
+      - - 0.8
+        - 0
+        - 14
+        - 334
+      - - 1
+        - 0
+        - 9
+        - 306
+    label: مدار آبیاری
+    detail: از یک نوبت تا نوبت بعد
+    label_word: 4
+    caption_ends:
+      - 2
+      - 4
+      - 8
+      - 10
+      - 13
+      - 15
+  - id: finish
+    vo: مثلاً از ظهر، هفت شبانه‌روز برو جلو. بازم ظهره. دوازده ساعتِ دیگه… شد نصفه‌شب! نوبتِ بعد، دوباره ظهر. این‌جوری گرما همیشه سهمِ یه نفر نمی‌شد.
+    on_screen: هفت نشانهٔ روز کامل می‌شوند. نیم‌دور بعد، ماه بالای همان باغ می‌درخشد و در نوبت بعد دوباره خورشید برمی‌گردد.
+    route: three
+    cast:
+      - farmer
+    cuts: 3
+    view:
+      - - 0
+        - 0
+        - 5
+        - 306
+      - - 0.26
+        - 0
+        - 18
+        - 318
+      - - 0.65
+        - 0
+        - 15
+        - 309
+      - - 0.72
+        - -87
+        - -1
+        - 346
+      - - 1
+        - -49
+        - 55
+        - 462
+    label: نوبت شب و روز
+    detail: مثالِ هفت روز و نیم
+    label_word: 12
+    caption_ends:
+      - 3
+      - 5
+      - 7
+      - 9
+      - 12
+      - 14
+      - 16
+      - 18
+      - 20
+      - 24
+      - 25
+sources:
+  - https://www.iranicaonline.org/articles/abyari-irrigation-in-iran/
+  - https://www.iranicaonline.org/articles/mehrajan-oasis/
+  - https://ichcourier.unesco-ichcap.org/board.es?act=view&b_list=12&bid=A102&list_no=257&mid=a10202000000
+  - https://open.uapress.arizona.edu/read/canals-and-communities/section/3fb7b06d-75c1-4612-b3fe-0c20601758a0
+foley:
+  model: stable
+  seed: 41
+  cues:
+    - sound: bowlpour
+      beat: hook
+      word: 0
+      offset: 0.035
+      trim: 0.15
+      seconds: 0.93
+      gainDb: -11
+      lowpass: 5400
+      fade: 0.07
+      seed: 41
+    - sound: gardenstream
+      beat: turn
+      word: 7
+      offset: -0.44
+      trim: 2.86
+      seconds: 4.7
+      gainDb: -19
+      lowpass: 2950
+      fade: 0.5
+      seed: 41
+    - sound: seep
+      beat: sink
+      word: 7
+      offset: 0.05
+      trim: 0.22
+      seconds: 1.71
+      gainDb: -20
+      lowpass: 3000
+      fade: 0.21
+      seed: 41
+    - sound: copper
+      beat: sink
+      word: 17
+      offset: 0.01
+      trim: 0
+      seconds: 1.25
+      gainDb: -13
+      lowpass: 4650
+      fade: 0.02
+      seed: 41
+    - sound: pebble
+      beat: count
+      word: 7
+      offset: -0.14
+      trim: 0
+      seconds: 0.235
+      gainDb: -8
+      lowpass: 4800
+      fade: 0.003
+      seed: 41
+    - sound: bowlpour
+      beat: count
+      word: 10
+      offset: -0.29
+      trim: 0.37
+      seconds: 1.05
+      gainDb: -11
+      lowpass: 4600
+      fade: 0.11
+      seed: 41
+    - sound: seep
+      beat: second
+      word: 0
+      offset: 0.01
+      trim: 1.08
+      seconds: 1.05
+      gainDb: -20
+      lowpass: 3000
+      fade: 0.12
+      seed: 41
+    - sound: copper
+      beat: second
+      word: 4
+      offset: 0.46
+      trim: 0
+      seconds: 1
+      gainDb: -13
+      lowpass: 4650
+      fade: 0.02
+      seed: 41
+    - sound: pebble
+      beat: second
+      word: 7
+      offset: 0.09
+      trim: 0
+      seconds: 0.235
+      gainDb: -8
+      lowpass: 4800
+      fade: 0.003
+      seed: 41
+    - sound: latch
+      beat: second
+      word: 8
+      offset: -0.32
+      trim: 0.63
+      seconds: 0.36
+      gainDb: -9
+      lowpass: 6500
+      fade: 0.013
+      seed: 38
+    - sound: gardenstream
+      beat: second
+      word: 9
+      offset: -0.34
+      trim: 4.29
+      seconds: 3.8
+      gainDb: -17
+      lowpass: 2950
+      fade: 0.39
+      seed: 41
+    - sound: gardenstream
+      beat: heat
+      word: 0
+      offset: 0.04
+      trim: 2.22
+      seconds: 5.08
+      gainDb: -22
+      lowpass: 2950
+      fade: 0.47
+      seed: 41
+    - sound: gardenstream
+      beat: finish
+      word: 12
+      offset: 0.07
+      trim: 2.77
+      seconds: 4.98
+      gainDb: -21
+      lowpass: 2950
+      fade: 0.7
+      seed: 41

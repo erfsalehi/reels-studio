@@ -14,8 +14,9 @@ it. This file is the run order and the decisions you make. Commands are `node re
    `scripts/setup.ps1` / `bash scripts/setup.sh`).
 2. Blender: for headless work nothing else is needed. For live look-dev, `get_addon_status` via the
    Blender MCP; if it fails, ask the user to open Blender (the add-on starts its server itself).
-3. `.env` has the keys the plan needs (never print values): `OPENROUTER_API_KEY` for voice, images
-   and music. Missing → say which fallback you are using (below).
+3. Check keys without printing values. Direct Gemini narration and [Lyria 4](../../../docs/LYRIA.md)
+   use `GEMINI_API_KEY`. OpenRouter models use `OPENROUTER_API_KEY`. Keep Hala Chi voice on Gemini
+   with local timing. Its local score needs no key.
 
 ## 1 · Brief → 2 · Beats
 
@@ -67,7 +68,15 @@ apply its top 3 fixes. Give the critic nothing else. Run different shots' critic
 
 ## 8 · Render → 9 · Edit
 
-`reel shots`, `reel music`, write `edit.json` (`docs/COMPOSITOR.md`; load `remotion-best-practices`
+For Hala Chi, use the [local Foley workflow](../../../docs/LOCAL-FOLEY.md) after timing the voice.
+Run `node reel.mjs foley --list`, select or generate only the sounds needed, listen to them and set
+`foley.cues` in the script. Keep the one-worker default. Run generation and rendering sequentially.
+
+For Lyria 4, lock VO first and preview `reel music <slug> --model lyria-4 --dry-run`. A new take
+costs $0.10 at launch. Check the instrumental bed under narration. Use `audio/lyria-bed.wav`
+in the edit. For Hala Chi, follow `channels/chetoori/channel.md` and use the channel's `--lyria` build.
+
+`reel shots`, the selected music step, write `edit.json` (`docs/COMPOSITOR.md`; load `remotion-best-practices`
 before changing compositor code), then `reel render <slug>` until it exits 0.
 
 ## Report

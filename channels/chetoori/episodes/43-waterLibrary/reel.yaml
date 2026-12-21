@@ -1,0 +1,781 @@
+version: 2
+slug: chetoori-43
+title: "چطوری ساختنش؟ · کتابخونهٔ پشت آبشار"
+platform:
+  - instagram
+  - tiktok
+  - youtube_shorts
+style: cartoon
+length:
+  target_s: 80
+  min_s: 45
+  max_s: 86
+hook: دریچهٔ بالای کوه باز است و کتابی خشک از آن بیرون می‌آید. پایین‌تر، پشت آبشار فانوسی روشن است.
+payoff: یک مُهر و چهار انگشت کوچک. دوربین رد مُهر را از کتاب بالا تا میز امانت دنبال می‌کند. کتابدار شب‌کار نُقل است.
+palette:
+  - "#092941"
+  - "#0FBDB1"
+  - "#F8B456"
+  - "#D65036"
+  - "#FFD890"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. You're a warm, playful documentary storyteller talking to one friend. Hook instantly, energetic and curious. Keep a conversational brisk pace of 160 Persian words per minute. Let each unexpected problem land with a short beat. Smile through the last joke. Make the final word fully audible and leave a clean beat of silence at the end. No intro, no sound effects.
+  local_timing: true
+captions:
+  style: kinetic
+  emphasis_color: "#FFDA63"
+  y: 1328
+  font_size: 82
+music:
+  mode: file
+  file: audio/score.wav
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: noghl
+    name: نُقل
+    description: گربهٔ نارنجی با سینهٔ سفید و قلادهٔ فیروزه‌ای
+scene: waterLibrary
+logline: هر شب یه کتابِ خشک از پشت آبشار می‌رسه بالای کوه. کی داره می‌فرستدش؟
+props:
+  - آبشار
+  - دفتر قرمز
+  - صخرهٔ شکافته
+  - پنجرهٔ شیشه‌ای
+  - چرخ آبی
+  - آسانسور کتاب
+  - مهر پنجه
+notes: روایت تخیلی با برش جانبی، مقیاس نمایشی و راویِ دوم‌شخص. بازنویسی قسمت 38.
+beats:
+  - id: hook
+    vo: این کتاب از پشتِ آبشار اومده، خشکِ خشک! نصفه‌شب کی فرستادتش بالا؟
+    on_screen: در فریم اول دریچهٔ بالای کوه باز است و برگ‌های خشک کتاب سرخ ورق می‌خورند. دوربین عقب می‌رود تا دریچه و آبشار در یک قاب دیده شوند. فانوسی پشت پردهٔ آب روشن است.
+    route: three
+    cast: []
+    cuts: 2
+    view:
+      - - 0
+        - -277
+        - 493
+        - 185
+      - - 0.35
+        - -290
+        - 493
+        - 235
+      - - 0.68
+        - -51
+        - 252
+        - 640
+      - - 1
+        - -276
+        - 492
+        - 161
+    label: کی فرستادش؟
+    caption_ends:
+      - 2
+      - 6
+      - 8
+      - 9
+      - 12
+    label_word: 9
+    detail: نیمه‌شب کنار آبشار
+  - id: cave
+    vo: سه ماه قبل، پشتِ آبشار یه غار پیدا کردی. واسه کتابخونه عالیه. فقط هر بار باد می‌زنه، بارون میاد روی قفسه‌هات!
+    on_screen: زمان عقب می‌رود. نمای بیرونی کنار می‌رود و فرورفتگی سنگ و قفسه‌های خالی دیده می‌شوند. آب روی کتاب‌ها پاشیده می‌شود.
+    route: three
+    cast:
+      - sami
+    cuts: 3
+    view:
+      - - 0
+        - -276
+        - 492
+        - 161
+      - - 0.13
+        - -143
+        - 274
+        - 691
+      - - 0.269
+        - -40
+        - 122
+        - 653
+      - - 0.417
+        - -37
+        - 115
+        - 406
+      - - 0.58
+        - -36
+        - 85
+        - 308
+      - - 0.737
+        - 71
+        - 107
+        - 305
+      - - 0.87
+        - 11
+        - 101
+        - 322
+      - - 1
+        - 56
+        - 89
+        - 305
+    label: سه ماه قبل
+    caption_ends:
+      - 3
+      - 5
+      - 9
+      - 12
+      - 15
+      - 17
+      - 19
+      - 21
+    label_word: 0
+    detail: غار پشت آبشار
+  - id: glass
+    vo: جلوی غار یه شیشه‌ی سرتاسری می‌ذاری. قطره‌ها از روش سُر می‌خورن پایین. دیگه یه قطره هم نمیاد تو. ولی هوا هم دیگه نمیاد!
+    on_screen: قاب برنجی و چند پنل شیشه بالا می‌آیند و دهانهٔ غار را کامل می‌بندند. قطره‌ای روی شیشه تا پایین دنبال شود. کنار قفسه، شعلهٔ فانوس صاف و بی‌حرکت می‌ماند و بخار نازکی روی شیشه می‌نشیند.
+    route: three
+    cast:
+      - sami
+    cuts: 3
+    view:
+      - - 0
+        - 56
+        - 89
+        - 305
+      - - 0.224
+        - 90
+        - 110
+        - 299
+      - - 0.347
+        - 121
+        - 134
+        - 207
+      - - 0.43
+        - 125
+        - 147
+        - 153
+      - - 0.583
+        - 125
+        - 52
+        - 149
+      - - 0.7
+        - 103
+        - 70
+        - 230
+      - - 1
+        - -46
+        - 108
+        - 435
+    label: پردهٔ شیشه‌ای
+    caption_ends:
+      - 2
+      - 6
+      - 9
+      - 12
+      - 16
+      - 18
+      - 21
+      - 23
+    label_word: 3
+    detail: جلوی پاشش آب
+  - id: pages
+    vo: فردا صبح، همه‌ی صفحه‌ها موج برداشتن. نمِ غار پشتِ شیشه گیر افتاده! دو تا راهِ هوا باز می‌کنی تا اون‌ورِ تپه.
+    on_screen: کاغذ تاب‌خورده به نمای بریدهٔ غار وصل شود. دو مسیر تهویهٔ مستقل به بالای تپه باز شوند.
+    route: three
+    cast:
+      - sami
+    cuts: 3
+    view:
+      - - 0
+        - -46
+        - 108
+        - 435
+      - - 0.223
+        - -107
+        - 91
+        - 190
+      - - 0.338
+        - -115
+        - 88
+        - 152
+      - - 0.46
+        - -64
+        - 108
+        - 282
+      - - 0.613
+        - -65
+        - 114
+        - 366
+      - - 0.79
+        - -109
+        - 245
+        - 575
+      - - 0.91
+        - -97
+        - 301
+        - 534
+      - - 1
+        - -91
+        - 231
+        - 594
+    label: راهِ هوا
+    caption_ends:
+      - 2
+      - 4
+      - 6
+      - 8
+      - 12
+      - 16
+      - 18
+      - 21
+    label_word: 12
+    detail: دو راه برای هوا
+  - id: wheel
+    vo: ولی هوا خودش راه نمی‌افته. چرخِ قدیمیِ آسیاب رو می‌ذاری زیرِ آبشار. چرخ می‌گرده، تسمه می‌چرخه، پنکه هوای نم‌دار رو می‌کشه بیرون.
+    on_screen: دوربین به چرخ زیر آب می‌رسد و در امتداد تسمه به پنکهٔ داخل هواکش برمی‌گردد. نوارهای هوا از اتاق عبور می‌کنند.
+    route: three
+    cast: []
+    cuts: 3
+    view:
+      - - 0
+        - -91
+        - 231
+        - 594
+      - - 0.115
+        - -121
+        - 383
+        - 321
+      - - 0.246
+        - 142
+        - 24
+        - 456
+      - - 0.385
+        - 211
+        - -37
+        - 317
+      - - 0.54
+        - 207
+        - -46
+        - 269
+      - - 0.622
+        - 145
+        - 41
+        - 313
+      - - 0.743
+        - 54
+        - 170
+        - 218
+      - - 0.81
+        - 30
+        - 183
+        - 162
+      - - 0.921
+        - -55
+        - 206
+        - 504
+      - - 1
+        - -92
+        - 226
+        - 563
+    label: پنکهٔ آبی
+    caption_ends:
+      - 2
+      - 5
+      - 9
+      - 12
+      - 14
+      - 16
+      - 20
+      - 22
+    label_word: 5
+    detail: با نیروی آبشار
+  - id: lift
+    vo: کتابا خشکن، ولی کی از وسطِ آبشار رد شه کتاب بگیره؟ به همون چرخ یه سبد وصل می‌کنی. کتاب می‌ره بالای کوه!
+    on_screen: مشتری با چتر جلوی آبشار ایستاده، یک قدم جلو می‌آید و خیس برمی‌گردد. شیشه پشت آب دیده می‌شود. سام اهرم را می‌کشد. قرقره به محور همان چرخ آبی وصل می‌شود و سبد از اتاق تا دریچهٔ بالای کوه می‌رود.
+    route: three
+    cast:
+      - sami
+    cuts: 4
+    view:
+      - - 0
+        - -92
+        - 226
+        - 563
+      - - 0.185
+        - -285
+        - 130
+        - 414
+      - - 0.284
+        - -288
+        - 343
+        - 407
+      - - 0.413
+        - -230
+        - 111
+        - 316
+      - - 0.526
+        - -256
+        - 65
+        - 215
+      - - 0.633
+        - -201
+        - 69
+        - 178
+      - - 0.729
+        - -185
+        - 95
+        - 315
+      - - 0.808
+        - -267
+        - 168
+        - 288
+      - - 0.91
+        - -270
+        - 411
+        - 313
+      - - 1
+        - -260
+        - 478
+        - 284
+    label: آسانسور کتاب
+    caption_ends:
+      - 2
+      - 4
+      - 9
+      - 11
+      - 14
+      - 18
+      - 20
+      - 22
+    label_word: 15
+    detail: با نیروی همون چرخ
+  - id: stamp
+    vo: نیمه‌شب، اولین سفارش می‌رسه. سبد می‌ره پایین، کتاب میاد بالا. ولی کی روی برگه‌ی امانت مُهر زده؟ تو که بالایی!
+    on_screen: سام روی سکوی چوبی کنار دریچه زنگ می‌زند. سبد خالی پایین می‌رود و کتاب با برگهٔ امانت بالا می‌آید.
+    route: three
+    cast:
+      - sami
+    cuts: 3
+    view:
+      - - 0
+        - -260
+        - 478
+        - 284
+      - - 0.161
+        - -238
+        - 493
+        - 260
+      - - 0.291
+        - -233
+        - 482
+        - 248
+      - - 0.398
+        - -271
+        - 274
+        - 472
+      - - 0.449
+        - -266
+        - 96
+        - 272
+      - - 0.497
+        - -268
+        - 95
+        - 254
+      - - 0.55
+        - -264
+        - 293
+        - 452
+      - - 0.635
+        - -257
+        - 486
+        - 289
+      - - 0.726
+        - -256
+        - 505
+        - 179
+      - - 0.824
+        - -261
+        - 500
+        - 118
+      - - 0.89
+        - -219
+        - 504
+        - 233
+      - - 1
+        - -219
+        - 506
+        - 245
+    label: مُهرِ کیه؟
+    caption_ends:
+      - 1
+      - 3
+      - 4
+      - 7
+      - 10
+      - 12
+      - 15
+      - 17
+      - 20
+    label_word: 10
+    detail: برگهٔ امانت
+  - id: finish
+    vo: دوباره برو پشتِ آبشار. اون چهار تا نقطه، جای پنجه‌ست! تبریک، یه کتابخونه ساختی که کتابدارش نُقله. ساعتِ کاریش؟ وقتی خوابت می‌بره!
+    on_screen: یک مُهر و چهار انگشت کوچک. دوربین رد مُهر را از کتاب بالا تا میز امانت دنبال می‌کند. کتابدار شب‌کار نُقل است.
+    route: three
+    cast:
+      - noghl
+    cuts: 3
+    view:
+      - - 0
+        - -219
+        - 506
+        - 245
+      - - 0.118
+        - -59
+        - 226
+        - 694
+      - - 0.207
+        - -78
+        - 119
+        - 427
+      - - 0.302
+        - -110
+        - 93
+        - 164
+      - - 0.394
+        - -109
+        - 85
+        - 136
+      - - 0.485
+        - -100
+        - 100
+        - 226
+      - - 0.676
+        - -109
+        - 108
+        - 193
+      - - 0.768
+        - -102
+        - 108
+        - 215
+      - - 0.92
+        - -92
+        - 122
+        - 304
+      - - 1
+        - -90
+        - 113
+        - 343
+    label: کتابدارِ شیفت شب
+    caption_ends:
+      - 2
+      - 4
+      - 7
+      - 10
+      - 11
+      - 14
+      - 17
+      - 19
+      - 22
+    label_word: 13
+    detail: کتابخونهٔ پشت آبشار
+foley:
+  model: stable
+  seed: 38
+  cues:
+    - sound: cascade
+      beat: hook
+      offset: 0
+      gainDb: -19
+      trim: 0
+      seconds: 8.35
+      fade: 0.49
+      lowpass: 3400
+      pan: 0.22
+    - sound: waterfall
+      beat: hook
+      offset: 1.3
+      gainDb: -29
+      trim: 1
+      seconds: 3.8
+      fade: 0.7
+      lowpass: 2300
+      pan: 0.33
+    - sound: clock
+      beat: hook
+      offset: 0.04
+      gainDb: -23
+      trim: 0
+      seconds: 2.52
+      fade: 0.005
+    - sound: chime
+      beat: hook
+      offset: 2.5
+      gainDb: -21
+      trim: 0.096
+      seconds: 2.1
+      fade: 0.005
+      lowpass: 5600
+    - sound: latch
+      beat: hook
+      offset: 5.04
+      gainDb: -16
+      trim: 0.61
+      seconds: 0.8
+      fade: 0.006
+    - sound: book
+      beat: hook
+      offset: 5.74
+      gainDb: -14
+      trim: 0.12
+      seconds: 2.56
+      fade: 0.075
+      lowpass: 9200
+    - sound: cascade
+      beat: cave
+      offset: 0
+      gainDb: -23
+      trim: 1
+      seconds: 8.93
+      fade: 1.05
+      lowpass: 2750
+      pan: 0.37
+    - sound: gust
+      beat: cave
+      offset: 4.78
+      gainDb: -12
+      trim: 0.6
+      seconds: 3.86
+      fade: 0.42
+      lowpass: 1800
+    - sound: waterfall
+      beat: cave
+      offset: 5.89
+      gainDb: -22
+      trim: 3
+      seconds: 2.81
+      fade: 0.4
+      lowpass: 5300
+      pan: 0.1
+    - sound: pane
+      beat: glass
+      offset: 0.76
+      gainDb: -20
+      trim: 0.08
+      seconds: 1.7
+      fade: 0.04
+      lowpass: 6000
+      pan: 0.17
+    - sound: latch
+      beat: glass
+      offset: 2.03
+      gainDb: -16
+      trim: 0.58
+      seconds: 0.41
+      fade: 0.01
+    - sound: cascade
+      beat: glass
+      offset: 0.56
+      gainDb: -33
+      trim: 1
+      seconds: 15.2
+      fade: 0.9
+      lowpass: 1200
+      pan: 0.33
+    - sound: drops
+      beat: glass
+      offset: 3.1
+      gainDb: -12
+      trim: 0.66
+      seconds: 2.32
+      fade: 0.014
+      lowpass: 8000
+      pan: 0.21
+    - sound: paper
+      beat: pages
+      offset: 0.9
+      gainDb: -10
+      trim: 0.13
+      seconds: 1.66
+      fade: 0.08
+    - sound: book
+      beat: pages
+      offset: 2.06
+      gainDb: -16
+      trim: 0.21
+      seconds: 1.82
+      fade: 0.08
+    - sound: gust
+      beat: pages
+      offset: 5.68
+      gainDb: -19
+      trim: 1.1
+      seconds: 2.9
+      fade: 0.6
+      lowpass: 2900
+      pan: -0.3
+    - sound: cascade
+      beat: wheel
+      offset: 0.57
+      gainDb: -22
+      trim: 0.33
+      seconds: 5
+      fade: 0.75
+      lowpass: 2900
+      pan: 0.26
+    - sound: latch
+      beat: wheel
+      offset: 2.72
+      gainDb: -14
+      trim: 0.57
+      seconds: 0.8
+      fade: 0.007
+    - sound: wheel
+      beat: wheel
+      offset: 3.44
+      gainDb: -16
+      trim: 2.37
+      seconds: 4.62
+      fade: 0.31
+      lowpass: 4100
+      pan: 0.25
+    - sound: gust
+      beat: wheel
+      offset: 6.18
+      gainDb: -18
+      trim: 0.47
+      seconds: 2.64
+      fade: 0.52
+      lowpass: 1800
+      pan: -0.06
+    - sound: cascade
+      beat: lift
+      offset: 0
+      gainDb: -31
+      trim: 0.31
+      seconds: 8.52
+      fade: 0.8
+      lowpass: 1300
+      pan: 0.3
+    - sound: wheel
+      beat: lift
+      offset: 0
+      gainDb: -21
+      trim: 1.7
+      seconds: 3.64
+      fade: 0.24
+      lowpass: 1600
+      pan: 0.3
+    - sound: pulley
+      beat: lift
+      offset: 3.24
+      gainDb: -16
+      trim: 0.21
+      seconds: 1.54
+      fade: 0.12
+      lowpass: 3500
+    - sound: latch
+      beat: lift
+      offset: 4.82
+      gainDb: -13
+      trim: 0.56
+      seconds: 0.63
+      fade: 0.009
+    - sound: pulley
+      beat: lift
+      offset: 5.23
+      gainDb: -14
+      trim: 1.2
+      seconds: 2.41
+      fade: 0.2
+      lowpass: 4400
+      pan: -0.13
+    - sound: latch
+      beat: lift
+      offset: 7.52
+      gainDb: -18
+      trim: 0.62
+      seconds: 0.49
+      fade: 0.02
+    - sound: cascade
+      beat: stamp
+      offset: 0
+      gainDb: -27
+      trim: 0.8
+      seconds: 9.3
+      fade: 0.75
+      lowpass: 2600
+      pan: 0.24
+    - sound: chime
+      beat: stamp
+      offset: 1.37
+      gainDb: -19
+      trim: 0.05
+      seconds: 1.32
+      fade: 0.01
+    - sound: pulley
+      beat: stamp
+      offset: 2.35
+      gainDb: -18
+      trim: 2.25
+      seconds: 1.15
+      fade: 0.053
+      lowpass: 3200
+    - sound: latch
+      beat: stamp
+      offset: 3.32
+      gainDb: -18
+      trim: 0.6
+      seconds: 0.35
+      fade: 0.01
+    - sound: pulley
+      beat: stamp
+      offset: 3.83
+      gainDb: -17
+      trim: 1.96
+      seconds: 1.27
+      fade: 0.086
+      lowpass: 3900
+    - sound: paper
+      beat: stamp
+      offset: 4.88
+      gainDb: -11
+      trim: 0.16
+      seconds: 1.73
+      fade: 0.062
+    - sound: cascade
+      beat: finish
+      offset: 0.05
+      gainDb: -29
+      trim: 1.72
+      seconds: 9.87
+      fade: 0.74
+      lowpass: 2100
+      pan: 0.21
+    - sound: stamp
+      beat: finish
+      offset: 2.56
+      gainDb: -12
+      trim: 0.7
+      seconds: 0.9
+      fade: 0.008
+    - sound: paper
+      beat: finish
+      offset: 4.49
+      gainDb: -15
+      trim: 0
+      seconds: 1.93
+      fade: 0.085
+    - sound: clock
+      beat: finish
+      offset: 7.06
+      gainDb: -28
+      trim: 0.85
+      seconds: 2.6
+      fade: 0.02

@@ -1,0 +1,128 @@
+version: 2
+slug: chetoori-37
+title: "چطوری ساختنش؟ · چاپارهای هخامنشی (نسخه دوم)"
+platform: [instagram, tiktok, youtube_shorts]
+style: cartoon
+length: {target_s: 55, min_s: 43, max_s: 55}
+hook: "با ضرب سم، بند قرمز در باد تکان می‌خورد. از مُهر به چهرهٔ سوار و اسب در حال تاخت برس."
+payoff: "هیچ سواری مسیر کامل را نرفت. فقط نامه در همهٔ ایستگاه‌ها حاضر بود."
+palette: ["#092941", "#0FBDB1", "#F8B456", "#D65036", "#FFD890"]
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: "Speak ONLY the Persian script. Native Iranian Persian in a conversational Tehran accent. Warm playful documentary storyteller telling one friend a clever puzzle. Start right on the question. Brisk and natural at 162 words per minute. A quick double take for the sleepy rider. Stress the contrast between the resting rider and the travelling letter. Deliver the last question with genuine curiosity. Pause a beat before the punchline, then stress the letter. Pronounce Sard and Shoosh clearly. No intro, no sound effects."
+captions: {style: kinetic, emphasis_color: "#FFDA63", y: 1328, font_size: 82}
+music: {mode: file, file: audio/score.wav}
+cast:
+  - {id: sami, name: سام, humanoid: true, description: "گیرندهٔ نامه در شوش با جلیقهٔ فیروزه‌ای"}
+  - {id: first, name: چاپار اول, humanoid: true, description: "سوار سرخ‌پوش با شال فیروزه‌ای"}
+  - {id: second, name: چاپار دوم, humanoid: true, description: "سوار فیروزه‌ای با شال سرخ"}
+scene: chaparRelay
+logline: "نامه چطور از سریع‌ترین سوار ایران جلو می‌زند، وقتی دست خود اوست؟"
+props: ["اسب کهر","اسب سفید","نامه","بند قرمز","آبشخور","مهر گلی","نقشهٔ راه شاهی"]
+notes: >-
+  بازتدوین قسمت ۳۳. چرت سوار و ظاهر طومار نمایشی هستند. تعداد ایستگاه‌ها و زمان در نقشه نمایشی است.
+  راه شاهی https://www.iranicaonline.org/articles/barid-the-official-postal-and-intelligence-service-of-the-early-islamic-caliphate-and-its-successor-states/
+  پیک‌های هخامنشی https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/8c%2A.html#98
+beats:
+  - id: hook
+    vo: "این نامه چطوری ازت جلو می‌زنه؟ خودت که داری می‌بریش!"
+    on_screen: "با ضرب سم، بند قرمز در باد تکان می‌خورد. از مُهر به چهرهٔ سوار و اسب در حال تاخت برس."
+    route: three
+    cast: [first]
+    cuts: 3
+    view: [[0,24,128,119],[0.19,22,131,166],[0.43,10,109,312],[0.67,4,126,236],[1,15,101,408]]
+    label: "نامه یا سوار؟"
+    label_word: 0
+    caption_ends: [3,6,9,10]
+    cues: [[0,"tap"],[3,"sweep"],[9,"pluck"]]
+  - id: ride
+    vo: "تو سریع‌ترین سوارِ ایرانی. از سارد به سمتِ شوش می‌تازی. هنوز کلی راه مونده، اسبت دیگه پا نداره!"
+    on_screen: "اسب کهر به اولین ایستگاه می‌رسد و کنار آبشخور می‌ایستد. لباس سرخ سوار و زین فیروزه‌ای مشخص باشند."
+    route: three
+    cast: [first]
+    cuts: 3
+    view: [[0,15,101,408],[0.16,4,125,261],[0.32,0,108,451],[0.45,0,126,503],[0.62,28,106,320],[0.755,31,104,371],[0.96,80,61,219],[1,79,63,226]]
+    label: "راه شاهی"
+    label_word: 4
+    caption_ends: [2,4,8,10,14,16,18]
+    cues: [[4,"wind"],[11,"dust"],[15,"puff"]]
+  - id: swap
+    vo: "خب، توی ایستگاه یه اسبِ تازه‌نفس منتظرته. می‌پری روی اسبِ دوم و…"
+    on_screen: "دو اسب در یک قاب. سوار سرخ با نامه از زین اول به زین دوم می‌رود."
+    route: three
+    cast: [first]
+    cuts: 3
+    view: [[0,79,63,226],[0.19,64,100,446],[0.37,30,106,484],[0.56,-40,103,452],[0.625,-97,139,371],[0.74,-76,158,367],[0.86,0,127,287],[1,14,99,280]]
+    label: "فقط اسب عوض شد"
+    label_word: 3
+    caption_ends: [3,6,7,9,12]
+    cues: [[3,"plink"],[7,"sweep"],[10,"clack"]]
+  - id: nap
+    vo: "اِ! چرا وایسادی؟ اسبه که سرحاله! یه کم بیا بالاتر… آها! خودت خوابت برده!"
+    on_screen: "از پاهای اسب سفید به گوش و چشمش، بعد به سر فروافتادهٔ سوار تیلت کن."
+    route: three
+    cast: [first]
+    cuts: 3
+    view: [[0,14,99,280],[0.14,14,28,166],[0.25,28,24,142],[0.36,74,112,154],[0.47,62,118,166],[0.63,20,157,153],[0.75,24,160,119],[0.93,24,153,147],[1,27,158,139]]
+    label: "پس چرا وایسادی؟"
+    label_word: 1
+    caption_ends: [3,6,9,11,14]
+    cues: [[0,"pluck"],[6,"sweep"],[12,"puff"]]
+  - id: pass
+    vo: "برگردیم عقب. اگه کنارِ اسبِ دوم یه سوارِ تازه‌نفس هم منتظر باشه چی؟ نامه رو می‌دی دستش…"
+    on_screen: "برگشت کوتاه به همان ایستگاه. سوار سرخ نامه را به چاپار فیروزه‌ای می‌دهد. لحظهٔ تحویل فقط یک نامه دیده شود."
+    route: three
+    cast: [first, second]
+    cuts: 3
+    view: [[0,27,158,139],[0.125,0,117,505],[0.257,20,98,409],[0.47,66,136,250],[0.605,6,117,351],[0.742,3,136,265],[0.833,0,145,176],[0.901,44,138,260],[1,10,102,412]]
+    label: "این بار هر دو"
+    label_word: 6
+    caption_ends: [2,6,10,13,16,17]
+    cues: [[0,"sweep"],[6,"tap"],[14,"clack"]]
+  - id: chain
+    vo: "تو استراحت می‌کنی. سوارِ دوم فقط تا ایستگاهِ بعدی می‌تازه. اونجا نفرِ سوم منتظرِ نامه‌ست."
+    on_screen: "نقشهٔ سارد تا شوش. سوار سرخ در ایستگاه می‌ماند. نشان نامه با سوار دوم و سپس سوم پیش می‌رود."
+    route: three
+    cast: [second]
+    cuts: 3
+    view: [[0,10,102,412],[0.1,14,107,492],[0.28,7,112,510],[1,15,102,542]]
+    label: "هر نفر یه تیکه"
+    label_word: 4
+    caption_ends: [3,6,9,10,13,15]
+    cues: [[2,"dust"],[5,"build"],[11,"tap"]]
+  - id: night
+    vo: "چشمت به بندِ قرمز باشه. اسب عوض می‌شه، سوار عوض می‌شه، ولی نامه حتی شب هم معطل نمی‌مونه!"
+    on_screen: "دو تعویض در مهتاب. موقع برش جای بند در قاب ثابت بماند. نور سحر روی سوار آخر بیفتد."
+    route: three
+    cast: [second]
+    cuts: 3
+    view: [[0,15,102,542],[0.12,24,128,141],[0.259,24,124,165],[0.38,15,105,327],[0.456,15,112,304],[0.54,8,121,247],[0.655,24,128,148],[0.8,18,112,373],[0.97,12,105,431],[1,12,106,419]]
+    label: "بندِ قرمز رو ببین"
+    label_word: 0
+    caption_ends: [3,5,8,11,14,16,18]
+    cues: [[0,"wind"],[6,"tap"],[9,"clack"]]
+  - id: susa
+    vo: "این‌طوری چاپارهای هخامنشی پیام رو رسوندن به شوش."
+    on_screen: "آخرین سوار زیر ستون‌های دوگاو می‌ایستد. از بند قرمز به دست سام می‌رسیم که در شوش نامه را تحویل می‌گیرد."
+    route: three
+    cast: [sami]
+    cuts: 3
+    view: [[0,12,106,419],[0.29,0,155,536],[0.42,15,119,330],[0.57,24,128,127],[0.58,24,128,127],[0.79,-18,99,260],[1,0,77,164]]
+    label: "شوش"
+    label_word: 3
+    caption_ends: [2,5,8]
+    cues: [[2,"chime"],[6,"clack"]]
+  - id: finish
+    vo: "حالا کدومِ این سوارها از سارد تا شوش رفت؟ هیچ‌کدوم! فقط همین نامه کلِ راه رو رفت!"
+    on_screen: "از مُهر به نقشه می‌رویم. هر سوار کنار ایستگاه خودش می‌ایستد و فقط همان نامه تمام راه تا شوش را طی می‌کند. بازگشت به نمای نزدیک مُهر."
+    route: three
+    cast: [first, second]
+    cuts: 3
+    view: [[0,0,77,164],[0.135,0,111,559],[0.35,0,105,542],[1,0,114,557]]
+    label: "کل راه رو کی رفت؟"
+    label_word: 0
+    caption_ends: [2,4,9,10,13,17]
+    cues: [[0,"sweep"],[8,"tap"],[13,"chime"]]

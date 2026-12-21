@@ -1,0 +1,2279 @@
+{
+  "shots": [
+    {
+      "type": "frames",
+      "src": "renders/shot_01",
+      "beat": "hook"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_02",
+      "beat": "tide"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_03",
+      "beat": "float"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_04",
+      "beat": "tilt"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_05",
+      "beat": "balance"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_06",
+      "beat": "posts"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_07",
+      "beat": "bridge"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_08",
+      "beat": "delivery"
+    },
+    {
+      "type": "frames",
+      "src": "renders/shot_09",
+      "beat": "finish"
+    }
+  ],
+  "overlays": [
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 0,
+      "frames": 98,
+      "y": 335,
+      "width": 554,
+      "height": 157,
+      "fontSize": 64,
+      "words": [
+        {
+          "at": 0,
+          "text": "نامه برای نونوا"
+        }
+      ],
+      "detail": "همون نشونیِ همیشگی"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 0,
+      "words": [
+        {
+          "text": "پستچی",
+          "at": 2
+        },
+        {
+          "text": "یه",
+          "at": 13
+        },
+        {
+          "text": "نامه",
+          "at": 16
+        }
+      ],
+      "width": 556,
+      "frames": 24,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 24,
+      "words": [
+        {
+          "text": "آورده",
+          "at": 0
+        },
+        {
+          "text": "واسه",
+          "at": 9
+        },
+        {
+          "text": "نونواییِ",
+          "at": 19
+        }
+      ],
+      "width": 726,
+      "frames": 34,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 58,
+      "words": [
+        {
+          "text": "سرِ",
+          "at": 0
+        },
+        {
+          "text": "اسکله.",
+          "at": 6
+        }
+      ],
+      "width": 454,
+      "frames": 25,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 83,
+      "words": [
+        {
+          "text": "آدرس",
+          "at": 0
+        },
+        {
+          "text": "درسته،",
+          "at": 11
+        }
+      ],
+      "width": 522,
+      "frames": 30,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 113,
+      "words": [
+        {
+          "text": "تابلو",
+          "at": 0
+        },
+        {
+          "text": "هم",
+          "at": 16
+        },
+        {
+          "text": "هست.",
+          "at": 23
+        }
+      ],
+      "width": 556,
+      "frames": 35,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 148,
+      "words": [
+        {
+          "text": "فقط",
+          "at": 0
+        },
+        {
+          "text": "یه",
+          "at": 7
+        },
+        {
+          "text": "مشکلی",
+          "at": 10
+        }
+      ],
+      "width": 522,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 169,
+      "words": [
+        {
+          "text": "داره.",
+          "at": 0
+        }
+      ],
+      "width": 352,
+      "frames": 19,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 188,
+      "words": [
+        {
+          "text": "درِ",
+          "at": 0
+        },
+        {
+          "text": "مغازه",
+          "at": 8
+        },
+        {
+          "text": "الان",
+          "at": 21
+        }
+      ],
+      "width": 556,
+      "frames": 38,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 226,
+      "words": [
+        {
+          "text": "زیرِ",
+          "at": 0
+        },
+        {
+          "text": "آبه!",
+          "at": 9
+        }
+      ],
+      "width": 420,
+      "frames": 20,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 323,
+      "frames": 84,
+      "y": 335,
+      "width": 523,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "بالا یا پایین؟"
+        }
+      ],
+      "detail": "جزر و مد"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 246,
+      "words": [
+        {
+          "text": "هر",
+          "at": 4
+        },
+        {
+          "text": "روز",
+          "at": 10
+        },
+        {
+          "text": "با",
+          "at": 16
+        }
+      ],
+      "width": 420,
+      "frames": 20,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 266,
+      "words": [
+        {
+          "text": "بالا",
+          "at": 0
+        },
+        {
+          "text": "اومدنِ",
+          "at": 6
+        },
+        {
+          "text": "آب",
+          "at": 19
+        }
+      ],
+      "width": 556,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 292,
+      "words": [
+        {
+          "text": "همین",
+          "at": 0
+        },
+        {
+          "text": "آش",
+          "at": 9
+        },
+        {
+          "text": "و",
+          "at": 13
+        }
+      ],
+      "width": 420,
+      "frames": 16,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 308,
+      "words": [
+        {
+          "text": "همین",
+          "at": 0
+        },
+        {
+          "text": "کاسه‌ست.",
+          "at": 6
+        }
+      ],
+      "width": 556,
+      "frames": 33,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 341,
+      "words": [
+        {
+          "text": "پس",
+          "at": 0
+        },
+        {
+          "text": "کفِ",
+          "at": 7
+        },
+        {
+          "text": "مغازه",
+          "at": 15
+        }
+      ],
+      "width": 488,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 367,
+      "words": [
+        {
+          "text": "رو",
+          "at": 0
+        },
+        {
+          "text": "می‌بری",
+          "at": 3
+        },
+        {
+          "text": "بالاتر.",
+          "at": 13
+        }
+      ],
+      "width": 658,
+      "frames": 32,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 399,
+      "words": [
+        {
+          "text": "حالا",
+          "at": 0
+        },
+        {
+          "text": "موقعِ",
+          "at": 5
+        },
+        {
+          "text": "جزر،",
+          "at": 16
+        }
+      ],
+      "width": 590,
+      "frames": 31,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 430,
+      "words": [
+        {
+          "text": "مشتری‌هات",
+          "at": 0
+        },
+        {
+          "text": "باید",
+          "at": 16
+        },
+        {
+          "text": "نردبون",
+          "at": 24
+        }
+      ],
+      "width": 754,
+      "frames": 42,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 472,
+      "words": [
+        {
+          "text": "بیارن!",
+          "at": 0
+        }
+      ],
+      "width": 386,
+      "frames": 15,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 551,
+      "frames": 84,
+      "y": 335,
+      "width": 408,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "کفِ شناور"
+        }
+      ],
+      "detail": "بدنهٔ توخالی"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 487,
+      "words": [
+        {
+          "text": "یه",
+          "at": 8
+        },
+        {
+          "text": "لحظه",
+          "at": 11
+        },
+        {
+          "text": "قایقِ",
+          "at": 20
+        }
+      ],
+      "width": 522,
+      "frames": 30,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 517,
+      "words": [
+        {
+          "text": "پستچی",
+          "at": 0
+        },
+        {
+          "text": "رو",
+          "at": 9
+        },
+        {
+          "text": "نگاه",
+          "at": 13
+        }
+      ],
+      "width": 556,
+      "frames": 20,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 537,
+      "words": [
+        {
+          "text": "کن.",
+          "at": 0
+        }
+      ],
+      "width": 318,
+      "frames": 16,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 553,
+      "words": [
+        {
+          "text": "همیشه",
+          "at": 0
+        },
+        {
+          "text": "دمِ",
+          "at": 13
+        },
+        {
+          "text": "دسته.",
+          "at": 20
+        }
+      ],
+      "width": 590,
+      "frames": 41,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 594,
+      "words": [
+        {
+          "text": "اگه",
+          "at": 0
+        },
+        {
+          "text": "زیرِ",
+          "at": 6
+        },
+        {
+          "text": "مغازه",
+          "at": 14
+        }
+      ],
+      "width": 556,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 620,
+      "words": [
+        {
+          "text": "هم",
+          "at": 0
+        },
+        {
+          "text": "یه",
+          "at": 3
+        },
+        {
+          "text": "بدنه‌ی",
+          "at": 8
+        }
+      ],
+      "width": 488,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 641,
+      "words": [
+        {
+          "text": "توخالی",
+          "at": 0
+        },
+        {
+          "text": "مثل",
+          "at": 11
+        },
+        {
+          "text": "قایق",
+          "at": 17
+        }
+      ],
+      "width": 624,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 667,
+      "words": [
+        {
+          "text": "باشه",
+          "at": 0
+        },
+        {
+          "text": "چی؟",
+          "at": 9
+        }
+      ],
+      "width": 420,
+      "frames": 19,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 746,
+      "frames": 79,
+      "y": 335,
+      "width": 492,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "یه طرف سنگینه"
+        }
+      ],
+      "detail": "سمت راست پایین‌تره"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 686,
+      "words": [
+        {
+          "text": "آب",
+          "at": 6
+        },
+        {
+          "text": "میاد",
+          "at": 11
+        },
+        {
+          "text": "بالا،",
+          "at": 19
+        }
+      ],
+      "width": 556,
+      "frames": 35,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 721,
+      "words": [
+        {
+          "text": "نونوایی",
+          "at": 0
+        },
+        {
+          "text": "هم",
+          "at": 13
+        },
+        {
+          "text": "میاد",
+          "at": 16
+        }
+      ],
+      "width": 624,
+      "frames": 23,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 744,
+      "words": [
+        {
+          "text": "بالا.",
+          "at": 0
+        }
+      ],
+      "width": 352,
+      "frames": 15,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 759,
+      "words": [
+        {
+          "text": "عالیه!",
+          "at": 0
+        }
+      ],
+      "width": 386,
+      "frames": 22,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 781,
+      "words": [
+        {
+          "text": "ولی",
+          "at": 0
+        },
+        {
+          "text": "چرا",
+          "at": 11
+        },
+        {
+          "text": "همه‌ی",
+          "at": 16
+        }
+      ],
+      "width": 522,
+      "frames": 24,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 805,
+      "words": [
+        {
+          "text": "چونه‌های",
+          "at": 0
+        },
+        {
+          "text": "خمیر",
+          "at": 12
+        },
+        {
+          "text": "دارن",
+          "at": 19
+        }
+      ],
+      "width": 692,
+      "frames": 27,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 832,
+      "words": [
+        {
+          "text": "قِل",
+          "at": 0
+        },
+        {
+          "text": "می‌خورن",
+          "at": 4
+        },
+        {
+          "text": "سمتِ",
+          "at": 14
+        }
+      ],
+      "width": 556,
+      "frames": 23,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 855,
+      "words": [
+        {
+          "text": "تنور؟",
+          "at": 0
+        }
+      ],
+      "width": 352,
+      "frames": 18,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 948,
+      "frames": 84,
+      "y": 335,
+      "width": 408,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "تقسیم وزن"
+        }
+      ],
+      "detail": "تنور در مرکز"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 873,
+      "words": [
+        {
+          "text": "تنورِ",
+          "at": 9
+        },
+        {
+          "text": "سنگین",
+          "at": 22
+        },
+        {
+          "text": "رو",
+          "at": 30
+        }
+      ],
+      "width": 556,
+      "frames": 32,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 905,
+      "words": [
+        {
+          "text": "گذاشتی",
+          "at": 0
+        },
+        {
+          "text": "یه",
+          "at": 11
+        },
+        {
+          "text": "گوشه.",
+          "at": 15
+        }
+      ],
+      "width": 624,
+      "frames": 36,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 941,
+      "words": [
+        {
+          "text": "میاریش",
+          "at": 0
+        },
+        {
+          "text": "وسط.",
+          "at": 11
+        }
+      ],
+      "width": 522,
+      "frames": 33,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 974,
+      "words": [
+        {
+          "text": "کیسه‌های",
+          "at": 0
+        },
+        {
+          "text": "آرد",
+          "at": 14
+        },
+        {
+          "text": "رو",
+          "at": 20
+        }
+      ],
+      "width": 590,
+      "frames": 23,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 997,
+      "words": [
+        {
+          "text": "هم",
+          "at": 0
+        },
+        {
+          "text": "دو",
+          "at": 4
+        },
+        {
+          "text": "طرفش",
+          "at": 8
+        }
+      ],
+      "width": 454,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1018,
+      "words": [
+        {
+          "text": "می‌چینی.",
+          "at": 0
+        }
+      ],
+      "width": 420,
+      "frames": 22,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1040,
+      "words": [
+        {
+          "text": "خمیر",
+          "at": 0
+        },
+        {
+          "text": "وایساد.",
+          "at": 10
+        }
+      ],
+      "width": 556,
+      "frames": 32,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1072,
+      "words": [
+        {
+          "text": "مغازه",
+          "at": 0
+        },
+        {
+          "text": "راه",
+          "at": 16
+        },
+        {
+          "text": "افتاد!",
+          "at": 21
+        }
+      ],
+      "width": 658,
+      "frames": 34,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1180,
+      "frames": 84,
+      "y": 335,
+      "width": 509,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "ستون راهنما"
+        }
+      ],
+      "detail": "حرکت فقط بالا و پایین"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1106,
+      "words": [
+        {
+          "text": "تا",
+          "at": 5
+        },
+        {
+          "text": "فردا",
+          "at": 10
+        },
+        {
+          "text": "صبح",
+          "at": 21
+        }
+      ],
+      "width": 488,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1132,
+      "words": [
+        {
+          "text": "که",
+          "at": 0
+        },
+        {
+          "text": "می‌رسی",
+          "at": 3
+        },
+        {
+          "text": "بندر",
+          "at": 11
+        }
+      ],
+      "width": 556,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1153,
+      "words": [
+        {
+          "text": "بغلی!",
+          "at": 0
+        }
+      ],
+      "width": 352,
+      "frames": 28,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1181,
+      "words": [
+        {
+          "text": "چهار",
+          "at": 0
+        },
+        {
+          "text": "تا",
+          "at": 9
+        },
+        {
+          "text": "ستون",
+          "at": 13
+        }
+      ],
+      "width": 522,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1202,
+      "words": [
+        {
+          "text": "دورِ",
+          "at": 0
+        },
+        {
+          "text": "سکو",
+          "at": 7
+        },
+        {
+          "text": "می‌ذاری.",
+          "at": 15
+        }
+      ],
+      "width": 624,
+      "frames": 33,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1235,
+      "words": [
+        {
+          "text": "حلقه‌ها",
+          "at": 0
+        },
+        {
+          "text": "روی",
+          "at": 11
+        },
+        {
+          "text": "ستون‌ها",
+          "at": 17
+        }
+      ],
+      "width": 692,
+      "frames": 29,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1264,
+      "words": [
+        {
+          "text": "بالا",
+          "at": 0
+        },
+        {
+          "text": "پایین",
+          "at": 7
+        },
+        {
+          "text": "می‌رن،",
+          "at": 13
+        }
+      ],
+      "width": 658,
+      "frames": 27,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1291,
+      "words": [
+        {
+          "text": "ولی",
+          "at": 0
+        },
+        {
+          "text": "دیگه",
+          "at": 4
+        },
+        {
+          "text": "مغازه",
+          "at": 10
+        }
+      ],
+      "width": 590,
+      "frames": 20,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1311,
+      "words": [
+        {
+          "text": "رو",
+          "at": 0
+        },
+        {
+          "text": "آب",
+          "at": 5
+        },
+        {
+          "text": "نمی‌بره.",
+          "at": 10
+        }
+      ],
+      "width": 556,
+      "frames": 27,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1404,
+      "frames": 84,
+      "y": 335,
+      "width": 529,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "پل لولایی"
+        }
+      ],
+      "detail": "یک سر آزاد، یک سر ثابت"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1338,
+      "words": [
+        {
+          "text": "حالا",
+          "at": 4
+        },
+        {
+          "text": "اسکله",
+          "at": 11
+        },
+        {
+          "text": "ثابته،",
+          "at": 23
+        }
+      ],
+      "width": 692,
+      "frames": 46,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1384,
+      "words": [
+        {
+          "text": "مغازه",
+          "at": 0
+        },
+        {
+          "text": "بالا",
+          "at": 14
+        },
+        {
+          "text": "پایین",
+          "at": 20
+        }
+      ],
+      "width": 658,
+      "frames": 27,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1411,
+      "words": [
+        {
+          "text": "می‌شه.",
+          "at": 0
+        }
+      ],
+      "width": 352,
+      "frames": 18,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1429,
+      "words": [
+        {
+          "text": "یه",
+          "at": 0
+        },
+        {
+          "text": "سرِ",
+          "at": 3
+        },
+        {
+          "text": "پل",
+          "at": 9
+        }
+      ],
+      "width": 386,
+      "frames": 15,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1444,
+      "words": [
+        {
+          "text": "رو",
+          "at": 0
+        },
+        {
+          "text": "لولا",
+          "at": 4
+        },
+        {
+          "text": "می‌کنی.",
+          "at": 13
+        }
+      ],
+      "width": 590,
+      "frames": 30,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1474,
+      "words": [
+        {
+          "text": "سرِ",
+          "at": 0
+        },
+        {
+          "text": "دیگه‌ش",
+          "at": 6
+        },
+        {
+          "text": "روی",
+          "at": 16
+        }
+      ],
+      "width": 522,
+      "frames": 25,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1499,
+      "words": [
+        {
+          "text": "چرخ،",
+          "at": 0
+        }
+      ],
+      "width": 318,
+      "frames": 11,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1510,
+      "words": [
+        {
+          "text": "روی",
+          "at": 0
+        },
+        {
+          "text": "سکو",
+          "at": 6
+        },
+        {
+          "text": "می‌لغزه.",
+          "at": 15
+        }
+      ],
+      "width": 624,
+      "frames": 33,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1606,
+      "frames": 83,
+      "y": 335,
+      "width": 408,
+      "height": 139,
+      "fontSize": 55,
+      "words": [
+        {
+          "at": 0,
+          "text": "نامه رسید"
+        }
+      ],
+      "detail": "صبح روز بعد"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1543,
+      "words": [
+        {
+          "text": "صبح",
+          "at": 6
+        },
+        {
+          "text": "روز",
+          "at": 13
+        },
+        {
+          "text": "بعد،",
+          "at": 20
+        }
+      ],
+      "width": 522,
+      "frames": 30,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1573,
+      "words": [
+        {
+          "text": "پستچی",
+          "at": 0
+        },
+        {
+          "text": "از",
+          "at": 10
+        },
+        {
+          "text": "همون",
+          "at": 16
+        }
+      ],
+      "width": 556,
+      "frames": 25,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1598,
+      "words": [
+        {
+          "text": "پل",
+          "at": 0
+        },
+        {
+          "text": "می‌گذره.",
+          "at": 7
+        }
+      ],
+      "width": 488,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1624,
+      "words": [
+        {
+          "text": "یه",
+          "at": 0
+        },
+        {
+          "text": "دونه",
+          "at": 3
+        },
+        {
+          "text": "نونِ",
+          "at": 9
+        }
+      ],
+      "width": 488,
+      "frames": 16,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1640,
+      "words": [
+        {
+          "text": "داغ",
+          "at": 0
+        },
+        {
+          "text": "می‌گیره",
+          "at": 8
+        },
+        {
+          "text": "و",
+          "at": 19
+        }
+      ],
+      "width": 522,
+      "frames": 23,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1663,
+      "words": [
+        {
+          "text": "بالاخره",
+          "at": 0
+        },
+        {
+          "text": "نامه",
+          "at": 16
+        },
+        {
+          "text": "رو",
+          "at": 24
+        }
+      ],
+      "width": 624,
+      "frames": 27,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1690,
+      "words": [
+        {
+          "text": "تحویلت",
+          "at": 0
+        },
+        {
+          "text": "می‌ده.",
+          "at": 15
+        }
+      ],
+      "width": 556,
+      "frames": 29,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1719,
+      "words": [
+        {
+          "text": "بازش",
+          "at": 0
+        },
+        {
+          "text": "کن!",
+          "at": 11
+        }
+      ],
+      "width": 420,
+      "frames": 21,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1881,
+      "frames": 98,
+      "y": 335,
+      "width": 552,
+      "height": 157,
+      "fontSize": 64,
+      "words": [
+        {
+          "at": 0,
+          "text": "طبقه چندم؟"
+        }
+      ],
+      "detail": "نونوایی روی آب"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1740,
+      "words": [
+        {
+          "text": "شهرداری",
+          "at": 5
+        },
+        {
+          "text": "نوشته",
+          "at": 19
+        },
+        {
+          "text": "لطفاً",
+          "at": 43
+        }
+      ],
+      "width": 726,
+      "frames": 53,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1793,
+      "words": [
+        {
+          "text": "مشخص",
+          "at": 0
+        },
+        {
+          "text": "کنین",
+          "at": 13
+        },
+        {
+          "text": "واحدتون",
+          "at": 21
+        }
+      ],
+      "width": 692,
+      "frames": 41,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1834,
+      "words": [
+        {
+          "text": "همکفه",
+          "at": 0
+        },
+        {
+          "text": "یا",
+          "at": 15
+        },
+        {
+          "text": "طبقه‌ی",
+          "at": 21
+        }
+      ],
+      "width": 590,
+      "frames": 34,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1868,
+      "words": [
+        {
+          "text": "اول؟",
+          "at": 0
+        }
+      ],
+      "width": 318,
+      "frames": 22,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1890,
+      "words": [
+        {
+          "text": "ساعت",
+          "at": 0
+        },
+        {
+          "text": "رو",
+          "at": 7
+        },
+        {
+          "text": "نگاه",
+          "at": 9
+        }
+      ],
+      "width": 522,
+      "frames": 15,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1905,
+      "words": [
+        {
+          "text": "می‌کنی.",
+          "at": 0
+        }
+      ],
+      "width": 386,
+      "frames": 20,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1925,
+      "words": [
+        {
+          "text": "بستگی",
+          "at": 0
+        },
+        {
+          "text": "داره",
+          "at": 12
+        },
+        {
+          "text": "کِی",
+          "at": 19
+        }
+      ],
+      "width": 556,
+      "frames": 26,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    },
+    {
+      "type": "translation",
+      "font": "Vazirmatn",
+      "direction": "rtl",
+      "x": 540,
+      "from": 1951,
+      "words": [
+        {
+          "text": "بپرسین!",
+          "at": 0
+        }
+      ],
+      "width": 420,
+      "frames": 37,
+      "height": 126,
+      "fontSize": 76,
+      "y": 1322,
+      "accent": "#ffdb78"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 2,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/plink.wav",
+      "at": 16,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/drop.wav",
+      "at": 188,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 235,
+      "volume": 0.125
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 266,
+      "volume": 0.125
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 348,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 415,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 454,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 507,
+      "volume": 0.125
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 600,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 641,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 692,
+      "volume": 0.125
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 759,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/plink.wav",
+      "at": 805,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 855,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 882,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 952,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 1040,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1072,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/wind.wav",
+      "at": 1127,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/build.wav",
+      "at": 1194,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 1235,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/water.wav",
+      "at": 1316,
+      "volume": 0.125
+    },
+    {
+      "src": "audio/sfx/sweep.wav",
+      "at": 1349,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/clack.wav",
+      "at": 1448,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 1499,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/chime.wav",
+      "at": 1549,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 1598,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/plink.wav",
+      "at": 1679,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/pluck.wav",
+      "at": 1783,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/tap.wav",
+      "at": 1890,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/sfx/finish.wav",
+      "at": 1925,
+      "volume": 0.25
+    },
+    {
+      "src": "audio/ambient.wav",
+      "at": 0,
+      "volume": 0.86
+    }
+  ],
+  "vo": "audio/vo.wav",
+  "music": "audio/score.wav",
+  "musicVolume": 0.115,
+  "musicDuck": 0.53,
+  "captions": "audio/captions.json",
+  "caption": {
+    "style": "none",
+    "font": "Vazirmatn"
+  }
+}

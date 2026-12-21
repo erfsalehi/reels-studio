@@ -1,0 +1,84 @@
+version: 2
+slug: ams-double-take-05
+title: Amsterdam Double Take · The ramp with a downstairs
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: Follow a pair of shoes up the Y-helling. Briefly reveal a lit workbench underneath.
+payoff: Artists and small businesses found room under the Y. Even the NDSM foundation has had its office down there.
+cta: What did you think the slope at NDSM was for?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Conversational English, one local talking to a friend. Clear, warm, slightly dry. Use natural Dutch
+    pronunciation for the place names. Let the question land. No introductions.
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 98
+  prompt: An original understated instrumental groove. Muted electric guitar, soft brushed kit, warm double bass. A
+    two-note bell response at the reveal. Leave space for a spoken voice.
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: At NDSM, you can walk up a ramp while someone’s working underneath you.
+    on_screen: Follow a pair of shoes up the Y-helling. Briefly reveal a lit workbench underneath.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: Stand back and follow the slope. It points straight at the water.
+    on_screen: Pull back along the incline until the IJ fills the top of the frame.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: Just after the Second World War, this shipyard had eight slipways. Imagine building an entire ship on one.
+    on_screen: Move to a schematic yard. Raise a hull in sections on a slipway, leaving the water visible.
+    route: three
+    cuts: 2
+  - id: beat4
+    vo: Once the ship was ready, that slope gave it a way into the IJ. The hull slid down into the water.
+    on_screen: At launch, send the hull down the incline and show its weight settling into the water.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: Most of the slipways were demolished. Two survived, the smaller X and the bigger Y.
+    on_screen: Eight small slope symbols become two. Identify X and Y without drawing a false site map.
+    route: three
+    cuts: 1
+  - id: beat6
+    vo: Artists and small businesses found room under the Y. Even the NDSM foundation has had its office down there.
+    on_screen: Cut through the present-day wedge. A lamp switches on at a desk.
+    route: three
+    cuts: 2
+  - id: return
+    vo: So that walk uphill? You’re going the opposite way to a ship.
+    on_screen: Match the hull’s downward path to the pedestrian’s climb.
+    route: three
+    cuts: 1
+notes: Eight slipways across the yard just after WWII, two survived. Show the present-day Y-helling, not a claim
+  about a particular ship launched from it.
+location: NDSM-werf
+district: Noord
+cover: Who works under here?
+anchor: The slope of the Y-helling
+caption: A ramp upstairs, a workplace underneath. What did you think the slope at NDSM was for?
+sources:
+  NDSM · The surviving slipways: https://www.ndsm.nl/magazine/un-monumenting-de-monumentale-ndsm
+  NDSM · In Tune at the Y-helling: https://www.ndsm.nl/kunst/in-tune

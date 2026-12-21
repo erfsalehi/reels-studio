@@ -63,6 +63,8 @@ export const ReelSpec = z.object({
   version: z.literal(2),
   title: z.string().default(""),
   slug: z.string().regex(SLUG),
+  /** Scene identifier for channels with a reusable stage and score. */
+  scene: z.string().optional(),
   platform: z.array(z.enum(["instagram", "tiktok", "youtube_shorts"])).default(["instagram"]),
   /** Style pack name: a folder under styles/. "custom" is the free-form pack. */
   style: z.string().default("cartoon"),
@@ -89,11 +91,33 @@ export const ReelSpec = z.object({
       /** Tone and pacing direction, for models that take it. */
       instructions: z.string().optional(),
       speed: z.number().positive().optional(),
+      local_timing: z.boolean().optional(),
     })
     .default({ source: "tts" }),
+  /** Local Foley. Offset and trim use seconds. Word numbers are zero-based within each beat. */
+  foley: z.object({
+    model: z.enum(["stable", "moss"]).default("stable"),
+    seed: z.number().int().min(0).max(4294967295).default(38),
+    cues: z.array(z.object({
+      sound: z.string().regex(/^[a-z0-9_-]+$/),
+      beat: z.string().min(1),
+      word: z.number().int().nonnegative().optional(),
+      offset: z.number().default(0),
+      gainDb: z.number().min(-75).max(0),
+      trim: z.number().nonnegative().default(0),
+      seconds: z.number().positive().optional(),
+      fade: z.number().nonnegative().default(0.035),
+      lowpass: z.number().min(120).max(20000).default(15000),
+      pan: z.number().min(-1).max(1).default(0),
+      seed: z.number().int().min(0).max(4294967295).optional(),
+      model: z.enum(["stable", "moss"]).optional(),
+    }).strict()).min(1),
+  }).strict().optional(),
   music: z
     .object({
       mode: z.enum(["none", "generated", "file"]).default("generated"),
+      /** "lyria-4" uses Google's Gemini API. Other model IDs use OpenRouter. */
+      model: z.string().trim().min(1).optional(),
       /** Mood, genre and tempo for a generated bed. Never name artists or songs. */
       prompt: z.string().optional(),
       /** A licensed track in audio/, when mode is "file". */

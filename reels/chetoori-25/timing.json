@@ -1,0 +1,108 @@
+{
+  "fps": 30,
+  "total_frames": 1988,
+  "total_s": 66.267,
+  "vo_start_frame": 0,
+  "vo_end_s": 65.48,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 8.189,
+      "start_frame": 0,
+      "frames": 246,
+      "words": [
+        0,
+        22
+      ]
+    },
+    {
+      "id": "tide",
+      "start_s": 8.189,
+      "end_s": 16.24,
+      "start_frame": 246,
+      "frames": 241,
+      "words": [
+        22,
+        46
+      ]
+    },
+    {
+      "id": "float",
+      "start_s": 16.24,
+      "end_s": 22.85,
+      "start_frame": 487,
+      "frames": 199,
+      "words": [
+        46,
+        67
+      ]
+    },
+    {
+      "id": "tilt",
+      "start_s": 22.85,
+      "end_s": 29.11,
+      "start_frame": 686,
+      "frames": 187,
+      "words": [
+        67,
+        85
+      ]
+    },
+    {
+      "id": "balance",
+      "start_s": 29.11,
+      "end_s": 36.88,
+      "start_frame": 873,
+      "frames": 233,
+      "words": [
+        85,
+        105
+      ]
+    },
+    {
+      "id": "posts",
+      "start_s": 36.88,
+      "end_s": 44.59,
+      "start_frame": 1106,
+      "frames": 232,
+      "words": [
+        105,
+        130
+      ]
+    },
+    {
+      "id": "bridge",
+      "start_s": 44.59,
+      "end_s": 51.42,
+      "start_frame": 1338,
+      "frames": 205,
+      "words": [
+        130,
+        150
+      ]
+    },
+    {
+      "id": "delivery",
+      "start_s": 51.42,
+      "end_s": 58.01,
+      "start_frame": 1543,
+      "frames": 197,
+      "words": [
+        150,
+        171
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 58.01,
+      "end_s": 66.28,
+      "start_frame": 1740,
+      "frames": 248,
+      "words": [
+        171,
+        189
+      ]
+    }
+  ]
+}

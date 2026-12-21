@@ -75,6 +75,7 @@ export interface ProbeStream {
   color_primaries?: string;
   color_transfer?: string;
   sample_rate?: string;
+  channels?: number;
 }
 export interface Probe {
   streams: ProbeStream[];

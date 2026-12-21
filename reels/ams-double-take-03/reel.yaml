@@ -1,0 +1,84 @@
+version: 2
+slug: ams-double-take-03
+title: Amsterdam Double Take · A queue for a shower
+platform:
+  - instagram
+style: custom
+length:
+  target_s: 54
+  min_s: 35
+  max_s: 65
+hook: A folded towel lands by a coffee cup. Pull out to the Badhuis façade.
+payoff: The building went on to house a Hindu temple and a secondhand shop. Cafés and restaurants came along in 1993.
+cta: Which old building name in Oost should we follow next?
+palette:
+  - "#082F35"
+  - "#F6F0DF"
+  - "#FF572E"
+  - "#99D7CB"
+  - "#FFCF57"
+voice:
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Kore
+  local_timing: true
+  instructions: Conversational English, one local talking to a friend. Clear, warm, slightly dry. Use natural Dutch
+    pronunciation for the place names. Let the question land. No introductions.
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 98
+  prompt: An original understated instrumental groove. Muted electric guitar, soft brushed kit, warm double bass. A
+    two-note bell response at the reveal. Leave space for a spoken voice.
+captions:
+  style: kinetic
+  emphasis_color: "#FFCF57"
+  y: 1340
+  font_size: 70
+cast: []
+beats:
+  - id: hook
+    vo: Imagine queuing on Javaplein with a towel under your arm. What’s everyone waiting for?
+    on_screen: A folded towel lands by a coffee cup. Pull out to the Badhuis façade.
+    route: three
+    cuts: 1
+  - id: beat2
+    vo: In 1942, most homes in the Indische Buurt had no bath or shower.
+    on_screen: Unfold one apartment like a paper model. Kitchen, bedrooms, no bathroom.
+    route: three
+    cuts: 1
+  - id: beat3
+    vo: You could wash in the kitchen. Or you could head across town to a public bathhouse.
+    on_screen: Match a kitchen bowl to the wheel of a departing bicycle.
+    route: three
+    cuts: 1
+  - id: beat4
+    vo: Then the city opened one right here. In its first week, around three thousand people came through the doors.
+    on_screen: Move the route back to Javaplein. Steam fills the windows as a seven-day counter turns.
+    route: three
+    cuts: 2
+  - id: beat5
+    vo: As more homes got bathrooms, visits dropped. The bathhouse closed in 1987.
+    on_screen: Install a shower in the same model apartment. Dissolve the queue.
+    route: three
+    cuts: 1
+  - id: beat6
+    vo: The building went on to house a Hindu temple and a secondhand shop. Cafés and restaurants came along in 1993.
+    on_screen: Keep the façade fixed. Show the uses as a montage without assigning unverified intermediate dates.
+    route: three
+    cuts: 2
+  - id: return
+    vo: So if you’re meeting someone at Badhuis, you’ve already said what the queue was for.
+    on_screen: The steam from a shower turns into steam above the coffee cup.
+    route: three
+    cuts: 1
+notes: About 3,000 visitors in the opening week. The building was completed in 1942. Do not equate visits with a
+  precise shower count.
+location: Javaplein
+district: Oost
+cover: 3,000 in a week?
+anchor: The name Badhuis
+caption: A towel used to be a much more useful thing to bring to Javaplein than a drinks order. Which old building
+  name in Oost should we follow next?
+sources:
+  City of Amsterdam · A walk through the Indische Buurt: https://www.amsterdam.nl/nieuws/achtergrond/wandelen-indische-buurt/

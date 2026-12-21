@@ -1,0 +1,794 @@
+version: 2
+slug: chetoori-40
+title: "حالا چی؟ · از یلدا تا سده"
+platform:
+  - instagram
+  - tiktok
+  - youtube_shorts
+style: cartoon
+length:
+  target_s: 87
+  min_s: 60
+  max_s: 100
+hook: انار باز می‌شه، دانه‌ها روی سینی می‌پرن و قاب به کرسی مادربزرگ می‌رسه.
+payoff: برای چلّهٔ کوچک، بیست روز و بیست شب را جدا می‌شماریم. سام یکی از دانه‌ها را می‌خورد.
+palette:
+  - "#092941"
+  - "#0FBDB1"
+  - "#F8B456"
+  - "#D65036"
+  - "#FFD890"
+voice:
+  local_timing: true
+  source: tts
+  model: google/gemini-3.8-flash-tts
+  voice: Charon
+  instructions: Read only the Persian script in natural colloquial Iranian Persian (Tehran). Warm, nimble storyteller explaining a clever Yalda puzzle to one friend. First question fast and curious. Keep a brisk, connected rhythm, close to eighty seconds overall. Say Chelle, Sadeh, Dey, Bahman, Hooshang clearly. Pause briefly at each new question. Tell the Shahnameh passage like a legend, keeping the names distinct, smile warmly at the last question. No introduction or extra words. Read the names as Chelleh, Sadeh and Hooshang. Keep all words precise.
+captions:
+  style: kinetic
+  emphasis_color: "#FFDA63"
+  y: 1328
+  font_size: 82
+music:
+  mode: generated
+  model: lyria-4
+  bpm: 92
+  prompt: An intimate original Iranian winter solstice miniature for a Persian folk tale, quiet acoustic chamber ensemble, flowing light 6/8. A clear three-note upward setar pickup and its tender descending response from a softly struck santur. Leave breathing room between short melodic phrases, warm wooden resonance, delicate microtonal ornaments in the mood of Bayat-e Esfahan. At 14 seconds add a lightly syncopated tombak pulse. At 31 seconds let a low bowed kamancheh stretch the motif into wonder; build to a brief graceful firelit dance with soft daf and brighter santur around 45 seconds. At 53 seconds pull back to the original intimate setar, counting pulse and playful santur answers. At 74 seconds resolve the opening phrase with a single soft plucked note and let the strings decay. Restrained dynamic range, lyrical and memorable but leave ample space in the middle register for a storyteller. Pure instrumental, no singing or chanting.
+cast:
+  - id: sami
+    name: سام
+    humanoid: true
+    description: معمار جوان با جلیقهٔ فیروزه‌ای، شال قرمز و کلاه نمدی
+  - id: grandma
+    name: مادربزرگ
+    humanoid: true
+    description: روسری طلایی و پیراهن اناری
+  - id: hooshang
+    name: هوشنگ
+    humanoid: true
+    description: پادشاه در نگارهٔ شاهنامه با تاج زرین و قبا
+scene: chelle
+beats:
+  - id: hook
+    vo: یلدا که یه شبه، پس چرا بهش می‌گیم شبِ چِلّه؟
+    on_screen: انار روی سینی مسی می‌شکافد، چند دانه می‌پرند. از تاج انار عقب می‌کشیم تا مادربزرگ و سام دور کرسی دیده شوند.
+    route: three
+    cast:
+      - sami
+      - grandma
+    cuts: 3
+    label: چرا چِلّه؟
+    detail: معمای شب یلدا
+    label_word: 0
+    caption_ends:
+      - 4
+      - 7
+      - 10
+    view:
+      - - 0
+        - 0
+        - 82
+        - 152
+      - - 0.266
+        - 0
+        - 82
+        - 157
+      - - 0.562
+        - 0
+        - 86
+        - 280
+      - - 0.8
+        - -18
+        - 86
+        - 307
+      - - 1
+        - -10
+        - 86
+        - 284
+  - id: table
+    vo: سام شبِ یلدا، بلندترین شب سال، رفته خونه‌ی مادربزرگش. سرِ سفره، چراغ نشونه‌ی روشناییه، قرمزیِ انار و هندونه نشونه‌ی گرماست.
+    on_screen: برف پشت ارسی. دوربین از ماه و خانه‌های روشن به چراغ و قرمزی دانه‌های انار و قاچ هندوانه روی کرسی می‌رسد.
+    route: three
+    cast:
+      - sami
+      - grandma
+    cuts: 3
+    label: شبِ چِلّه
+    detail: آخرین شب پاییز
+    label_word: 0
+    caption_ends:
+      - 3
+      - 6
+      - 9
+      - 12
+      - 14
+      - 18
+      - 20
+    view:
+      - - 0
+        - -10
+        - 86
+        - 284
+      - - 0.17
+        - 0
+        - 137
+        - 360
+      - - 0.38
+        - -56
+        - 97
+        - 253
+      - - 0.52
+        - -89
+        - 105
+        - 205
+      - - 0.65
+        - -67
+        - 90
+        - 151
+      - - 0.84
+        - 29
+        - 81
+        - 186
+      - - 1
+        - 19
+        - 76
+        - 216
+  - id: count
+    vo: مادربزرگ می‌گه، از فردا، یعنی اولِ دی، واسه هر روز یه دونه انار بذار توی سینی. ببین کِی پر می‌شه.
+    on_screen: از دست مادربزرگ به سینی می‌رسیم. با نشستن اولین دانه، حساب از اول دی شروع می‌شود.
+    route: three
+    cast:
+      - sami
+      - grandma
+    cuts: 3
+    label: هر روز، یه دونه
+    detail: از اول دی بشمار
+    label_word: 2
+    caption_ends:
+      - 2
+      - 4
+      - 7
+      - 10
+      - 13
+      - 16
+      - 20
+    view:
+      - - 0
+        - 19
+        - 76
+        - 216
+      - - 0.17
+        - -74
+        - 96
+        - 216
+      - - 0.33
+        - -12
+        - 85
+        - 189
+      - - 0.54
+        - 0
+        - 110
+        - 313
+      - - 0.82
+        - 0
+        - 97
+        - 266
+      - - 1
+        - 0
+        - 99
+        - 300
+  - id: big
+    vo: سی روزِ دی، ده روز از بهمن. شد چهل روز! به این چهل روز می‌گن چِلّه‌ی بزرگ. یلدا شبِ شروعشه. واسه همینه که بهش می‌گیم شبِ چِلّه.
+    on_screen: سه ردیف ده‌تایی دانهٔ انار می‌نشینند. ردیف چهارم ده روز بهمن است. دانهٔ چهلم با نور برجسته می‌شود.
+    route: three
+    cast: []
+    cuts: 3
+    label: چِلّهٔ بزرگ
+    detail: تقویم مردمی زمستون
+    label_word: 7
+    caption_ends:
+      - 3
+      - 7
+      - 10
+      - 14
+      - 17
+      - 20
+      - 24
+      - 27
+    view:
+      - - 0
+        - 0
+        - 99
+        - 300
+      - - 0.31
+        - 0
+        - 114
+        - 311
+      - - 0.46
+        - 0
+        - 95
+        - 303
+      - - 0.68
+        - 0
+        - 106
+        - 329
+      - - 0.88
+        - 0
+        - 105
+        - 321
+      - - 1
+        - -64
+        - 63
+        - 169
+  - id: sadeh
+    vo: حالا دونه‌ی چهلم روی چه روزی افتاد؟ دهمِ بهمن! همون روزی که جشنِ سَده می‌گیرن و آتیش روشن می‌کنن. ولی چرا آتیش؟
+    on_screen: دانهٔ چهلم به اخگر بدل می‌شود. از پای آتش تا جمع مردم کنار آتش در دشت، پشت سر کوه برفی و شهر خشتی.
+    route: three
+    cast: []
+    cuts: 3
+    label: دهم بهمن
+    detail: جشن سَده
+    label_word: 6
+    caption_ends:
+      - 3
+      - 7
+      - 9
+      - 12
+      - 15
+      - 19
+      - 22
+    view:
+      - - 0
+        - -64
+        - 63
+        - 169
+      - - 0.29
+        - -90
+        - 53
+        - 102
+      - - 0.4
+        - 0
+        - 80
+        - 164
+      - - 0.62
+        - 0
+        - 98
+        - 340
+      - - 0.83
+        - 0
+        - 139
+        - 521
+      - - 1
+        - 0
+        - 111
+        - 385
+  - id: epic
+    vo: فردوسی توی شاهنامه یه قصه داره. یه روز هوشنگ، پادشاهِ ایران، توی کوه یه مار می‌بینه. یه سنگ برمی‌داره و پرت می‌کنه سمتِ مار. سنگ می‌خوره به یه سنگِ دیگه. مار دَر می‌ره، از سنگ جرقّه می‌پره!
+    on_screen: کتاب مصور زرکوب با تاج هوشنگ و مار. مسیر پرتاب سنگ تا برخورد و پیدایش آتش در نگاره را دنبال کن.
+    route: three
+    cast:
+      - hooshang
+    cuts: 3
+    label: روایت شاهنامه
+    detail: داستان پیدایش سده
+    label_word: 0
+    caption_ends:
+      - 3
+      - 6
+      - 9
+      - 11
+      - 13
+      - 16
+      - 19
+      - 22
+      - 24
+      - 26
+      - 30
+      - 33
+      - 37
+    view:
+      - - 0
+        - 0
+        - 108
+        - 397
+      - - 0.18
+        - -89
+        - 108
+        - 192
+      - - 0.36
+        - 74
+        - 92
+        - 211
+      - - 0.46
+        - -70
+        - 116
+        - 237
+      - - 0.57
+        - -1
+        - 96
+        - 334
+      - - 0.66
+        - 84
+        - 86
+        - 180
+      - - 0.76
+        - 90
+        - 81
+        - 161
+      - - 0.9
+        - 112
+        - 81
+        - 236
+      - - 1
+        - 0
+        - 109
+        - 399
+  - id: feast
+    vo: هوشنگ با همین جرقّه آتیش روشن می‌کنه. شب که می‌شه، مردم دورِ آتیش جمع می‌شن و هوشنگ اسمِ این جشنو می‌ذاره سَده.
+    on_screen: شب روی نگاره می‌افتد. هوشنگ و مردم کنار آتش جمع می‌شوند. مصراع فردوسی نام جشن را در همان صفحه روشن می‌کند.
+    route: three
+    cast:
+      - hooshang
+    cuts: 3
+    label: جشن سَده
+    detail: به روایت فردوسی
+    label_word: 15
+    caption_ends:
+      - 4
+      - 7
+      - 10
+      - 13
+      - 16
+      - 20
+      - 22
+    view:
+      - - 0
+        - 0
+        - 109
+        - 399
+      - - 0.21
+        - -61
+        - 103
+        - 265
+      - - 0.49
+        - 0
+        - 100
+        - 325
+      - - 0.78
+        - 0
+        - 106
+        - 407
+      - - 1
+        - 0
+        - 107
+        - 418
+  - id: back
+    vo: یادتونه از کجا رسیدیم به سَده؟ از دونه‌ی چهلمِ سینیِ سام. سی روزِ دی رو بذاریم کنار، از بهمن فقط ده روز گذشته.
+    on_screen: دوباره سینی. ردیف‌های دی روشن می‌شوند. ردیف آخر، ده روز بهمن را به جشن سده پیوند می‌دهد. سه ردیف تقویم بهمن را می‌بینیم که دو ردیفش خالی مانده.
+    route: three
+    cast: []
+    cuts: 3
+    label: از یلدا تا سَده
+    detail: چهل روز زمستون
+    label_word: 4
+    caption_ends:
+      - 3
+      - 6
+      - 9
+      - 11
+      - 15
+      - 17
+      - 20
+      - 23
+    view:
+      - - 0
+        - 0
+        - 108
+        - 390
+      - - 0.35
+        - 0
+        - 110
+        - 310
+      - - 0.7
+        - 0
+        - 110
+        - 298
+      - - 1
+        - 0
+        - 110
+        - 312
+  - id: little
+    vo: حالا چِلّه‌ی کوچیک شروع می‌شه. ولی تا آخرِ بهمن فقط بیست روز مونده! پس چرا به اینم می‌گن چِلّه؟
+    on_screen: مادربزرگ نیم دیگر انار را نشان می‌دهد. بیست دانه کنار نشان خورشید روی نیمهٔ بالایی سینی می‌نشینند.
+    route: three
+    cast:
+      - sami
+      - grandma
+    cuts: 3
+    label: یه چِلّهٔ دیگه؟
+    detail: بیست روز مونده
+    label_word: 1
+    caption_ends:
+      - 3
+      - 5
+      - 9
+      - 13
+      - 17
+      - 19
+    view:
+      - - 0
+        - -42
+        - 97
+        - 289
+      - - 0.29
+        - -57
+        - 94
+        - 232
+      - - 0.45
+        - 0
+        - 104
+        - 311
+      - - 0.685
+        - 0
+        - 134
+        - 283
+      - - 0.885
+        - 0
+        - 115
+        - 320
+      - - 1
+        - 0
+        - 101
+        - 317
+  - id: nights
+    vo: توی یه روایت، شب‌ها رو جدا می‌شمُردن. بیست تا روز، بیست تا شب… بازم شد چهل تا!
+    on_screen: با روشن شدن ماه، به ازای هر دانهٔ روز یک دانهٔ دیگر برای شب می‌افتد. بیست روز و بیست شب، چهل نشان.
+    route: three
+    cast: []
+    cuts: 3
+    label: روزها و شب‌ها
+    detail: حساب چِلّهٔ کوچیک
+    label_word: 0
+    caption_ends:
+      - 3
+      - 6
+      - 7
+      - 10
+      - 13
+      - 17
+    view:
+      - - 0
+        - 0
+        - 101
+        - 317
+      - - 0.34
+        - 0
+        - 75
+        - 308
+      - - 0.5
+        - 0
+        - 138
+        - 296
+      - - 0.69
+        - 0
+        - 81
+        - 322
+      - - 0.87
+        - 0
+        - 101
+        - 346
+      - - 1
+        - 0
+        - 101
+        - 306
+  - id: finish
+    vo: اِ! سی و نُه‌تاست! سام، دونه‌ی چهلمو تو خوردی؟
+    on_screen: از سینی یک دانه کم می‌شود. سام دستش را تا دهان می‌برد، مادربزرگ می‌خندد و هر دو در قاب کرسی دیده می‌شوند.
+    route: three
+    cast:
+      - sami
+      - grandma
+    cuts: 3
+    label: یلداتون مبارک
+    detail: حالا چی؟
+    label_word: 4
+    caption_ends:
+      - 4
+      - 7
+      - 9
+    view:
+      - - 0
+        - 0
+        - 103
+        - 309
+      - - 0.31
+        - 50
+        - 94
+        - 205
+      - - 0.51
+        - 78
+        - 94
+        - 143
+      - - 0.72
+        - 54
+        - 92
+        - 190
+      - - 0.86
+        - 0
+        - 92
+        - 299
+      - - 1
+        - 0
+        - 86
+        - 269
+logline: سام می‌خواهد بداند چرا به یک شب می‌گویند چلّه. چهل روز بعد از یلدا به آتش سده می‌رسد و با بیست روزِ باقی‌مانده، یک معمای تازه پیدا می‌کند.
+notes: دانه‌های انار ابزار تصویریِ قصه‌اند. تعداد دانه‌ها رسمی تاریخی نیست. شیوهٔ شمارش چلّهٔ کوچک یکی از روایت‌های مردمی است. تصویر هوشنگ و مار روایت اسطوره‌ای شاهنامه است. زمان و چهره‌ها نمایشی‌اند.
+sources:
+  - https://ich.unesco.org/en/RL/yald-chella-01877
+  - https://www.iranicaonline.org/articles/cella-term-referring-to-any-forty-day-period/
+  - https://www.iranicaonline.org/articles/sada-festival/
+  - https://ganjoor.net/ferdousi/shahname/hushang/sh2
+foley:
+  model: stable
+  seed: 38
+  cues:
+    - sound: splitfruit
+      beat: hook
+      word: 0
+      offset: 0.1
+      gainDb: -20
+      trim: 0.08
+      seconds: 1.27
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: arils
+      beat: hook
+      word: 0
+      offset: 0.58
+      gainDb: -26
+      trim: 0.22
+      seconds: 1.34
+      fade: 0.012
+      lowpass: 4500
+      seed: 39
+    - sound: gust
+      beat: table
+      word: 0
+      offset: 0
+      gainDb: -29
+      trim: 1
+      seconds: 3.8
+      fade: 0.43
+      lowpass: 11000
+      seed: 38
+    - sound: ember
+      beat: table
+      word: 11
+      offset: -0.35
+      gainDb: -31
+      trim: 0.12
+      seconds: 3.9
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: chime
+      beat: table
+      word: 11
+      offset: 0.12
+      gainDb: -30
+      trim: 0.04
+      seconds: 1.76
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: paper
+      beat: count
+      word: 1
+      offset: 0.14
+      gainDb: -26
+      trim: 0.23
+      seconds: 1.43
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: arils
+      beat: count
+      word: 10
+      offset: 0
+      gainDb: -24
+      trim: 0.66
+      seconds: 1.15
+      fade: 0.012
+      lowpass: 4500
+      seed: 39
+    - sound: arils
+      beat: big
+      word: 0
+      offset: 0
+      gainDb: -24
+      trim: 0.12
+      seconds: 2.88
+      fade: 0.012
+      lowpass: 4500
+      seed: 39
+    - sound: chime
+      beat: big
+      word: 8
+      offset: -0.12
+      gainDb: -26
+      trim: 0.1
+      seconds: 1.56
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: gust
+      beat: sadeh
+      word: 0
+      offset: 0
+      gainDb: -26
+      trim: 0.5
+      seconds: 4.59
+      fade: 0.43
+      lowpass: 11000
+      seed: 38
+    - sound: ember
+      beat: sadeh
+      word: 8
+      offset: -0.23
+      gainDb: -21
+      trim: 0.62
+      seconds: 5.5
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: book
+      beat: epic
+      word: 0
+      offset: -0.17
+      gainDb: -22
+      trim: 0.14
+      seconds: 1.66
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: gust
+      beat: epic
+      word: 14
+      offset: 0
+      gainDb: -21
+      trim: 0.12
+      seconds: 2.3
+      fade: 0.43
+      lowpass: 11000
+      seed: 38
+    - sound: flint
+      beat: epic
+      word: 25
+      offset: 0
+      gainDb: -13
+      trim: 0
+      seconds: 1.14
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: ember
+      beat: epic
+      word: 34
+      offset: 0
+      gainDb: -19
+      trim: 0.02
+      seconds: 3.7
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: paper
+      beat: little
+      word: 0
+      offset: 0
+      gainDb: -18
+      trim: 0.4
+      seconds: 1.11
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: arils
+      beat: little
+      word: 8
+      offset: -0.41
+      gainDb: -24
+      trim: 0.38
+      seconds: 1.84
+      fade: 0.012
+      lowpass: 4500
+      seed: 39
+    - sound: gust
+      beat: nights
+      word: 3
+      offset: -0.25
+      gainDb: -28
+      trim: 0.5
+      seconds: 2.73
+      fade: 0.43
+      lowpass: 11000
+      seed: 38
+    - sound: arils
+      beat: nights
+      word: 10
+      offset: -0.09
+      gainDb: -24
+      trim: 0.11
+      seconds: 1.4
+      fade: 0.012
+      lowpass: 4500
+      seed: 39
+    - sound: chime
+      beat: nights
+      word: 15
+      offset: -0.11
+      gainDb: -25
+      trim: 0.06
+      seconds: 1.45
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: latch
+      beat: finish
+      word: 0
+      offset: 0.02
+      gainDb: -21
+      trim: 0.63
+      seconds: 0.36
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: splitfruit
+      beat: finish
+      word: 5
+      offset: 0
+      gainDb: -26
+      trim: 0.23
+      seconds: 0.45
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: chime
+      beat: finish
+      word: 8
+      offset: 0.13
+      gainDb: -26
+      trim: 0.03
+      seconds: 0.69
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: ember
+      beat: feast
+      word: 1
+      offset: -0.23
+      gainDb: -25
+      trim: 0.62
+      seconds: 5.5
+      fade: 0.012
+      lowpass: 11000
+      seed: 39
+    - sound: book
+      beat: back
+      word: 0
+      offset: -0.17
+      gainDb: -22
+      trim: 0.14
+      seconds: 1.66
+      fade: 0.012
+      lowpass: 11000
+      seed: 38
+    - sound: chime
+      beat: back
+      word: 18
+      offset: -0.12
+      gainDb: -28
+      trim: 0.1
+      seconds: 1.56
+      fade: 0.012
+      lowpass: 11000
+      seed: 38

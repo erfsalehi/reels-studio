@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "total_frames": 1672,
+  "total_s": 55.733,
+  "vo_start_frame": 0,
+  "vo_end_s": 54.92,
+  "beats": [
+    {
+      "id": "hook",
+      "start_s": 0,
+      "end_s": 7.96,
+      "start_frame": 0,
+      "frames": 239,
+      "words": [
+        0,
+        23
+      ]
+    },
+    {
+      "id": "suspect",
+      "start_s": 7.96,
+      "end_s": 15.17,
+      "start_frame": 239,
+      "frames": 216,
+      "words": [
+        23,
+        40
+      ]
+    },
+    {
+      "id": "mark",
+      "start_s": 15.17,
+      "end_s": 22.02,
+      "start_frame": 455,
+      "frames": 206,
+      "words": [
+        40,
+        61
+      ]
+    },
+    {
+      "id": "swap",
+      "start_s": 22.02,
+      "end_s": 28.2,
+      "start_frame": 661,
+      "frames": 185,
+      "words": [
+        61,
+        79
+      ]
+    },
+    {
+      "id": "bell",
+      "start_s": 28.2,
+      "end_s": 35.37,
+      "start_frame": 846,
+      "frames": 215,
+      "words": [
+        79,
+        101
+      ]
+    },
+    {
+      "id": "awning",
+      "start_s": 35.37,
+      "end_s": 42.95,
+      "start_frame": 1061,
+      "frames": 228,
+      "words": [
+        101,
+        122
+      ]
+    },
+    {
+      "id": "route",
+      "start_s": 42.95,
+      "end_s": 48.54,
+      "start_frame": 1289,
+      "frames": 167,
+      "words": [
+        122,
+        138
+      ]
+    },
+    {
+      "id": "finish",
+      "start_s": 48.54,
+      "end_s": 55.72,
+      "start_frame": 1456,
+      "frames": 216,
+      "words": [
+        138,
+        158
+      ]
+    }
+  ]
+}

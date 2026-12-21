@@ -29,6 +29,7 @@ voice:
 
 music:
   mode: generated              # none | generated | file
+  # model: lyria-4             # direct Gemini, paid. See docs/LYRIA.md for --dry-run
   prompt: "light upbeat electronic, 100 bpm, no vocals"   # mood, genre, tempo; never name artists or songs
   # file: audio/track.wav      # a licensed track, when mode is file
 
